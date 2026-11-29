@@ -1,142 +1,142 @@
 {
- "fecha": "2026-11-28",
- "total": 829,
- "tropicales": 0,
+ "fecha": "2026-11-29",
+ "total": 824,
+ "tropicales": 2,
  "ecuatoriales": 0,
  "peor": {
-  "id": "C229J",
-  "nombre": "Pájara-Puerto Morro Jable",
-  "min": 19.5,
-  "prov": "Las Palmas"
+  "id": "C929I",
+  "nombre": "El Hierro/Aeropuerto",
+  "min": 20.9,
+  "prov": "Santa Cruz de Tenerife"
  },
  "mejor": {
-  "id": "5047E",
-  "nombre": "Baza Cruz Roja",
-  "min": -3.8,
-  "prov": "Granada"
+  "id": "8245Y",
+  "nombre": "Mira",
+  "min": -3.3,
+  "prov": "Cuenca"
  },
  "top_calor": [
   {
-   "id": "C229J",
-   "nombre": "Pájara-Puerto Morro Jable",
-   "min": 19.5,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C629Q",
-   "nombre": "Mogan (Puerto Rico)",
-   "min": 19.3,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C449C",
-   "nombre": "Santa Cruz de Tenerife",
-   "min": 18.7,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C619X",
-   "nombre": "Agaete-Casco",
-   "min": 18.6,
-   "prov": "Las Palmas"
-  },
-  {
    "id": "C929I",
    "nombre": "El Hierro/Aeropuerto",
-   "min": 18.6,
+   "min": 20.9,
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C429I",
-   "nombre": "Tenerife/Sur",
-   "min": 18.5,
-   "prov": "Santa Cruz de Tenerife"
+   "id": "C229J",
+   "nombre": "Pájara-Puerto Morro Jable",
+   "min": 19.2,
+   "prov": "Las Palmas"
   },
   {
    "id": "C919K",
    "nombre": "Tacorón-Lapillas-Tortuga",
-   "min": 18.5,
+   "min": 19.1,
    "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C249I",
-   "nombre": "Fuerteventura/Aeropuerto",
-   "min": 18.4,
-   "prov": "Las Palmas"
   },
   {
    "id": "C659M",
    "nombre": "Las Palmas de Gc. Plaza de la Feria",
-   "min": 18.4,
+   "min": 19.0,
    "prov": "Las Palmas"
   },
   {
    "id": "C939T",
    "nombre": "Sabinosa-Balneario",
-   "min": 18.3,
+   "min": 18.8,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C129V",
+   "nombre": "Fuencaliente-Salinas",
+   "min": 18.6,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C619X",
+   "nombre": "Agaete-Casco",
+   "min": 18.5,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C629Q",
+   "nombre": "Mogan (Puerto Rico)",
+   "min": 18.5,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C329Z",
+   "nombre": "San Sebastián de la Gomera",
+   "min": 18.4,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C449F",
+   "nombre": "Anaga-Col. Rep. Argentina",
+   "min": 18.2,
    "prov": "Santa Cruz de Tenerife"
   }
  ],
  "top_fresco": [
   {
-   "id": "5047E",
-   "nombre": "Baza Cruz Roja",
-   "min": -3.8,
-   "prov": "Granada"
+   "id": "8245Y",
+   "nombre": "Mira",
+   "min": -3.3,
+   "prov": "Cuenca"
+  },
+  {
+   "id": "9590",
+   "nombre": "Martinet",
+   "min": -2.9,
+   "prov": "Lleida"
   },
   {
    "id": "9657X",
    "nombre": "Esterri D?aneu",
-   "min": -3.7,
+   "min": -2.7,
    "prov": "Lleida"
   },
   {
-   "id": "8245Y",
-   "nombre": "Mira",
-   "min": -3.4,
-   "prov": "Cuenca"
+   "id": "5047E",
+   "nombre": "Baza Cruz Roja",
+   "min": -2.6,
+   "prov": "Granada"
   },
   {
    "id": "9744B",
    "nombre": "Barruera",
-   "min": -3.1,
+   "min": -2.3,
    "prov": "Lleida"
-  },
-  {
-   "id": "9726E",
-   "nombre": "Llorac",
-   "min": -2.7,
-   "prov": "Tarragona"
   },
   {
    "id": "3319D",
    "nombre": "Puerto el Pico",
-   "min": -2.5,
+   "min": -2.2,
    "prov": "Ávila"
   },
   {
-   "id": "0312X",
-   "nombre": "Sant Pau de Seguries",
-   "min": -2.4,
-   "prov": "Girona"
-  },
-  {
-   "id": "8210Y",
-   "nombre": "Salvacañete",
-   "min": -2.4,
-   "prov": "Cuenca"
+   "id": "5530E",
+   "nombre": "Granada/Aeropuerto",
+   "min": -1.8,
+   "prov": "Granada"
   },
   {
    "id": "7067Y",
    "nombre": "Cañadas del Nerpio",
-   "min": -2.3,
+   "min": -1.8,
    "prov": "Albacete"
   },
   {
-   "id": "9918Y",
-   "nombre": "Tamarite de Litera la Melusa",
-   "min": -2.3,
-   "prov": "Huesca"
+   "id": "8210Y",
+   "nombre": "Salvacañete",
+   "min": -1.8,
+   "prov": "Cuenca"
+  },
+  {
+   "id": "8008Y",
+   "nombre": "Villena",
+   "min": -1.4,
+   "prov": "Alicante"
   }
  ]
 }

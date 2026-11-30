@@ -1,9 +1,9 @@
 {
   "periodo": {
     "ini": "2026-05-27",
-    "fin": "2026-11-29",
-    "noches": 186,
-    "dias": 186
+    "fin": "2026-11-30",
+    "noches": 187,
+    "dias": 187
   },
   "nocturno": {
     "profundo": 4.1,

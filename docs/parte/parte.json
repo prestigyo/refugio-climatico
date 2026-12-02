@@ -1,37 +1,49 @@
 {
- "fecha": "2026-11-29",
- "total": 824,
- "tropicales": 2,
+ "fecha": "2026-12-02",
+ "total": 847,
+ "tropicales": 0,
  "ecuatoriales": 0,
  "peor": {
-  "id": "C929I",
-  "nombre": "El Hierro/Aeropuerto",
-  "min": 20.9,
-  "prov": "Santa Cruz de Tenerife"
+  "id": "C619X",
+  "nombre": "Agaete-Casco",
+  "min": 19.6,
+  "prov": "Las Palmas"
  },
  "mejor": {
-  "id": "8245Y",
-  "nombre": "Mira",
-  "min": -3.3,
-  "prov": "Cuenca"
+  "id": "3319D",
+  "nombre": "Puerto el Pico",
+  "min": -3.0,
+  "prov": "Ávila"
  },
  "top_calor": [
   {
-   "id": "C929I",
-   "nombre": "El Hierro/Aeropuerto",
-   "min": 20.9,
-   "prov": "Santa Cruz de Tenerife"
+   "id": "C619X",
+   "nombre": "Agaete-Casco",
+   "min": 19.6,
+   "prov": "Las Palmas"
   },
   {
    "id": "C229J",
    "nombre": "Pájara-Puerto Morro Jable",
-   "min": 19.2,
+   "min": 19.5,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C249I",
+   "nombre": "Fuerteventura/Aeropuerto",
+   "min": 19.4,
    "prov": "Las Palmas"
   },
   {
    "id": "C919K",
    "nombre": "Tacorón-Lapillas-Tortuga",
-   "min": 19.1,
+   "min": 19.4,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C129V",
+   "nombre": "Fuencaliente-Salinas",
+   "min": 19.2,
    "prov": "Santa Cruz de Tenerife"
   },
   {
@@ -41,102 +53,90 @@
    "prov": "Las Palmas"
   },
   {
-   "id": "C939T",
-   "nombre": "Sabinosa-Balneario",
+   "id": "C449C",
+   "nombre": "Santa Cruz de Tenerife",
    "min": 18.8,
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C129V",
-   "nombre": "Fuencaliente-Salinas",
-   "min": 18.6,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C619X",
-   "nombre": "Agaete-Casco",
-   "min": 18.5,
+   "id": "C649I",
+   "nombre": "Las Palmas de Gran Canaria/Gando",
+   "min": 18.8,
    "prov": "Las Palmas"
   },
   {
-   "id": "C629Q",
-   "nombre": "Mogan (Puerto Rico)",
-   "min": 18.5,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C329Z",
-   "nombre": "San Sebastián de la Gomera",
-   "min": 18.4,
+   "id": "C929I",
+   "nombre": "El Hierro/Aeropuerto",
+   "min": 18.8,
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C449F",
-   "nombre": "Anaga-Col. Rep. Argentina",
-   "min": 18.2,
+   "id": "C419X",
+   "nombre": "Adeje-Caldera B",
+   "min": 18.7,
    "prov": "Santa Cruz de Tenerife"
   }
  ],
  "top_fresco": [
   {
-   "id": "8245Y",
-   "nombre": "Mira",
-   "min": -3.3,
-   "prov": "Cuenca"
-  },
-  {
-   "id": "9590",
-   "nombre": "Martinet",
-   "min": -2.9,
-   "prov": "Lleida"
-  },
-  {
-   "id": "9657X",
-   "nombre": "Esterri D?aneu",
-   "min": -2.7,
-   "prov": "Lleida"
-  },
-  {
-   "id": "5047E",
-   "nombre": "Baza Cruz Roja",
-   "min": -2.6,
-   "prov": "Granada"
-  },
-  {
-   "id": "9744B",
-   "nombre": "Barruera",
-   "min": -2.3,
-   "prov": "Lleida"
-  },
-  {
    "id": "3319D",
    "nombre": "Puerto el Pico",
-   "min": -2.2,
+   "min": -3.0,
    "prov": "Ávila"
-  },
-  {
-   "id": "5530E",
-   "nombre": "Granada/Aeropuerto",
-   "min": -1.8,
-   "prov": "Granada"
-  },
-  {
-   "id": "7067Y",
-   "nombre": "Cañadas del Nerpio",
-   "min": -1.8,
-   "prov": "Albacete"
   },
   {
    "id": "8210Y",
    "nombre": "Salvacañete",
-   "min": -1.8,
+   "min": -2.5,
    "prov": "Cuenca"
   },
   {
-   "id": "8008Y",
-   "nombre": "Villena",
-   "min": -1.4,
-   "prov": "Alicante"
+   "id": "9287A",
+   "nombre": "San Pedro Manrique",
+   "min": -2.4,
+   "prov": "Soria"
+  },
+  {
+   "id": "2135A",
+   "nombre": "Fresno de Cantiespino",
+   "min": -2.2,
+   "prov": "Segovia"
+  },
+  {
+   "id": "3013",
+   "nombre": "Molina de Aragón",
+   "min": -2.1,
+   "prov": "Guadalajara"
+  },
+  {
+   "id": "3130C",
+   "nombre": "Sigüenza",
+   "min": -2.1,
+   "prov": "Guadalajara"
+  },
+  {
+   "id": "7067Y",
+   "nombre": "Cañadas del Nerpio",
+   "min": -2.0,
+   "prov": "Albacete"
+  },
+  {
+   "id": "9590",
+   "nombre": "Martinet",
+   "min": -2.0,
+   "prov": "Lleida"
+  },
+  {
+   "id": "3040Y",
+   "nombre": "Beteta",
+   "min": -1.9,
+   "prov": "Cuenca"
+  },
+  {
+   "id": "2005Y",
+   "nombre": "Vinuesa",
+   "min": -1.8,
+   "prov": "Soria"
   }
  ]
 }

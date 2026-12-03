@@ -441,7 +441,9 @@ Los outputs se commitean automáticamente (los workflows tienen permiso de escri
   retraso subió a **10-21 horas** —el cron de las 07:15 corría entre las 17:00 y las
   21:40 UTC, y el del 1 de diciembre a las 04:21 del día 2— y se perdieron **siete
   partes más, todos en verde** (23-27 y 30 de noviembre, 1 de diciembre). Los nueve
-  se pueden rehacer desde el archivo con `--fecha` (comprobado: 843-852 estaciones cada uno). El del 2 de diciembre salió a las
+  se rehicieron el 3 de diciembre desde el archivo con `--fecha` (843-852 estaciones cada
+  uno, una sola ejecución con las nueve fechas). Desde el 6 de julio solo faltan el 27 y
+  el 28 de agosto, anteriores al archivo: esos no tienen arreglo. El del 2 de diciembre salió a las
   04:21 y 06:09 UTC, antes de cerrar la ventana de las 08:00: con la noche a medias.
 - **AEMET también falla, y en rojo.** Desde el 20 de noviembre la API de observación
   devuelve rachas de 401, 429 y 500 que agotan los tres reintentos de `_pedir()`.

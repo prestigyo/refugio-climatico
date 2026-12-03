@@ -27,7 +27,7 @@ on:
   workflow_dispatch:
     inputs:
       fecha:
-        description: "Rehacer el parte de una noche pasada (AAAA-MM-DD). Vacío = el parte de hoy."
+        description: "Rehacer partes de noches pasadas: AAAA-MM-DD, o varias separadas por comas o espacios. Vacío = el parte de hoy."
         required: false
         default: ""
   schedule:
@@ -77,14 +77,22 @@ jobs:
           # del commit del archivo horario. Lo juzga el último paso.
           set +e
           if [ -n "$FECHA" ]; then
-            python parte_nocturno.py --fecha "$FECHA"
+            # Una o varias noches. Cada una por separado: que falle una (p. ej. una
+            # anterior al archivo) no impide rehacer ni COMMITEAR las demás. El
+            # código 4 lo convierte en rojo el último paso, después del commit.
+            codigo=0
+            for f in $(echo "$FECHA" | tr ',' ' '); do
+              echo "::group::Rehacer el parte del $f"
+              python parte_nocturno.py --fecha "$f" || { codigo=4; echo "::error title=No se pudo rehacer el parte del $f::Mira el grupo «Rehacer el parte del $f» del registro."; }
+              echo "::endgroup::"
+            done
           else
             python parte_nocturno.py
+            codigo=$?
           fi
-          codigo=$?
           set -e
           echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
-          if [ "$codigo" -ne 0 ] && [ "$codigo" -ne 3 ]; then
+          if [ "$codigo" -ne 0 ] && [ "$codigo" -ne 3 ] && [ "$codigo" -ne 4 ]; then
             exit "$codigo"
           fi
 
@@ -125,6 +133,10 @@ jobs:
           mal=0
           if [ "$CODIGO" = "3" ]; then
             echo "::error title=Hoy no hay parte::No había datos de la noche ni en la API ni en el archivo horario. Mira el registro del paso «Generar el parte de la noche»."
+            mal=1
+          fi
+          if [ "$CODIGO" = "4" ]; then
+            echo "::error title=Alguna noche no se pudo rehacer::Las que sí salieron están commiteadas. Las que no, en los avisos de arriba."
             mal=1
           fi
           if [ "$RESULTADO_X" = "failure" ]; then

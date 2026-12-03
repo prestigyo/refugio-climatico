@@ -30,6 +30,8 @@ import gzip
 import json
 import os
 import random
+import re
+import unicodedata
 import statistics
 import sys
 import time
@@ -118,24 +120,66 @@ def _pedir(url: str, intentos: int = 4, **kw):
     raise ultimo
 
 
+# La API de observación de AEMET pierde el apóstrofo: manda «ESTERRI D?ANEU» o
+# «L?ESTARTIT». Hasta diciembre de 2026 salía tal cual en el parte —1.196 veces en
+# 9 estaciones catalanas y baleares— y `titular()` añadía su propio defecto con las
+# elisiones: «Castell D'aro» en vez de «Castell d'Aro».
+_APOSTROFO_PERDIDO = re.compile(r"(?<=\w)\?(?=\w)")
+_ELISION = re.compile(r"(^|[\s,(\-/])([DdLlSsNn])'(\w+)")
+_ARTICULO_PERSONAL = {"en", "na"}            # «Molí d'en Leu»: el «en» va en minúscula
+
+
+def _sin_tildes(texto: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", texto)
+                   if unicodedata.category(c) != "Mn").lower()
+
+
+def nombre_legible(crudo: str, catalogo: str | None = None) -> str:
+    """Nombre de estación para el parte: recupera el apóstrofo que pierde la API,
+    escribe bien las elisiones catalanas («d'Aro», «L'Estartit», «s'Albufera») y,
+    si el catálogo dice lo mismo pero con tildes, toma las del catálogo
+    («d'Àneu», «d'Empúries», que la API también pierde)."""
+    texto = g.titular(_APOSTROFO_PERDIDO.sub("'", str(crudo)))
+
+    def elision(m: re.Match) -> str:
+        antes, letra, palabra = m.groups()
+        letra = letra.upper() if not antes and m.start() == 0 else letra.lower()
+        palabra = (palabra.lower() if palabra.lower() in _ARTICULO_PERSONAL
+                   else palabra[0].upper() + palabra[1:])
+        return f"{antes}{letra}'{palabra}"
+
+    texto = _ELISION.sub(elision, texto)
+    if catalogo:
+        cat = nombre_legible(catalogo)
+        if _sin_tildes(cat) == _sin_tildes(texto):
+            return cat
+    return texto
+
+
 def cargar_nombres() -> dict[str, str]:
     """indicativo -> nombre, para la estación que no está en la API en vivo (un
     parte rehecho días después, o una ejecución muy tardía). Manda el nombre con
     que ya salió en un parte anterior —el de la API, que es el que conoce el
     lector— y, si nunca salió, el del catálogo."""
-    nombres = {}
-    if ESTACIONES_CSV.exists():
-        with open(ESTACIONES_CSV, encoding="utf-8") as f:
-            for fila in csv.DictReader(f):
-                nombres[fila["indicativo"].strip()] = g.titular(fila["nombre"])
+    catalogo = _catalogo_crudo()
+    nombres = {k: nombre_legible(v) for k, v in catalogo.items()}
     for f in sorted((OUT_DIR / "dias").glob("????-??-??.json"))[-7:]:
         try:
             for e in json.loads(f.read_text(encoding="utf-8")).get("estaciones", []):
                 if e.get("nombre") and e["nombre"] != e.get("id"):
-                    nombres[e["id"]] = e["nombre"]
+                    # Los partes viejos guardaron el «?»: se arregla al leerlo.
+                    nombres[e["id"]] = nombre_legible(e["nombre"], catalogo.get(e["id"]))
         except (OSError, ValueError, KeyError, TypeError):
             continue
     return nombres
+
+
+def _catalogo_crudo() -> dict[str, str]:
+    """indicativo -> nombre tal cual viene en datos/estaciones.csv."""
+    if not ESTACIONES_CSV.exists():
+        return {}
+    with open(ESTACIONES_CSV, encoding="utf-8") as f:
+        return {r["indicativo"].strip(): r["nombre"] for r in csv.DictReader(f)}
 
 
 def obtener_observaciones() -> list[dict]:
@@ -234,9 +278,11 @@ def minimas_de_la_noche(obs: list[dict], archivadas: list[dict] | None = None,
     # de CUALQUIER lectura en vivo, también de las de fuera de la ventana: por
     # la tarde todas lo están y aun así dicen cómo se llama la estación.
     nombres: dict[str, str] = {}
+    catalogo = _catalogo_crudo()
     for o in obs:
         if isinstance(o, dict) and o.get("ubi") and o.get("idema"):
-            nombres.setdefault(str(o["idema"]).strip(), g.titular(str(o["ubi"])))
+            idema = str(o["idema"]).strip()
+            nombres.setdefault(idema, nombre_legible(o["ubi"], catalogo.get(idema)))
     series: dict[str, dict[datetime, float]] = {}
     for o in list(obs) + list(archivadas or ()):
         if not isinstance(o, dict):

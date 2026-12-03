@@ -1,6 +1,6 @@
 # refugio-climatico — contexto del proyecto para Claude Code
 
-> Última revisión: 2026-11-14. Este fichero no se actualiza solo: si cambias la
+> Última revisión: 2026-12-03. Este fichero no se actualiza solo: si cambias la
 > estructura, añades un workflow o publicas una sección nueva, actualízalo en el
 > mismo commit.
 
@@ -437,6 +437,20 @@ Los outputs se commitean automáticamente (los workflows tienen permiso de escri
   basta, el siguiente paso es un disparador externo que llame a `workflow_dispatch`.
   **Antes de fiarse de un cron, mirar la hora REAL de sus últimos commits**, no el
   `.yml`.
+  **Lo que pasó mientras el arreglo esperaba en una rama** (14 nov – 3 dic): el
+  retraso subió a **10-21 horas** —el cron de las 07:15 corría entre las 17:00 y las
+  21:40 UTC, y el del 1 de diciembre a las 04:21 del día 2— y se perdieron **siete
+  partes más, todos en verde** (23-27 y 30 de noviembre, 1 de diciembre). Los nueve
+  se pueden rehacer desde el archivo con `--fecha` (comprobado: 843-852 estaciones cada uno). El del 2 de diciembre salió a las
+  04:21 y 06:09 UTC, antes de cerrar la ventana de las 08:00: con la noche a medias.
+- **AEMET también falla, y en rojo.** Desde el 20 de noviembre la API de observación
+  devuelve rachas de 401, 429 y 500 que agotan los tres reintentos de `_pedir()`.
+  **El 401 aquí NO es la clave**: la misma clave funciona en la ejecución anterior y
+  en la siguiente; es AEMET saturado. Cinco pasadas del archivo horario y un parte
+  fallaron así en dos semanas, y el archivo solo perdió **3 horas** (30 de noviembre,
+  04, 22 y 23 UTC): el solapamiento de las pasadas funciona. Ese rojo es el correcto
+  —no hay datos que publicar— y no se tapa: lo recoge el siguiente cron, y si no,
+  `--fecha` al día siguiente.
 - **«Verde» no era «publicado».** Dos pasos del parte tapaban su fallo:
   `parte_nocturno.py` devolvía 0 sin parte, y `publicar_x.py` iba con
   `continue-on-error` devolviendo **«401 Unauthorized» en cada ejecución** — el
@@ -456,6 +470,15 @@ Los outputs se commitean automáticamente (los workflows tienen permiso de escri
   `parte_nocturno.py` las descarta (`SALTO_V`, `DESPLOME`), las lista en el registro y
   las guarda en `docs/parte/dias/AAAA-MM-DD.json` (`descartadas`): se ve qué se quitó,
   no solo que se quitó. Solo filtra por abajo.
+- **La API de observación pierde el apóstrofo**: manda «ESTERRI D?ANEU», «L?ESTARTIT».
+  Salió tal cual en el parte 1.196 veces (9 estaciones) hasta diciembre de 2026.
+  `nombre_legible()` en `parte_nocturno.py` lo repara, escribe bien las elisiones
+  («Castell d'Aro», «L'Estartit», «Moli d'en Leu») y toma las tildes del catálogo
+  cuando el nombre coincide («d'Àneu»). **`titular()` de `generar_calculadora.py`
+  sigue con el defecto de las elisiones** («Castell D'aro», «La Seu D'urgell») en
+  todo el resto del sitio: 10 estaciones del catálogo. No se tocó porque es
+  compartido y cambia ~400 páginas; el arreglo es mover ahí la regla de
+  `nombre_legible()`.
 - **El parte cuenta noche tropical con `>= 20`, el resto del proyecto con `> 20,0`.**
   Sin tocar todavía: la página dice «no bajaron de 20 °C», que es coherente consigo
   misma, pero el recuento del parte y el de la web no son comparables noche a noche.
@@ -759,7 +782,7 @@ Los outputs se commitean automáticamente (los workflows tienen permiso de escri
 - Pipeline diario funcionando (mapas + OpenData)
 - Backfill de 10 años
 - Web completa en producción en **nochetropical.es**: reportaje, calculadora, 52 landings provinciales, mapa interactivo, metodología, versión en inglés
-- Parte de la noche diario en la web (127 de 131 noches desde el 6 de julio). **La publicación en X NO funciona**: devuelve 401 y hay que renovar los cuatro secretos `X_*` (ver gotcha «Verde no era publicado»)
+- Parte de la noche diario en la web, desde el 6 de julio. **La publicación en X NO funciona**: devuelve 401 y hay que renovar los cuatro secretos `X_*` (ver gotcha «Verde no era publicado»)
 - Certificados "Refugio Climático de España 2026" para 25 ayuntamientos
 - Observatorio del Descanso y Confortómetro con backend en Apps Script
 - Sello para hoteles + landing `/tu-hotel/`
@@ -926,6 +949,7 @@ python scripts/exportar_excel_estacion.py --estacion 8293X
 # Escribe la página fechada y su JSON; no toca el parte de hoy ni tuitea.
 # Sirve para las noches de septiembre de 2026 en adelante. Desde la web: «Run workflow» en parte-nocturno.yml, campo fecha.
 python scripts/parte_nocturno.py --fecha 2026-11-09
+# Desde la web admite varias: «2026-11-23, 2026-11-24, 2026-11-25» en el campo fecha.
 
 # El parte, sin clave de AEMET (datos sintéticos)
 python scripts/parte_nocturno.py --demo

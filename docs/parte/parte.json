@@ -127,16 +127,16 @@
    "prov": "Segovia"
   },
   {
+   "id": "2930Y",
+   "nombre": "Navasfrías",
+   "min": -3.5,
+   "prov": "Salamanca"
+  },
+  {
    "id": "3104Y",
    "nombre": "El Paular- Rascafría (Automática)",
    "min": -3.0,
    "prov": "Madrid"
-  },
-  {
-   "id": "2737E",
-   "nombre": "Lagunas de Somoza",
-   "min": -2.9,
-   "prov": "León"
   }
  ]
 }

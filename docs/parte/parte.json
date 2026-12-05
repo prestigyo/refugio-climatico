@@ -97,21 +97,21 @@
    "prov": "Soria"
   },
   {
+   "id": "2135A",
+   "nombre": "Fresno de Cantiespino",
+   "min": -4.3,
+   "prov": "Segovia"
+  },
+  {
    "id": "2298",
    "nombre": "Palacios de la Sierra",
    "min": -4.3,
    "prov": "Burgos"
   },
   {
-   "id": "2135A",
-   "nombre": "Fresno de Cantiespino",
-   "min": -4.2,
-   "prov": "Segovia"
-  },
-  {
    "id": "8210Y",
    "nombre": "Salvacañete",
-   "min": -4.1,
+   "min": -4.3,
    "prov": "Cuenca"
   },
   {

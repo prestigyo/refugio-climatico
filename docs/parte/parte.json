@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-06",
- "total": 847,
+ "total": 848,
  "tropicales": 0,
  "ecuatoriales": 0,
  "peor": {
@@ -53,14 +53,14 @@
    "prov": "Las Palmas"
   },
   {
-   "id": "C619X",
-   "nombre": "Agaete-Casco",
+   "id": "C659M",
+   "nombre": "Las Palmas de Gc. Plaza de la Feria",
    "min": 18.2,
    "prov": "Las Palmas"
   },
   {
-   "id": "C659M",
-   "nombre": "Las Palmas de Gc. Plaza de la Feria",
+   "id": "C619X",
+   "nombre": "Agaete-Casco",
    "min": 18.2,
    "prov": "Las Palmas"
   },
@@ -97,16 +97,16 @@
    "prov": "Segovia"
   },
   {
+   "id": "3319D",
+   "nombre": "Puerto el Pico",
+   "min": -4.1,
+   "prov": "Ávila"
+  },
+  {
    "id": "2182C",
    "nombre": "Rades",
    "min": -4.0,
    "prov": "Segovia"
-  },
-  {
-   "id": "3319D",
-   "nombre": "Puerto el Pico",
-   "min": -4.0,
-   "prov": "Ávila"
   },
   {
    "id": "6299I",
@@ -121,6 +121,12 @@
    "prov": "Huesca"
   },
   {
+   "id": "2471Y",
+   "nombre": "San Rafael",
+   "min": -3.7,
+   "prov": "Segovia"
+  },
+  {
    "id": "9839V",
    "nombre": "Cerler Cogulla",
    "min": -3.5,
@@ -131,12 +137,6 @@
    "nombre": "Port Aine l'Orri",
    "min": -3.4,
    "prov": "Lleida"
-  },
-  {
-   "id": "2471Y",
-   "nombre": "San Rafael",
-   "min": -3.3,
-   "prov": "Segovia"
   }
  ]
 }

@@ -1,142 +1,142 @@
 {
- "fecha": "2026-12-05",
- "total": 852,
- "tropicales": 1,
+ "fecha": "2026-12-06",
+ "total": 847,
+ "tropicales": 0,
  "ecuatoriales": 0,
  "peor": {
   "id": "C229J",
   "nombre": "Pájara-Puerto Morro Jable",
-  "min": 21.0,
+  "min": 19.3,
   "prov": "Las Palmas"
  },
  "mejor": {
-  "id": "3319D",
-  "nombre": "Puerto el Pico",
-  "min": -6.1,
-  "prov": "Ávila"
+  "id": "5511",
+  "nombre": "Pradollano Parque Nacional Sierra Nevada",
+  "min": -5.5,
+  "prov": "Granada"
  },
  "top_calor": [
   {
    "id": "C229J",
    "nombre": "Pájara-Puerto Morro Jable",
-   "min": 21.0,
+   "min": 19.3,
    "prov": "Las Palmas"
-  },
-  {
-   "id": "C919K",
-   "nombre": "Tacorón-Lapillas-Tortuga",
-   "min": 18.8,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C619X",
-   "nombre": "Agaete-Casco",
-   "min": 18.7,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C129V",
-   "nombre": "Fuencaliente-Salinas",
-   "min": 18.5,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C659M",
-   "nombre": "Las Palmas de Gc. Plaza de la Feria",
-   "min": 18.5,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C449C",
-   "nombre": "Santa Cruz de Tenerife",
-   "min": 18.4,
-   "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C929I",
    "nombre": "El Hierro/Aeropuerto",
-   "min": 18.3,
+   "min": 19.1,
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C839X",
-   "nombre": "Teguise la Graciosa-Helipuerto",
-   "min": 18.1,
+   "id": "C129V",
+   "nombre": "Fuencaliente-Salinas",
+   "min": 18.9,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C919K",
+   "nombre": "Tacorón-Lapillas-Tortuga",
+   "min": 18.9,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C639M",
+   "nombre": "San Bartolome Tirajana-C.Insular Turismo",
+   "min": 18.8,
    "prov": "Las Palmas"
   },
   {
-   "id": "C429I",
-   "nombre": "Tenerife/Sur",
-   "min": 17.9,
-   "prov": "Santa Cruz de Tenerife"
+   "id": "C689E",
+   "nombre": "Maspalomas",
+   "min": 18.8,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C619X",
+   "nombre": "Agaete-Casco",
+   "min": 18.2,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C659M",
+   "nombre": "Las Palmas de Gc. Plaza de la Feria",
+   "min": 18.2,
+   "prov": "Las Palmas"
   },
   {
    "id": "C939T",
    "nombre": "Sabinosa-Balneario",
-   "min": 17.8,
+   "min": 17.7,
    "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C249I",
+   "nombre": "Fuerteventura/Aeropuerto",
+   "min": 17.6,
+   "prov": "Las Palmas"
   }
  ],
  "top_fresco": [
   {
-   "id": "3319D",
-   "nombre": "Puerto el Pico",
-   "min": -6.1,
-   "prov": "Ávila"
+   "id": "5511",
+   "nombre": "Pradollano Parque Nacional Sierra Nevada",
+   "min": -5.5,
+   "prov": "Granada"
   },
   {
-   "id": "2828Y",
-   "nombre": "Barco de Avila",
+   "id": "9988B",
+   "nombre": "Cap de Vaquèira",
    "min": -4.6,
-   "prov": "Ávila"
-  },
-  {
-   "id": "9287A",
-   "nombre": "San Pedro Manrique",
-   "min": -4.5,
-   "prov": "Soria"
+   "prov": "Lleida"
   },
   {
    "id": "2135A",
    "nombre": "Fresno de Cantiespino",
-   "min": -4.3,
+   "min": -4.4,
    "prov": "Segovia"
   },
   {
-   "id": "2298",
-   "nombre": "Palacios de la Sierra",
-   "min": -4.3,
-   "prov": "Burgos"
+   "id": "2182C",
+   "nombre": "Rades",
+   "min": -4.0,
+   "prov": "Segovia"
   },
   {
-   "id": "8210Y",
-   "nombre": "Salvacañete",
-   "min": -4.3,
-   "prov": "Cuenca"
+   "id": "3319D",
+   "nombre": "Puerto el Pico",
+   "min": -4.0,
+   "prov": "Ávila"
   },
   {
-   "id": "2766E",
-   "nombre": "El Puente (Casa Forestal)",
+   "id": "6299I",
+   "nombre": "Laguna Seca Parque Nacional Sierra Nevada",
+   "min": -4.0,
+   "prov": "Granada"
+  },
+  {
+   "id": "9195C",
+   "nombre": "Astún - la Raca",
    "min": -3.8,
-   "prov": "Zamora"
+   "prov": "Huesca"
   },
   {
-   "id": "2465",
-   "nombre": "Segovia",
+   "id": "9839V",
+   "nombre": "Cerler Cogulla",
    "min": -3.5,
+   "prov": "Huesca"
+  },
+  {
+   "id": "9677",
+   "nombre": "Port Aine l'Orri",
+   "min": -3.4,
+   "prov": "Lleida"
+  },
+  {
+   "id": "2471Y",
+   "nombre": "San Rafael",
+   "min": -3.3,
    "prov": "Segovia"
-  },
-  {
-   "id": "2930Y",
-   "nombre": "Navasfrías",
-   "min": -3.5,
-   "prov": "Salamanca"
-  },
-  {
-   "id": "3104Y",
-   "nombre": "El Paular- Rascafría (Automática)",
-   "min": -3.0,
-   "prov": "Madrid"
   }
  ]
 }

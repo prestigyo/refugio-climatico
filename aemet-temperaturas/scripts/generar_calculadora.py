@@ -2286,14 +2286,18 @@ def vecinas_html(prov: str, site: str) -> str:
                f'acondicionado</a>. Si prefieres irte: '
                f'<a href="{site}/vacaciones-sin-calor/">dónde pasar unas vacaciones '
                f'sin calor</a>.</p>')
-    # Invierno: solo si algún municipio de la provincia no tuvo heladas en el
-    # último invierno evaluado (según su estación de referencia).
-    n_sin = sin_heladas_por_provincia().get(slug(prov), 0)
-    if n_sin:
+    # Invierno: a la página fija de la provincia (antes, a la tabla general con
+    # ?provincia=, que Google indexaba como página aparte). La cifra es la
+    # misma que da esa página: solo cuenta las estaciones con el último invierno
+    # del estudio medido.
+    n_sin, n_mun = sin_heladas_ultimo_por_provincia().get(slug(prov), (0, 0))
+    if n_mun:
+        ult = _inv_txt(cargar_sin_heladas()["inviernos"][-1])
+        texto = (f'{n_sin} municipio{"s" if n_sin != 1 else ""} de {prov} cuya estación '
+                 f'no registró heladas en el invierno {ult}' if n_sin else
+                 f'las heladas de {prov}, municipio a municipio')
         bloque += (f'<p class="vecinas">En invierno: '
-                   f'<a href="{site}/municipios-sin-heladas/?provincia={slug(prov)}#tabla">'
-                   f'{n_sin} municipio{"s" if n_sin != 1 else ""} de {prov} cuya estación '
-                   f'no registró heladas el último invierno</a>.</p>')
+                   f'<a href="{site}/municipios-sin-heladas/{slug(prov)}/">{texto}</a>.</p>')
     return bloque
 
 
@@ -5248,21 +5252,6 @@ def _slug_provincia_ign(nombre: str) -> str | None:
     return None
 
 
-def sin_heladas_por_provincia() -> dict:
-    """{slug de provincia: nº de municipios cuya estación no registró heladas en
-    el último invierno evaluado}. Vacío si no hay datos."""
-    d = cargar_sin_heladas()
-    out: dict = {}
-    if not d:
-        return out
-    for m in d["municipios"]:
-        if m.get("sin_heladas"):
-            s = _slug_provincia_ign(m["provincia"])
-            if s:
-                out[s] = out.get(s, 0) + 1
-    return out
-
-
 def _inv_txt(inv: int) -> str:
     return f"{inv}/{str(inv + 1)[2:]}"
 
@@ -5450,8 +5439,9 @@ __CSS_COMUN__
     <p class="fuente">Fuente: AEMET (temperaturas) · IGN (CNIG), Nomenclátor Geográfico de Municipios y Entidades de Población (municipios).</p>
 
     <h2 class="sec">Municipios sin heladas en el invierno __ULTIMO__, por provincia</h2>
-    <p class="p">Municipios cuya estación de referencia no registró ninguna noche a 0&nbsp;°C o menos entre el 1 de noviembre y el 31 de marzo. El enlace de cada provincia abre la tabla filtrada.</p>
+    <p class="p">Municipios cuya estación de referencia no registró ninguna noche a 0&nbsp;°C o menos entre el 1 de noviembre y el 31 de marzo. El enlace de cada provincia lleva a su página, con todos sus municipios.</p>
     __GRUPOS__
+    <p class="p">Todas las provincias, municipio a municipio: __TODAS_PROV__.</p>
 
     <h2 class="sec">Limitaciones</h2>
     <ul class="lim">
@@ -5700,7 +5690,14 @@ document.querySelectorAll("table.mun th").forEach(function(th){
   filtra();
  });
 });
-var qp=new URLSearchParams(location.search).get("provincia");
+/* ?provincia= era la tabla filtrada y Google la indexaba como página aparte.
+   Cada provincia tiene ahora su página fija: en la española se manda allí.
+   Para abrir la calculadora ya filtrada se usa #provincia=, que no es una URL
+   distinta para un buscador. La inglesa no tiene páginas por provincia. */
+var qs=new URLSearchParams(location.search).get("provincia");
+if(qs&&PN[qs]&&document.documentElement.lang==="es"){
+ location.replace(SITE+"/municipios-sin-heladas/"+qs+"/"); return; }
+var qp=qs||(location.hash.match(/^#provincia=([a-z0-9-]+)/)||[])[1];
 if(qp&&PN[qp]){ fprov.value=qp; prov.value=qp; prov.dispatchEvent(new Event("change"));
  filtra(); document.getElementById("tabla").scrollIntoView({block:"start"}); }
 else filtra();
@@ -5982,9 +5979,17 @@ def construir_pagina_sin_heladas(site: str, lang: str = "es") -> tuple[str, dict
             grupos.append(
                 # `translate="no"` se hereda: basta ponerlo en el div para que el
                 # traductor deje en paz los cientos de topónimos de dentro.
-                f'<div class="grupo" translate="no"><b><a href="{site}{ruta}?provincia={sp}#tabla">'
+                # La española enlaza la página fija de la provincia; la inglesa no
+                # tiene esas páginas y abre su tabla filtrada con #provincia=, que
+                # no es una URL aparte (?provincia= sí lo era, y Google la indexó).
+                f'<div class="grupo" translate="no"><b><a href="'
+                + (f'{site}{ruta}#provincia={sp}' if en else f'{site}{ruta}{sp}/')
+                + '">'
                 f'{_html.escape(nombres_prov[sp])}</a></b> ({len(nombres)}) '
                 + " · ".join(_html.escape(n) for n in nombres) + "</div>")
+    # Las 52 páginas de provincia, enlazadas desde la general (solo en español).
+    todas_prov = "" if en else " · ".join(
+        f'<a href="{site}{ruta}{sp}/">{_html.escape(nombres_prov[sp])}</a>' for sp in prov)
     etiqueta_cero = " (frost)" if en else " (helada)"
     opciones = "".join(
         f'<option value="{u}"{" selected" if u == 0 else ""}>'
@@ -6098,6 +6103,7 @@ def construir_pagina_sin_heladas(site: str, lang: str = "es") -> tuple[str, dict
                 .replace("__ULTIMO__", _inv_txt(ultimo))
                 .replace("__OPCIONES__", opciones)
                 .replace("__GRUPOS__", "".join(grupos))
+                .replace("__TODAS_PROV__", todas_prov)
                 .replace("__FAQ__", faq_html)
                 .replace("__T__", t_json)
                 .replace("__UMBRALES__", json.dumps(umbrales))
@@ -6108,6 +6114,262 @@ def construir_pagina_sin_heladas(site: str, lang: str = "es") -> tuple[str, dict
                 .replace("__HOME__", site + "/")
                 .replace("__SITE__", site))
     return html_out, ficheros
+
+
+# ---------------------------------------------------------------------------
+# PUEBLOS SIN HELADAS, PROVINCIA A PROVINCIA — /municipios-sin-heladas/<prov>/
+#
+# Por qué existen (2026-12-07). Search Console enseñaba la tabla filtrada
+# (?provincia=barcelona, ?provincia=tarragona, ?provincia=illes-balears) como
+# páginas aparte —188 impresiones en tres meses— aunque su canonical apuntaba a
+# la general. Las consultas visibles eran pueblos sueltos («aemet esplugues»,
+# «aemet es castell menorca»): Google buscaba una página por provincia con los
+# nombres de sus municipios, y no la había, porque la tabla se pinta con
+# JavaScript. Estas llevan la tabla de su provincia escrita en el HTML, con URL
+# propia; la de ?provincia= redirige aquí (ver el script de la general) y la
+# calculadora se abre ya filtrada con #provincia=, que no es una URL aparte.
+#
+# Mismas reglas que la general: el dato es de la ESTACIÓN, «sin heladas» se
+# juzga invierno a invierno y solo con la temperatura mínima.
+# OJO con `sin_heladas` del JSON: se refiere al ÚLTIMO INVIERNO DE LA SERIE DE
+# CADA ESTACIÓN, que no siempre es el último del estudio (en la edición de
+# 2026, 385 de 4.113 municipios se quedan entre 2021 y 2024). Toda frase que
+# diga «en el invierno X» cuenta solo los que tienen ese invierno medido.
+# ---------------------------------------------------------------------------
+def sin_heladas_ultimo_por_provincia() -> dict:
+    """{slug de provincia: (municipios cuya estación tiene medido el último
+    invierno del estudio y no registró heladas en él, municipios en total)}."""
+    d = cargar_sin_heladas()
+    out: dict = {}
+    if not d:
+        return out
+    ult = d["inviernos"][-1]
+    for m in d["municipios"]:
+        s = _slug_provincia_ign(m["provincia"])
+        if not s:
+            continue
+        n_sin, n = out.get(s, (0, 0))
+        limpio = bool(m.get("sin_heladas")) and m.get("invierno_evaluado") == ult
+        out[s] = (n_sin + limpio, n + 1)
+    return out
+
+
+PAGINA_SIN_HELADAS_PROV = r"""<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta name="description" content="__DESC__">
+<link rel="canonical" href="__URL__">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Ramón J. Lowesting">
+<meta property="og:type" content="website">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESC__">
+<meta property="og:url" content="__URL__">
+<meta property="og:image" content="__SITE__/og.png">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="__SITE__/og.png">
+<link rel="icon" type="image/svg+xml" href="__SITE__/favicon.svg">
+<script type="application/ld+json">__SCHEMA__</script>
+<style>__ESTILO__
+ .migas{font-size:13px;color:var(--muted);margin:0 0 14px}
+ .migas a{color:var(--muted)}
+ table.mun.fija{min-width:760px}
+ table.mun.fija th{cursor:default}
+ table.mun.fija th:hover{color:var(--muted)}
+ table.mun.fija td .sub{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+ table.mun.fija td.limpio{color:#8fd7bd;font-weight:700}
+</style>
+</head>
+<body>
+<div class="pg">
+  __NAV__
+
+  <header class="hero"><div class="in">
+    <p class="migas"><a href="__SITE__/">nochetropical.es</a> · <a href="__SITE__/municipios-sin-heladas/">Pueblos sin heladas</a> · __PROV__</p>
+    <p class="kick">Invierno · Datos de AEMET e IGN</p>
+    <h1>Pueblos sin heladas en __PROV__</h1>
+    __RESPUESTA__
+    <p class="lede">El dato es de la <b>estación de AEMET de referencia</b> de cada municipio, no del núcleo urbano: la más representativa en un radio de 35&nbsp;km, con la distancia y el desnivel a la vista. El desnivel es la principal fuente de diferencia, porque la temperatura baja alrededor de 0,6&nbsp;°C por cada 100&nbsp;m. Una <b>helada</b> es una noche con la mínima a 0&nbsp;°C o menos, y se cuenta invierno a invierno, del 1 de noviembre al 31 de marzo.</p>
+  </div></header>
+
+  <section><div class="in">
+    <h2 class="sec" id="tabla">__H2__</h2>
+    <p class="p">Municipios de más de 500 habitantes con una estación de AEMET dentro de los márgenes de distancia y desnivel, ordenados por las heladas que registra su estación en un invierno medio.</p>
+    <div class="twrap"><table class="mun fija">
+      <thead><tr><th scope="col">Municipio</th><th scope="col">Estación de referencia</th><th scope="col">Heladas por invierno</th><th scope="col">Inviernos sin heladas</th><th scope="col">Último invierno medido</th><th scope="col">Confianza</th></tr></thead>
+      <tbody translate="no">__FILAS__</tbody>
+    </table></div>
+    <p class="fuente"><b>Heladas por invierno:</b> media de noches con la mínima a 0&nbsp;°C o menos en los inviernos con datos completos de la estación (al menos el 90&nbsp;% de los días). <b>Desnivel:</b> altitud de la estación menos la del municipio. <b>Confianza:</b> alta si la estación está cerca y a una altitud parecida; con «orientativa», lo que pasa en el pueblo puede separarse más del dato. Fuente: AEMET (temperaturas) · IGN (CNIG), Nomenclátor Geográfico de Municipios y Entidades de Población (municipios).</p>
+
+    <h2 class="sec">Con otro umbral, o en otra provincia</h2>
+    <p class="p">Si tu límite no es la helada sino otra temperatura —las noches a 5&nbsp;°C o menos, por ejemplo—, abre la <a href="__SITE__/municipios-sin-heladas/#provincia=__SLUG__">calculadora con __PROV__ ya elegida</a>: cuenta las noches por debajo de cualquier grado entre −4 y 20&nbsp;°C y enseña la serie de cada municipio, invierno a invierno.</p>
+    __VECINAS__
+    <p class="p">La otra mitad del año: <a href="__SITE__/__SLUG__/">noches tropicales en __PROV__</a>. Y <a href="__SITE__/municipios-sin-heladas/">todas las provincias</a>, en la página general.</p>
+  </div></section>
+
+  __FOOTER__
+</div>
+</body>
+</html>
+"""
+
+
+def construir_paginas_sin_heladas_provincia(site: str) -> dict:
+    """{slug de provincia: html} para /municipios-sin-heladas/<slug>/. Vacío si
+    no hay datos de invierno."""
+    import html as _h
+    d = cargar_sin_heladas()
+    if not d or not d.get("municipios"):
+        return {}
+    inviernos = d["inviernos"]
+    ult = inviernos[-1]
+    nombres_prov = {slug(v): v for v in PROVINCIAS.values()}
+    por_prov: dict = {}
+    for m in d["municipios"]:
+        sp = _slug_provincia_ign(m["provincia"])
+        if sp in nombres_prov:
+            por_prov.setdefault(sp, []).append(m)
+
+    css_cerca = PAGINA_CERCA.split("<style>", 1)[1].split("__CSS_COMUN__", 1)[0]
+    estilo = (PAGINA_SIN_HELADAS.split("<style>", 1)[1].split("</style>", 1)[0]
+              .replace("__CSS_CERCA__", css_cerca)
+              .replace("__CSS_COMUN__", " " + _CSS_COMUN))
+
+    def es1(x: float) -> str:
+        return f"{x:.1f}".replace(".", ",")
+
+    def es_n(n: int) -> str:
+        return f"{n:,}".replace(",", ".")
+
+    def desnivel(dz: int) -> str:
+        return (f"+{dz}" if dz > 0 else str(dz)).replace("-", "−") + "&nbsp;m"
+
+    out = {}
+    for sp, ms in por_prov.items():
+        prov = nombres_prov[sp]
+        pe = _h.escape(prov)
+        ms = sorted(ms, key=lambda m: (m["heladas_por_año"], -m["inviernos_sin_heladas"],
+                                       clave_orden(m["nombre"])))
+        n = len(ms)
+        con_ult = [m for m in ms if m["invierno_evaluado"] == ult]
+        sin_ult = [m for m in con_ult if m["sin_heladas"]]
+        siempre = [m for m in ms if m["inviernos_sin_heladas"] == m["inviernos"]]
+        url = f"{site}/municipios-sin-heladas/{sp}/"
+
+        # --- La respuesta, en una frase que se pueda citar tal cual -------
+        # Ceuta y Melilla tienen un solo municipio: «1 de los 1» no se escribe.
+        if n == 1:
+            m0 = ms[0]
+            if con_ult:
+                resp = (f"En el invierno {_inv_txt(ult)}, la estación de AEMET de referencia de "
+                        f"{pe} <b>{'no registró ninguna helada' if sin_ult else 'registró al menos una helada'}</b>"
+                        " entre el 1 de noviembre y el 31 de marzo.")
+            else:
+                resp = (f"La estación de AEMET de referencia de {pe} no tiene medido el invierno "
+                        f"{_inv_txt(ult)}; la tabla da su último invierno.")
+            resp += (f" En sus {m0['inviernos']} inviernos medidos, "
+                     + ("no registró ninguna." if siempre else
+                        f"registró {es1(m0['heladas_por_año'])} heladas por invierno de media."))
+        elif sin_ult:
+            resp = (f"En el invierno {_inv_txt(ult)}, la estación de AEMET de referencia de "
+                    f"<b>{es_n(len(sin_ult))} de los {es_n(n)} municipios</b> de {pe} con más "
+                    "de 500 habitantes no registró ninguna helada: ninguna noche a 0&nbsp;°C o "
+                    "menos entre el 1 de noviembre y el 31 de marzo.")
+        elif con_ult:
+            resp = (f"En el invierno {_inv_txt(ult)}, <b>todas las estaciones de referencia de "
+                    f"{pe}</b> que lo tienen medido registraron al menos una helada"
+                    + (f" (las de {es_n(len(con_ult))} de sus {es_n(n)} municipios con más de "
+                       "500 habitantes)." if len(con_ult) < n else
+                       f", las de sus {es_n(n)} municipios con más de 500 habitantes."))
+        else:
+            resp = (f"Ninguna estación de referencia de {pe} tiene medido el invierno "
+                    f"{_inv_txt(ult)}; la tabla da el último invierno de cada una.")
+        if n == 1:
+            pass
+        elif siempre:
+            lo, hi = (min(m["inviernos"] for m in siempre), max(m["inviernos"] for m in siempre))
+            tramo = f"{lo} inviernos" if lo == hi else f"entre {lo} y {hi}, según la estación"
+            resp += (f" En <b>{es_n(len(siempre))}</b> "
+                     f"{'municipio' if len(siempre) == 1 else 'municipios'}, la estación no "
+                     f"registró ninguna en ninguno de sus inviernos medidos ({tramo}).")
+        else:
+            m0 = ms[0]
+            resp += (f" El que menos: <b>{_h.escape(m0['nombre'])}</b>, con "
+                     f"{es1(m0['heladas_por_año'])} heladas por invierno de media en su "
+                     f"estación ({_h.escape(m0['estacion_nombre'])}, a "
+                     f"{es1(m0['distancia_km'])}&nbsp;km).")
+        respuesta = f'<p class="lede ans">{resp}</p>'
+
+        if n == 1:
+            desc = (f"Heladas por invierno en {prov} según su estación de AEMET de referencia: "
+                    f"{ms[0]['inviernos']} inviernos medidos, uno a uno.")
+        elif sin_ult:
+            desc = (f"La estación de AEMET de {es_n(len(sin_ult))} de los {es_n(n)} municipios "
+                    f"de {prov} no registró heladas en el invierno {_inv_txt(ult)}. Heladas "
+                    "por invierno, pueblo a pueblo.")
+        else:
+            desc = (f"Heladas por invierno en los {es_n(n)} municipios de {prov} con más de "
+                    "500 habitantes, según su estación de AEMET de referencia. Pueblo a pueblo.")
+
+        filas = []
+        for m in ms:
+            ie = m["invierno_evaluado"]
+            limpio = bool(m["sin_heladas"])
+            conf = m["confianza"]
+            cls_l = ' class="limpio"' if limpio else ""
+            filas.append(
+                f'<tr><td><b>{_h.escape(m["nombre"])}</b>'
+                f'<span class="sub">{es_n(m["poblacion"])} hab.</span></td>'
+                f'<td>{_h.escape(m["estacion_nombre"])}<span class="sub">'
+                f'{es1(m["distancia_km"])}&nbsp;km · {desnivel(m["delta_altitud"])}</span></td>'
+                f'<td class="n">{es1(m["heladas_por_año"])}</td>'
+                f'<td class="n">{m["inviernos_sin_heladas"]} de {m["inviernos"]}</td>'
+                f'<td{cls_l}>{_inv_txt(ie)} · {"sin heladas" if limpio else "con heladas"}</td>'
+                f'<td><span class="conf c-{conf[0]}">{_h.escape(conf)}</span></td></tr>')
+
+        vec = [v for v in VECINAS.get(prov, []) if slug(v) in por_prov]
+        vecinas = ("<p class=\"p\">Provincias vecinas: " + " · ".join(
+            f'<a href="{site}/municipios-sin-heladas/{slug(v)}/">{_h.escape(v)}</a>'
+            for v in vec) + ".</p>") if vec else ""
+
+        migas = [("nochetropical.es", site + "/"),
+                 ("Pueblos sin heladas", site + "/municipios-sin-heladas/"),
+                 (prov, url)]
+        schema = json.dumps({"@context": "https://schema.org", "@graph": [
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": nom, "item": dest}
+                for i, (nom, dest) in enumerate(migas)]},
+            {"@type": "WebPage", "name": f"Pueblos sin heladas en {prov}", "url": url,
+             "description": desc, "inLanguage": "es-ES",
+             "about": {"@type": "Place", "name": prov,
+                       "address": {"@type": "PostalAddress", "addressRegion": prov,
+                                   "addressCountry": "ES"}},
+             "isBasedOn": ["https://opendata.aemet.es", "https://centrodedescargas.cnig.es"],
+             "author": {"@type": "Person", "name": "Ramón J. Lowesting",
+                        "url": site + "/sobre-el-proyecto/"}}]}, ensure_ascii=False)
+
+        out[sp] = (PAGINA_SIN_HELADAS_PROV
+                   .replace("__ESTILO__", estilo)
+                   .replace("__NAV__", nav_html(""))
+                   .replace("__FOOTER__", FOOTER_HTML)
+                   .replace("__SCHEMA__", schema)
+                   .replace("__TITLE__", _h.escape(f"Pueblos sin heladas en {prov}: datos por municipio"))
+                   .replace("__DESC__", _h.escape(desc))
+                   .replace("__URL__", url)
+                   .replace("__RESPUESTA__", respuesta)
+                   .replace("__H2__", f"El municipio de {pe}" if n == 1 else
+                            f"Los {es_n(n)} municipios de {pe}, de menos a más heladas")
+                   .replace("__FILAS__", "".join(filas))
+                   .replace("__VECINAS__", vecinas)
+                   .replace("__PROV__", pe)
+                   .replace("__SLUG__", sp)
+                   .replace("__HOME__", site + "/")
+                   .replace("__SITE__", site))
+    return out
 
 # ===========================================================================
 # EL CONFORTÓMETRO: termómetro colectivo de sensación nocturna.
@@ -19045,6 +19307,12 @@ def main() -> int:
             destino.parent.mkdir(parents=True, exist_ok=True)
             destino.write_text(contenido, encoding="utf-8")
         print(f"   municipios-sin-heladas: página + {len(ficheros_sh)} ficheros de datos")
+        por_prov_sh = construir_paginas_sin_heladas_provincia(site)
+        for sp, html_p in por_prov_sh.items():
+            (DOCS_DIR / "municipios-sin-heladas" / sp).mkdir(parents=True, exist_ok=True)
+            (DOCS_DIR / "municipios-sin-heladas" / sp / "index.html").write_text(
+                html_p, encoding="utf-8")
+        print(f"   municipios-sin-heladas: {len(por_prov_sh)} páginas de provincia")
     else:
         print("   municipios-sin-heladas: sin datos (ejecuta preparar_municipios.py); se omite")
     # El confortómetro (ciencia ciudadana) + tmin-zonas.json: la última mínima
@@ -19621,3 +19889,5 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+# ─── FIN DE ARCHIVO · generar_calculadora.py ───

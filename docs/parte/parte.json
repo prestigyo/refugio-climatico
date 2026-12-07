@@ -1,79 +1,79 @@
 {
- "fecha": "2026-12-06",
- "total": 848,
- "tropicales": 0,
+ "fecha": "2026-12-07",
+ "total": 847,
+ "tropicales": 4,
  "ecuatoriales": 0,
  "peor": {
-  "id": "C229J",
-  "nombre": "Pájara-Puerto Morro Jable",
-  "min": 19.3,
-  "prov": "Las Palmas"
+  "id": "C129V",
+  "nombre": "Fuencaliente-Salinas",
+  "min": 20.7,
+  "prov": "Santa Cruz de Tenerife"
  },
  "mejor": {
   "id": "5511",
   "nombre": "Pradollano Parque Nacional Sierra Nevada",
-  "min": -5.5,
+  "min": -8.0,
   "prov": "Granada"
  },
  "top_calor": [
   {
-   "id": "C229J",
-   "nombre": "Pájara-Puerto Morro Jable",
-   "min": 19.3,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C929I",
-   "nombre": "El Hierro/Aeropuerto",
-   "min": 19.1,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
    "id": "C129V",
    "nombre": "Fuencaliente-Salinas",
-   "min": 18.9,
+   "min": 20.7,
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C919K",
-   "nombre": "Tacorón-Lapillas-Tortuga",
-   "min": 18.9,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C639M",
-   "nombre": "San Bartolome Tirajana-C.Insular Turismo",
-   "min": 18.8,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C689E",
-   "nombre": "Maspalomas",
-   "min": 18.8,
+   "id": "C659M",
+   "nombre": "Las Palmas de Gc. Plaza de la Feria",
+   "min": 20.2,
    "prov": "Las Palmas"
   },
   {
    "id": "C619X",
    "nombre": "Agaete-Casco",
-   "min": 18.2,
+   "min": 20.0,
    "prov": "Las Palmas"
   },
   {
-   "id": "C659M",
-   "nombre": "Las Palmas de Gc. Plaza de la Feria",
-   "min": 18.2,
+   "id": "C649R",
+   "nombre": "Telde-Melenara",
+   "min": 20.0,
    "prov": "Las Palmas"
   },
   {
-   "id": "C939T",
-   "nombre": "Sabinosa-Balneario",
-   "min": 17.7,
+   "id": "C449C",
+   "nombre": "Santa Cruz de Tenerife",
+   "min": 19.6,
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C249I",
-   "nombre": "Fuerteventura/Aeropuerto",
-   "min": 17.6,
+   "id": "C239N",
+   "nombre": "Tuineje-Puerto Gran Tarajal",
+   "min": 19.5,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C429I",
+   "nombre": "Tenerife/Sur",
+   "min": 19.5,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C649I",
+   "nombre": "Las Palmas de Gran Canaria/Gando",
+   "min": 19.5,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C689E",
+   "nombre": "Maspalomas",
+   "min": 19.5,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C639U",
+   "nombre": "San Bartolome Tirajana (el Matorral)",
+   "min": 19.4,
    "prov": "Las Palmas"
   }
  ],
@@ -81,62 +81,62 @@
   {
    "id": "5511",
    "nombre": "Pradollano Parque Nacional Sierra Nevada",
-   "min": -5.5,
+   "min": -8.0,
    "prov": "Granada"
   },
   {
-   "id": "9988B",
-   "nombre": "Cap de Vaquèira",
+   "id": "5516D",
+   "nombre": "Sierra Nevada - Radiotelescopio",
+   "min": -6.0,
+   "prov": "Granada"
+  },
+  {
+   "id": "9287A",
+   "nombre": "San Pedro Manrique",
+   "min": -5.1,
+   "prov": "Soria"
+  },
+  {
+   "id": "2192C",
+   "nombre": "Cuéllar",
+   "min": -4.9,
+   "prov": "Segovia"
+  },
+  {
+   "id": "2766E",
+   "nombre": "El Puente (Casa Forestal)",
+   "min": -4.7,
+   "prov": "Zamora"
+  },
+  {
+   "id": "9001D",
+   "nombre": "Nestares",
+   "min": -4.6,
+   "prov": "Cantabria"
+  },
+  {
+   "id": "9657X",
+   "nombre": "Esterri d'Àneu",
    "min": -4.6,
    "prov": "Lleida"
   },
   {
-   "id": "2135A",
-   "nombre": "Fresno de Cantiespino",
+   "id": "2243A",
+   "nombre": "Aguilar de Campoo",
    "min": -4.4,
-   "prov": "Segovia"
+   "prov": "Palencia"
   },
   {
-   "id": "3319D",
-   "nombre": "Puerto el Pico",
-   "min": -4.1,
-   "prov": "Ávila"
-  },
-  {
-   "id": "2182C",
-   "nombre": "Rades",
-   "min": -4.0,
-   "prov": "Segovia"
-  },
-  {
-   "id": "6299I",
-   "nombre": "Laguna Seca Parque Nacional Sierra Nevada",
-   "min": -4.0,
-   "prov": "Granada"
-  },
-  {
-   "id": "9195C",
-   "nombre": "Astún - la Raca",
-   "min": -3.8,
-   "prov": "Huesca"
-  },
-  {
-   "id": "2471Y",
-   "nombre": "San Rafael",
-   "min": -3.7,
-   "prov": "Segovia"
-  },
-  {
-   "id": "9839V",
-   "nombre": "Cerler Cogulla",
-   "min": -3.5,
-   "prov": "Huesca"
-  },
-  {
-   "id": "9677",
-   "nombre": "Port Aine l'Orri",
-   "min": -3.4,
+   "id": "9590",
+   "nombre": "Martinet",
+   "min": -4.4,
    "prov": "Lleida"
+  },
+  {
+   "id": "2048A",
+   "nombre": "Morón de Almazán",
+   "min": -4.3,
+   "prov": "Soria"
   }
  ]
 }

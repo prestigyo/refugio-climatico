@@ -1,32 +1,38 @@
 {
- "fecha": "2026-12-07",
- "total": 847,
- "tropicales": 4,
+ "fecha": "2026-12-08",
+ "total": 844,
+ "tropicales": 5,
  "ecuatoriales": 0,
  "peor": {
   "id": "C129V",
   "nombre": "Fuencaliente-Salinas",
-  "min": 20.7,
+  "min": 20.4,
   "prov": "Santa Cruz de Tenerife"
  },
  "mejor": {
-  "id": "5511",
-  "nombre": "Pradollano Parque Nacional Sierra Nevada",
-  "min": -8.0,
-  "prov": "Granada"
+  "id": "9016X",
+  "nombre": "Cubillo de Ebro",
+  "min": -7.3,
+  "prov": "Cantabria"
  },
  "top_calor": [
   {
    "id": "C129V",
    "nombre": "Fuencaliente-Salinas",
-   "min": 20.7,
+   "min": 20.4,
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C659M",
-   "nombre": "Las Palmas de Gc. Plaza de la Feria",
+   "id": "C139E",
+   "nombre": "La Palma/Aeropuerto",
+   "min": 20.3,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C929I",
+   "nombre": "El Hierro/Aeropuerto",
    "min": 20.2,
-   "prov": "Las Palmas"
+   "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C619X",
@@ -35,108 +41,102 @@
    "prov": "Las Palmas"
   },
   {
-   "id": "C649R",
-   "nombre": "Telde-Melenara",
+   "id": "C659M",
+   "nombre": "Las Palmas de Gc. Plaza de la Feria",
    "min": 20.0,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C449C",
-   "nombre": "Santa Cruz de Tenerife",
-   "min": 19.6,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C239N",
-   "nombre": "Tuineje-Puerto Gran Tarajal",
-   "min": 19.5,
    "prov": "Las Palmas"
   },
   {
    "id": "C429I",
    "nombre": "Tenerife/Sur",
-   "min": 19.5,
+   "min": 19.9,
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C649I",
-   "nombre": "Las Palmas de Gran Canaria/Gando",
-   "min": 19.5,
+   "id": "C329Z",
+   "nombre": "San Sebastián de la Gomera",
+   "min": 19.8,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C239N",
+   "nombre": "Tuineje-Puerto Gran Tarajal",
+   "min": 19.7,
    "prov": "Las Palmas"
   },
   {
-   "id": "C689E",
-   "nombre": "Maspalomas",
-   "min": 19.5,
-   "prov": "Las Palmas"
+   "id": "C449C",
+   "nombre": "Santa Cruz de Tenerife",
+   "min": 19.7,
+   "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C639U",
-   "nombre": "San Bartolome Tirajana (el Matorral)",
-   "min": 19.4,
+   "id": "C649R",
+   "nombre": "Telde-Melenara",
+   "min": 19.7,
    "prov": "Las Palmas"
   }
  ],
  "top_fresco": [
   {
-   "id": "5511",
-   "nombre": "Pradollano Parque Nacional Sierra Nevada",
-   "min": -8.0,
-   "prov": "Granada"
-  },
-  {
-   "id": "5516D",
-   "nombre": "Sierra Nevada - Radiotelescopio",
-   "min": -6.0,
-   "prov": "Granada"
-  },
-  {
-   "id": "9287A",
-   "nombre": "San Pedro Manrique",
-   "min": -5.1,
-   "prov": "Soria"
+   "id": "9016X",
+   "nombre": "Cubillo de Ebro",
+   "min": -7.3,
+   "prov": "Cantabria"
   },
   {
    "id": "2192C",
    "nombre": "Cuéllar",
-   "min": -4.9,
+   "min": -6.3,
    "prov": "Segovia"
+  },
+  {
+   "id": "2298",
+   "nombre": "Palacios de la Sierra",
+   "min": -6.2,
+   "prov": "Burgos"
+  },
+  {
+   "id": "3130C",
+   "nombre": "Sigüenza",
+   "min": -6.2,
+   "prov": "Guadalajara"
+  },
+  {
+   "id": "3319D",
+   "nombre": "Puerto el Pico",
+   "min": -5.9,
+   "prov": "Ávila"
+  },
+  {
+   "id": "9998X",
+   "nombre": "Bello",
+   "min": -5.9,
+   "prov": "Teruel"
   },
   {
    "id": "2766E",
    "nombre": "El Puente (Casa Forestal)",
-   "min": -4.7,
+   "min": -5.8,
    "prov": "Zamora"
   },
   {
-   "id": "9001D",
-   "nombre": "Nestares",
-   "min": -4.6,
-   "prov": "Cantabria"
+   "id": "9374X",
+   "nombre": "Santa Eulalia del Campo",
+   "min": -5.8,
+   "prov": "Teruel"
   },
   {
-   "id": "9657X",
-   "nombre": "Esterri d'Àneu",
-   "min": -4.6,
-   "prov": "Lleida"
-  },
-  {
-   "id": "2243A",
-   "nombre": "Aguilar de Campoo",
-   "min": -4.4,
-   "prov": "Palencia"
+   "id": "3013",
+   "nombre": "Molina de Aragón",
+   "min": -5.7,
+   "prov": "Guadalajara"
   },
   {
    "id": "9590",
    "nombre": "Martinet",
-   "min": -4.4,
+   "min": -5.7,
    "prov": "Lleida"
-  },
-  {
-   "id": "2048A",
-   "nombre": "Morón de Almazán",
-   "min": -4.3,
-   "prov": "Soria"
   }
  ]
 }

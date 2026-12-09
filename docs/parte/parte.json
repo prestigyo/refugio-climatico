@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-09",
- "total": 804,
+ "total": 822,
  "tropicales": 5,
  "ecuatoriales": 0,
  "peor": {
@@ -91,6 +91,12 @@
    "prov": "Guadalajara"
   },
   {
+   "id": "9374X",
+   "nombre": "Santa Eulalia del Campo",
+   "min": -6.5,
+   "prov": "Teruel"
+  },
+  {
    "id": "1541B",
    "nombre": "Villablino",
    "min": -6.3,
@@ -131,12 +137,6 @@
    "nombre": "Calamocha",
    "min": -5.6,
    "prov": "Teruel"
-  },
-  {
-   "id": "2048A",
-   "nombre": "Morón de Almazán",
-   "min": -5.5,
-   "prov": "Soria"
   }
  ]
 }

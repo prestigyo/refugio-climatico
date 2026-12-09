@@ -1,44 +1,44 @@
 {
- "fecha": "2026-12-08",
- "total": 845,
+ "fecha": "2026-12-09",
+ "total": 804,
  "tropicales": 5,
  "ecuatoriales": 0,
  "peor": {
-  "id": "C129V",
-  "nombre": "Fuencaliente-Salinas",
-  "min": 20.4,
+  "id": "C929I",
+  "nombre": "El Hierro/Aeropuerto",
+  "min": 20.7,
   "prov": "Santa Cruz de Tenerife"
  },
  "mejor": {
-  "id": "9016X",
-  "nombre": "Cubillo de Ebro",
-  "min": -7.3,
-  "prov": "Cantabria"
+  "id": "2298",
+  "nombre": "Palacios de la Sierra",
+  "min": -6.8,
+  "prov": "Burgos"
  },
  "top_calor": [
   {
-   "id": "C129V",
-   "nombre": "Fuencaliente-Salinas",
-   "min": 20.4,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C139E",
-   "nombre": "La Palma/Aeropuerto",
-   "min": 20.3,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
    "id": "C929I",
    "nombre": "El Hierro/Aeropuerto",
-   "min": 20.2,
+   "min": 20.7,
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C619X",
-   "nombre": "Agaete-Casco",
+   "id": "C129V",
+   "nombre": "Fuencaliente-Salinas",
+   "min": 20.0,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C239N",
+   "nombre": "Tuineje-Puerto Gran Tarajal",
    "min": 20.0,
    "prov": "Las Palmas"
+  },
+  {
+   "id": "C449C",
+   "nombre": "Santa Cruz de Tenerife",
+   "min": 20.0,
+   "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C659M",
@@ -47,96 +47,96 @@
    "prov": "Las Palmas"
   },
   {
-   "id": "C429I",
-   "nombre": "Tenerife/Sur",
+   "id": "C139E",
+   "nombre": "La Palma/Aeropuerto",
    "min": 19.9,
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C329Z",
-   "nombre": "San Sebastián de la Gomera",
-   "min": 19.8,
+   "id": "C449F",
+   "nombre": "Anaga-Col. Rep. Argentina",
+   "min": 19.9,
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C239N",
-   "nombre": "Tuineje-Puerto Gran Tarajal",
+   "id": "C229J",
+   "nombre": "Pájara-Puerto Morro Jable",
    "min": 19.7,
    "prov": "Las Palmas"
   },
   {
-   "id": "C449C",
-   "nombre": "Santa Cruz de Tenerife",
+   "id": "C249I",
+   "nombre": "Fuerteventura/Aeropuerto",
    "min": 19.7,
-   "prov": "Santa Cruz de Tenerife"
+   "prov": "Las Palmas"
   },
   {
-   "id": "C649R",
-   "nombre": "Telde-Melenara",
+   "id": "C689E",
+   "nombre": "Maspalomas",
    "min": 19.7,
    "prov": "Las Palmas"
   }
  ],
  "top_fresco": [
   {
-   "id": "9016X",
-   "nombre": "Cubillo de Ebro",
-   "min": -7.3,
-   "prov": "Cantabria"
-  },
-  {
-   "id": "2192C",
-   "nombre": "Cuéllar",
-   "min": -6.3,
-   "prov": "Segovia"
-  },
-  {
    "id": "2298",
    "nombre": "Palacios de la Sierra",
-   "min": -6.2,
+   "min": -6.8,
    "prov": "Burgos"
-  },
-  {
-   "id": "3130C",
-   "nombre": "Sigüenza",
-   "min": -6.2,
-   "prov": "Guadalajara"
-  },
-  {
-   "id": "3319D",
-   "nombre": "Puerto el Pico",
-   "min": -5.9,
-   "prov": "Ávila"
-  },
-  {
-   "id": "9998X",
-   "nombre": "Bello",
-   "min": -5.9,
-   "prov": "Teruel"
-  },
-  {
-   "id": "2766E",
-   "nombre": "El Puente (Casa Forestal)",
-   "min": -5.8,
-   "prov": "Zamora"
-  },
-  {
-   "id": "9374X",
-   "nombre": "Santa Eulalia del Campo",
-   "min": -5.8,
-   "prov": "Teruel"
   },
   {
    "id": "3013",
    "nombre": "Molina de Aragón",
-   "min": -5.7,
+   "min": -6.7,
    "prov": "Guadalajara"
   },
   {
-   "id": "9590",
-   "nombre": "Martinet",
-   "min": -5.7,
-   "prov": "Lleida"
+   "id": "1541B",
+   "nombre": "Villablino",
+   "min": -6.3,
+   "prov": "León"
+  },
+  {
+   "id": "3130C",
+   "nombre": "Sigüenza",
+   "min": -6.1,
+   "prov": "Guadalajara"
+  },
+  {
+   "id": "9998X",
+   "nombre": "Bello",
+   "min": -6.0,
+   "prov": "Teruel"
+  },
+  {
+   "id": "1735X",
+   "nombre": "Xinzo de Limia",
+   "min": -5.9,
+   "prov": "Ourense"
+  },
+  {
+   "id": "2084Y",
+   "nombre": "Ucero",
+   "min": -5.9,
+   "prov": "Soria"
+  },
+  {
+   "id": "2192C",
+   "nombre": "Cuéllar",
+   "min": -5.8,
+   "prov": "Segovia"
+  },
+  {
+   "id": "9381I",
+   "nombre": "Calamocha",
+   "min": -5.6,
+   "prov": "Teruel"
+  },
+  {
+   "id": "2048A",
+   "nombre": "Morón de Almazán",
+   "min": -5.5,
+   "prov": "Soria"
   }
  ]
 }

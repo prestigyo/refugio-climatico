@@ -1,38 +1,32 @@
 {
- "fecha": "2026-12-09",
- "total": 822,
- "tropicales": 5,
+ "fecha": "2026-12-10",
+ "total": 848,
+ "tropicales": 3,
  "ecuatoriales": 0,
  "peor": {
   "id": "C929I",
   "nombre": "El Hierro/Aeropuerto",
-  "min": 20.7,
+  "min": 20.6,
   "prov": "Santa Cruz de Tenerife"
  },
  "mejor": {
-  "id": "2298",
-  "nombre": "Palacios de la Sierra",
-  "min": -6.8,
-  "prov": "Burgos"
+  "id": "9374X",
+  "nombre": "Santa Eulalia del Campo",
+  "min": -7.1,
+  "prov": "Teruel"
  },
  "top_calor": [
   {
    "id": "C929I",
    "nombre": "El Hierro/Aeropuerto",
-   "min": 20.7,
+   "min": 20.6,
    "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C129V",
    "nombre": "Fuencaliente-Salinas",
-   "min": 20.0,
+   "min": 20.1,
    "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C239N",
-   "nombre": "Tuineje-Puerto Gran Tarajal",
-   "min": 20.0,
-   "prov": "Las Palmas"
   },
   {
    "id": "C449C",
@@ -41,14 +35,8 @@
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C659M",
-   "nombre": "Las Palmas de Gc. Plaza de la Feria",
-   "min": 20.0,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C139E",
-   "nombre": "La Palma/Aeropuerto",
+   "id": "C329Z",
+   "nombre": "San Sebastián de la Gomera",
    "min": 19.9,
    "prov": "Santa Cruz de Tenerife"
   },
@@ -59,30 +47,42 @@
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C229J",
-   "nombre": "Pájara-Puerto Morro Jable",
-   "min": 19.7,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C249I",
-   "nombre": "Fuerteventura/Aeropuerto",
-   "min": 19.7,
-   "prov": "Las Palmas"
-  },
-  {
    "id": "C689E",
    "nombre": "Maspalomas",
    "min": 19.7,
    "prov": "Las Palmas"
+  },
+  {
+   "id": "C639M",
+   "nombre": "San Bartolome Tirajana-C.Insular Turismo",
+   "min": 19.6,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C659M",
+   "nombre": "Las Palmas de Gc. Plaza de la Feria",
+   "min": 19.6,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C619X",
+   "nombre": "Agaete-Casco",
+   "min": 19.5,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C919K",
+   "nombre": "Tacorón-Lapillas-Tortuga",
+   "min": 19.5,
+   "prov": "Santa Cruz de Tenerife"
   }
  ],
  "top_fresco": [
   {
-   "id": "2298",
-   "nombre": "Palacios de la Sierra",
-   "min": -6.8,
-   "prov": "Burgos"
+   "id": "9374X",
+   "nombre": "Santa Eulalia del Campo",
+   "min": -7.1,
+   "prov": "Teruel"
   },
   {
    "id": "3013",
@@ -91,51 +91,51 @@
    "prov": "Guadalajara"
   },
   {
-   "id": "9374X",
-   "nombre": "Santa Eulalia del Campo",
-   "min": -6.5,
-   "prov": "Teruel"
-  },
-  {
-   "id": "1541B",
-   "nombre": "Villablino",
-   "min": -6.3,
-   "prov": "León"
-  },
-  {
-   "id": "3130C",
-   "nombre": "Sigüenza",
-   "min": -6.1,
-   "prov": "Guadalajara"
+   "id": "2766E",
+   "nombre": "El Puente (Casa Forestal)",
+   "min": -6.4,
+   "prov": "Zamora"
   },
   {
    "id": "9998X",
    "nombre": "Bello",
-   "min": -6.0,
+   "min": -6.3,
    "prov": "Teruel"
   },
   {
-   "id": "1735X",
-   "nombre": "Xinzo de Limia",
-   "min": -5.9,
-   "prov": "Ourense"
+   "id": "2298",
+   "nombre": "Palacios de la Sierra",
+   "min": -6.2,
+   "prov": "Burgos"
   },
   {
-   "id": "2084Y",
-   "nombre": "Ucero",
-   "min": -5.9,
-   "prov": "Soria"
+   "id": "2828Y",
+   "nombre": "Barco de Avila",
+   "min": -6.1,
+   "prov": "Ávila"
   },
   {
-   "id": "2192C",
-   "nombre": "Cuéllar",
+   "id": "3319D",
+   "nombre": "Puerto el Pico",
+   "min": -6.1,
+   "prov": "Ávila"
+  },
+  {
+   "id": "2182C",
+   "nombre": "Rades",
    "min": -5.8,
    "prov": "Segovia"
   },
   {
+   "id": "1541B",
+   "nombre": "Villablino",
+   "min": -5.7,
+   "prov": "León"
+  },
+  {
    "id": "9381I",
    "nombre": "Calamocha",
-   "min": -5.6,
+   "min": -5.5,
    "prov": "Teruel"
   }
  ]

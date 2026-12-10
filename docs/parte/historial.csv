@@ -204,9 +204,10 @@ fecha,total,tropicales,ecuatoriales,peor,peor_prov,peor_min,mejor,mejor_prov,mej
 2026-12-01,806,0,0,Fuencaliente,Santa Cruz de Tenerife,19.3,Esterri D'àneu,Lleida,-5.7
 2026-12-02,794,0,0,Sta.Cruz de Tenerife,Santa Cruz de Tenerife,18.8,Puerto del Pico,Ávila,-5.3
 2026-12-03,788,0,0,Fuencaliente,Santa Cruz de Tenerife,19.3,Puerto del Pico,Ávila,-5.6
-2026-12-04,795,0,0,Pájara,Las Palmas,19.8,Puerto del Pico,Ávila,-7.0
-2026-12-05,852,1,0,Pájara-Puerto Morro Jable,Las Palmas,21.0,Puerto el Pico,Ávila,-6.1
-2026-12-06,848,0,0,Pájara-Puerto Morro Jable,Las Palmas,19.3,Pradollano Parque Nacional Sierra Nevada,Granada,-5.5
+2026-12-04,800,0,0,Pájara,Las Palmas,19.8,Puerto del Pico,Ávila,-7.0
+2026-12-05,804,1,0,Pájara,Las Palmas,20.2,Puerto del Pico,Ávila,-6.1
+2026-12-06,804,0,0,Pájara,Las Palmas,19.3,"Pradollano, Parque Nacional Sierra Nevada",Granada,-8.0
 2026-12-07,847,4,0,Fuencaliente-Salinas,Santa Cruz de Tenerife,20.7,Pradollano Parque Nacional Sierra Nevada,Granada,-8.0
 2026-12-08,845,5,0,Fuencaliente-Salinas,Santa Cruz de Tenerife,20.4,Cubillo de Ebro,Cantabria,-7.3
 2026-12-09,822,5,0,El Hierro/Aeropuerto,Santa Cruz de Tenerife,20.7,Palacios de la Sierra,Burgos,-6.8
+2026-12-10,848,3,0,El Hierro/Aeropuerto,Santa Cruz de Tenerife,20.6,Santa Eulalia del Campo,Teruel,-7.1

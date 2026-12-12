@@ -1,6 +1,6 @@
 # refugio-climatico — contexto del proyecto para Claude Code
 
-> Última revisión: 2026-12-03. Este fichero no se actualiza solo: si cambias la
+> Última revisión: 2026-12-12. Este fichero no se actualiza solo: si cambias la
 > estructura, añades un workflow o publicas una sección nueva, actualízalo en el
 > mismo commit.
 
@@ -41,7 +41,7 @@ refugio-climatico/
 
 | Script | Qué escribe en `docs/` |
 |---|---|
-| `generar_calculadora.py` (9.300 líneas, el núcleo) | `index.html` (reportaje + calculadora), las **52 landings de provincia**, `ranking-noches-tropicales/`, `prensa/`, `metodologia/`, `confortometro/`, `observatorio-del-descanso/`, `ola-de-calor/`, `la-espana-que-nunca-se-colorea/`, `refugios-climaticos-naturales-cerca-de-mi/`, `refugios-y-espana-vaciada/`, `hoteles-refugio-climatico/`, `tu-hotel/`, `tu-pueblo/`, `dormir-con-calor/`, `dormir-con-manta-en-verano/`, `vacaciones-sin-calor/`, `informes/`, `estudios/`, `en/` (versión inglesa: `en/best-climate-in-spain-year-round/`, `en/find-your-winter-address/` + `en/winter-stations.json`, `en/mild-winter/` y una página por sello, `en/winter-in-spain-long-stay/`, `en/climate-in-your-town/` + sus `towns.json` y `stations.json`), `badges/`, `sitemap.xml`, `robots.txt`, `favicon.svg`, `.nojekyll`, `CNAME` |
+| `generar_calculadora.py` (9.300 líneas, el núcleo) | `index.html` (reportaje + calculadora), las **52 landings de provincia**, `ranking-noches-tropicales/`, `prensa/`, `metodologia/`, `confortometro/`, `observatorio-del-descanso/`, `ola-de-calor/`, `la-espana-que-nunca-se-colorea/`, `refugios-climaticos-naturales-cerca-de-mi/`, `refugios-y-espana-vaciada/`, `hoteles-refugio-climatico/`, `tu-hotel/`, `tu-pueblo/`, `dormir-con-calor/`, `dormir-con-manta-en-verano/`, `vacaciones-sin-calor/`, `informes/`, `estudios/`, `en/` (versión inglesa: `en/best-climate-in-spain-year-round/`, `en/find-your-winter-address/` + `en/winter-stations.json`, `en/mild-winter/` y una página por sello, `en/winter-in-spain-long-stay/`, `en/climate-in-your-town/` + sus `towns.json` y `stations.json`), `badges/`, `sitemap.xml`, `robots.txt`, `llms.txt`, `favicon.svg`, `.nojekyll`, `CNAME` |
 | `generar_miniaturas.py` | `miniaturas/<slug-provincia>.png` (1200×1200, la que usa Google) y `miniaturas/<slug-provincia>-og.png` (1200×630, la de redes) — silueta de la provincia + sus estaciones coloreadas + la cifra grande. Además las **7 páginas en inglés** (`miniaturas/en-*.png`), con España entera y sus 857 estaciones: ahí **el color codifica temperatura, nunca juicio** — en las de verano rojo = noche caliente (`color_nt`), en las de invierno azul = noche helada (`color_helada`), y en la de la herramienta de estancia azul = semanas sin un día que llegue a 18 °C (`color_sin_terraza`, sobre `estancia_por_ventana.csv`). Por eso el mismo tono cálido es malo en verano y bueno en invierno: la escala dice cuánto calor hace y es la estación del año la que decide si conviene. También `miniaturas/indice.json`, que dice qué provincias llevan mapa: lo lee `generar_calculadora.py` para escribir un `alt` que describa la imagen de verdad (Ceuta y Melilla no llevan silueta). **Tiene que correr ANTES que `generar_calculadora.py`**, y así está en el workflow |
 | `generar_calculadora.py` (descargas) | Copia a `datos/` los CSV de análisis que respaldan las fichas `Dataset`: `refugios_nocturnos_ranking.csv`, `horas_dormibles.csv`, `invierno_por_estacion.csv`, `invierno_por_temporada.csv` (1,1 MB). `tendencia_estaciones.csv` se copió a mano, porque su página también se mantiene a mano. Sin ellos las fichas irían sin `distribution` |
 | `generar_pagina_mapa.py` | `mapa-estaciones/index.html` — mapa interactivo, provincias y puntos proyectados en Python con la misma `project()`, sin librerías JS |
@@ -657,6 +657,15 @@ Los outputs se commitean automáticamente (los workflows tienen permiso de escri
   cuando solo cinco se ejecutan. Pasó el 2026-10-10 arreglando la geolocalización:
   parche aplicado a seis sitios, uno de ellos inerte. Si de verdad se quiere la
   referencia, que viva en un fichero aparte y no dentro del núcleo.
+- **`llms.txt` (desde 2026-12-12)** lo escribe `escribir_llms_txt()` justo después del
+  sitemap y sobre **las mismas páginas indexables**: toma título y descripción del HTML de
+  cada una, así que no puede anunciar una página que no existe ni una cifra que la página
+  ya no dice. Lleva arriba las reglas para leer las cifras —`> 20,0`, media **jun-ago**,
+  dato de estación y no de municipio, parte provisional, licencia y forma de citar—, que
+  es justo lo que la web no explica en ningún sitio (ver «Verano hay que decir SIEMPRE
+  cuál»). **Sin fecha del día**, y el título del parte va fijo (`LLMS_TITULO_FIJO`): si no,
+  cambiaría en cada build. `PERIODO_VERANOS` («2017–2026») está escrito a mano, como en el
+  resto de páginas: hay que cambiarlo con la edición de 2027.
 - **No hay tests.** Serían bienvenidos para los parsers de fechas y la conversión DMS→decimal.
 - **`docs/` pesa lo suyo** (GIFs de 2-5 MB, 219 certificados PNG) y `datos/` son 217 MB versionados. Sostenible hoy, vigilarlo.
 

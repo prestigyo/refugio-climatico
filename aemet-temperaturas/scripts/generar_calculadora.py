@@ -31,6 +31,7 @@ import sys
 import urllib.request
 import unicodedata
 from datetime import date
+from html import unescape as _desescapar
 from pathlib import Path
 
 
@@ -19201,6 +19202,133 @@ SCROLL_CUE = (
 )
 
 
+# ─── llms.txt ─────────────────────────────────────────────────────────────
+# Un índice en Markdown para los asistentes de IA (propuesta de llmstxt.org):
+# qué es el sitio, cómo leer sus cifras sin equivocarse y qué páginas importan.
+# Se escribe al final del build, sobre las MISMAS páginas indexables que el
+# sitemap, y toma el título y la descripción de cada una de su propio HTML:
+# así no puede anunciar una página que no existe ni una cifra que la página
+# ya no dice. Sin fecha del día a propósito: si nada cambia, el fichero no
+# cambia y no ensucia el commit diario.
+PERIODO_VERANOS = "2017–2026"   # el mismo que dicen las páginas; cambia con la edición de 2027
+
+LLMS_ESENCIALES = [
+    ("", "Portada y calculadora"),
+    ("noches-tropicales", None),
+    ("ranking-noches-tropicales", None),
+    ("metodologia", None),
+    ("mapa-estaciones", None),
+    ("prensa", None),
+    ("aviso-legal", None),
+    ("sobre-el-proyecto", None),
+]
+LLMS_HERRAMIENTAS = ["refugios-climaticos-naturales-cerca-de-mi", "evolucion-noches-tropicales",
+                     "municipios-sin-heladas", "confortometro", "observatorio-del-descanso"]
+LLMS_OPCIONALES = ["parte", "certificados", "hoteles-refugio-climatico", "tu-hotel", "tu-pueblo"]
+# El título del parte cambia cada día («3 estaciones no bajaron…»): con él, el
+# fichero cambiaría a diario sin que cambie nada que importe.
+LLMS_TITULO_FIJO = {"parte": "El parte de la noche"}
+LLMS_CSV = {
+    "refugios_nocturnos_ranking.csv": "una fila por estación de AEMET: noches tropicales y ecuatoriales "
+                                      "al año (media jun-ago), mínima media de verano, altitud, coordenadas y tendencia",
+    "horas_dormibles.csv": "por estación, horas de la noche por debajo de 20 °C (mediana, peor y mejor noche), "
+                           "del archivo horario; cubre pocas noches de final del verano de 2026",
+    "invierno_por_estacion.csv": "por estación, resumen de los inviernos (1 nov – 31 mar): noches bajo 10 °C, "
+                                 "heladas, días que llegan a 18 °C, rachas",
+    "invierno_por_temporada.csv": "lo mismo, una fila por estación y temporada de invierno",
+    "tendencia_estaciones.csv": "por estación, pendiente de noches tropicales por verano (jun-sep) con su "
+                                "intervalo de confianza al 95 % y la serie año a año",
+}
+
+
+def _llms_meta(f: Path) -> tuple[str, str]:
+    """(título sin la coletilla de marca, meta description) de una página."""
+    try:
+        s = f.read_text(encoding="utf-8")
+    except OSError:
+        return "", ""
+    t = re.search(r"<title>(.*?)</title>", s, re.S)
+    d = re.search(r'<meta name="description" content="([^"]*)"', s)
+    titulo = _desescapar(t.group(1).strip()) if t else ""
+    titulo = re.sub(r"\s+[|·]\s+(NocheTropical\.es|Noche Tropical|nochetropical\.es|Refugio Climático)\s*$",
+                    "", titulo)
+    return titulo, (_desescapar(d.group(1)).strip() if d else "")
+
+
+def escribir_llms_txt(paginas: list, site: str, datos: dict, total: int) -> str:
+    def redirige(f: Path) -> bool:
+        try:
+            return 'http-equiv="refresh"' in f.read_text(encoding="utf-8")
+        except OSError:
+            return True
+    # Las páginas que solo redirigen no se anuncian. En el build ya no llegan
+    # aquí (REDIRECCIONES las saca del sitemap), pero el filtro no cuesta nada
+    # y no depende de que alguien se acuerde de apuntar la redirección.
+    por_rel = {rel: f for rel, f in paginas if not redirige(f)}
+    usadas: set = set()
+
+    def enlace(rel: str, titulo: str | None = None, nota: str | None = None) -> str:
+        f = por_rel.get(rel)
+        if f is None:
+            return ""
+        usadas.add(rel)
+        t, d = _llms_meta(f)
+        url = f"{site}/{rel}/" if rel else site + "/"
+        texto = nota if nota is not None else d
+        return f"- [{titulo or t}]({url})" + (f": {texto}" if texto else "")
+
+    def bloque(cabecera: str, lineas: list) -> str:
+        lineas = [x for x in lineas if x]
+        return f"\n## {cabecera}\n\n" + "\n".join(lineas) + "\n" if lineas else ""
+
+    provincias = sorted({slug(p) for p in datos["provincias"]} & set(por_rel),
+                        key=lambda r: clave_orden(_llms_meta(por_rel[r])[0]))
+    c = datos["meta"]["contraste"]
+
+    def dec(v) -> str:
+        return f"{float(v):.1f}".replace(".", ",")
+
+    cab = f"""# nochetropical.es · Refugio Climático
+
+> Dónde se sigue durmiendo fresco en España en verano y dónde la noche no refresca, estación a estación. Noches tropicales medidas por {total} estaciones meteorológicas de AEMET en {len(provincias)} provincias, veranos {PERIODO_VERANOS}. Proyecto de datos independiente; no es un organismo oficial ni hace previsiones.
+
+Cómo leer las cifras del sitio sin equivocarse:
+
+- **Noche tropical** = temperatura mínima **por encima de 20,0 °C** (estrictamente mayor). Noche ecuatorial = por encima de 25,0 °C.
+- **«Noches tropicales al año»** en el ranking, el mapa y las fichas provinciales es la **media de junio, julio y agosto** de los veranos {PERIODO_VERANOS} con dato. No es el año natural: esa ventana deja fuera en torno a una quinta parte de las noches tropicales del año (septiembre y octubre sobre todo), y en Canarias más de la mitad. Al comparar cifras, usar siempre la misma ventana.
+- **El dato es de la estación, no del municipio.** Cada cifra sale de una estación concreta de AEMET (con su nombre, provincia y altitud); no se interpola entre estaciones. Dos pueblos cercanos a distinta altitud pueden tener noches muy distintas.
+- **El parte de la noche** ({site}/parte/) usa la observación en tiempo real de AEMET: datos provisionales, sin validar, y su recuento es el de estaciones cuya mínima no bajó de 20 °C.
+- **Ejemplo del contraste que mide el sitio:** {c['refugio']['loc']} ({c['refugio']['prov']}, {c['refugio']['alt']} m) tiene {dec(c['refugio']['nt'])} noches tropicales al año; {c['horno']['loc']} ({c['horno']['prov']}, {c['horno']['alt']} m), {dec(c['horno']['nt'])}.
+- **Fuente y licencia:** los datos meteorológicos son de AEMET OpenData; el tratamiento, de nochetropical.es. Los datos se publican bajo CC BY 4.0; los textos, el diseño y la marca están reservados. Forma de citar: «Fuente: AEMET · nochetropical.es (Refugio Climático), datos bajo CC BY 4.0». Detalles en {site}/aviso-legal/.
+"""
+    partes = [cab]
+    partes.append(bloque("Lo esencial", [enlace(r, t) for r, t in LLMS_ESENCIALES]))
+    partes.append(bloque(f"Fichas por provincia ({len(provincias)})", [enlace(r) for r in provincias]
+                         + [f"- Cada ficha enlaza su tabla de estaciones en CSV: {site}/<provincia>/datos.csv"]))
+    partes.append(bloque("Herramientas", [enlace(r) for r in LLMS_HERRAMIENTAS]))
+    estudios = sorted(r for r in por_rel
+                      if r and "/" not in r and not r.startswith("en")
+                      and r not in usadas and r not in LLMS_OPCIONALES)
+    partes.append(bloque("Estudios y artículos", [enlace(r) for r in estudios]))
+    ingles = ["en"] + sorted(r for r in por_rel if r.startswith("en/") and r.count("/") == 1)
+    partes.append(bloque("In English", [enlace(r) for r in ingles]))
+    csv_dir = DOCS_DIR / "datos"
+    csvs = [f"- [{n}]({site}/datos/{n}): {d}" for n, d in LLMS_CSV.items() if (csv_dir / n).exists()]
+    partes.append(bloque("Datos descargables (CSV, CC BY 4.0)", csvs))
+    opcional = [enlace(r, LLMS_TITULO_FIJO.get(r)) for r in LLMS_OPCIONALES]
+    for base, que in (("hoteles-refugio-climatico", "una ficha por alojamiento"),
+                      ("certificados", "una página por pueblo certificado"),
+                      ("municipios-sin-heladas", "una página por provincia"),
+                      ("en/mild-winter", "one page per place with the seal")):
+        n = sum(1 for r in por_rel if r.startswith(base + "/") and r.count("/") == base.count("/") + 1)
+        if n:
+            opcional.append(f"- {site}/{base}/…/ — {n} páginas más ({que}), enlazadas desde su índice")
+    partes.append(bloque("Optional", opcional))
+    texto = "".join(partes)
+    (DOCS_DIR / "llms.txt").write_text(texto, encoding="utf-8")
+    return f"{len(texto.encode()) // 1024} KB, {texto.count('](')} enlaces"
+
+
 def main() -> int:
     estaciones, total = cargar_estaciones()
     datos = construir_datos(estaciones, total)
@@ -19848,6 +19976,7 @@ def main() -> int:
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + filas + "\n</urlset>\n", encoding="utf-8")
+    print("   llms.txt: " + escribir_llms_txt(paginas, site, datos, total))
     # El índice se construye al final, con docs/ ya escrito: así refleja lo que
     # de verdad se publica. Y /buscar/ va antes de revisar_enlaces() para que el
     # enlace del pie no salga como roto.

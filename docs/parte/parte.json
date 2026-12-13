@@ -127,16 +127,16 @@
    "prov": "Ávila"
   },
   {
+   "id": "2930Y",
+   "nombre": "Navasfrías",
+   "min": -4.5,
+   "prov": "Salamanca"
+  },
+  {
    "id": "9590",
    "nombre": "Martinet",
    "min": -4.4,
    "prov": "Lleida"
-  },
-  {
-   "id": "2775X",
-   "nombre": "Villardeciervos",
-   "min": -4.3,
-   "prov": "Zamora"
   }
  ]
 }

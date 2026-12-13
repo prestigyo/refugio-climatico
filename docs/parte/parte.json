@@ -1,142 +1,142 @@
 {
- "fecha": "2026-12-12",
+ "fecha": "2026-12-13",
  "total": 849,
- "tropicales": 3,
+ "tropicales": 2,
  "ecuatoriales": 0,
  "peor": {
-  "id": "C919K",
-  "nombre": "Tacorón-Lapillas-Tortuga",
-  "min": 20.8,
+  "id": "C129V",
+  "nombre": "Fuencaliente-Salinas",
+  "min": 20.2,
   "prov": "Santa Cruz de Tenerife"
  },
  "mejor": {
-  "id": "9988B",
-  "nombre": "Cap de Vaquèira",
-  "min": -6.5,
-  "prov": "Lleida"
+  "id": "2766E",
+  "nombre": "El Puente (Casa Forestal)",
+  "min": -5.5,
+  "prov": "Zamora"
  },
  "top_calor": [
   {
-   "id": "C919K",
-   "nombre": "Tacorón-Lapillas-Tortuga",
-   "min": 20.8,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
    "id": "C129V",
    "nombre": "Fuencaliente-Salinas",
-   "min": 20.5,
+   "min": 20.2,
    "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C929I",
    "nombre": "El Hierro/Aeropuerto",
-   "min": 20.1,
+   "min": 20.0,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C449C",
+   "nombre": "Santa Cruz de Tenerife",
+   "min": 19.7,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C919K",
+   "nombre": "Tacorón-Lapillas-Tortuga",
+   "min": 19.7,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C139E",
+   "nombre": "La Palma/Aeropuerto",
+   "min": 19.3,
    "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C639M",
    "nombre": "San Bartolome Tirajana-C.Insular Turismo",
-   "min": 19.6,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C659M",
-   "nombre": "Las Palmas de Gc. Plaza de la Feria",
-   "min": 19.5,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C139E",
-   "nombre": "La Palma/Aeropuerto",
-   "min": 19.4,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C689E",
-   "nombre": "Maspalomas",
-   "min": 19.4,
+   "min": 18.6,
    "prov": "Las Palmas"
   },
   {
    "id": "C229J",
    "nombre": "Pájara-Puerto Morro Jable",
-   "min": 19.1,
+   "min": 18.4,
    "prov": "Las Palmas"
   },
   {
-   "id": "C019V",
-   "nombre": "Yaiza-Playa Blanca",
-   "min": 18.8,
+   "id": "C249I",
+   "nombre": "Fuerteventura/Aeropuerto",
+   "min": 18.4,
    "prov": "Las Palmas"
   },
   {
-   "id": "C449C",
-   "nombre": "Santa Cruz de Tenerife",
-   "min": 18.7,
+   "id": "C329Z",
+   "nombre": "San Sebastián de la Gomera",
+   "min": 18.4,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C429I",
+   "nombre": "Tenerife/Sur",
+   "min": 18.3,
    "prov": "Santa Cruz de Tenerife"
   }
  ],
  "top_fresco": [
   {
-   "id": "9988B",
-   "nombre": "Cap de Vaquèira",
-   "min": -6.5,
-   "prov": "Lleida"
-  },
-  {
-   "id": "9195C",
-   "nombre": "Astún - la Raca",
-   "min": -6.2,
-   "prov": "Huesca"
-  },
-  {
-   "id": "9677",
-   "nombre": "Port Aine l'Orri",
-   "min": -5.6,
-   "prov": "Lleida"
-  },
-  {
    "id": "2766E",
    "nombre": "El Puente (Casa Forestal)",
-   "min": -5.1,
+   "min": -5.5,
    "prov": "Zamora"
   },
   {
    "id": "2863C",
    "nombre": "Pedraza de Alba-Vallelargo",
-   "min": -4.9,
+   "min": -5.2,
    "prov": "Salamanca"
   },
   {
-   "id": "2626Y",
-   "nombre": "Sahechores-Helipuerto",
-   "min": -4.6,
-   "prov": "León"
+   "id": "9374X",
+   "nombre": "Santa Eulalia del Campo",
+   "min": -5.2,
+   "prov": "Teruel"
   },
   {
-   "id": "2734D",
-   "nombre": "Astorga-Depósito Agua",
-   "min": -4.2,
-   "prov": "León"
+   "id": "8245Y",
+   "nombre": "Mira",
+   "min": -5.1,
+   "prov": "Cuenca"
+  },
+  {
+   "id": "8210Y",
+   "nombre": "Salvacañete",
+   "min": -5.0,
+   "prov": "Cuenca"
+  },
+  {
+   "id": "9988B",
+   "nombre": "Cap de Vaquèira",
+   "min": -5.0,
+   "prov": "Lleida"
+  },
+  {
+   "id": "3130C",
+   "nombre": "Sigüenza",
+   "min": -4.7,
+   "prov": "Guadalajara"
   },
   {
    "id": "3319D",
    "nombre": "Puerto el Pico",
-   "min": -4.1,
+   "min": -4.7,
    "prov": "Ávila"
+  },
+  {
+   "id": "9590",
+   "nombre": "Martinet",
+   "min": -4.4,
+   "prov": "Lleida"
   },
   {
    "id": "2775X",
    "nombre": "Villardeciervos",
-   "min": -3.7,
+   "min": -4.3,
    "prov": "Zamora"
-  },
-  {
-   "id": "2930Y",
-   "nombre": "Navasfrías",
-   "min": -3.5,
-   "prov": "Salamanca"
   }
  ]
 }

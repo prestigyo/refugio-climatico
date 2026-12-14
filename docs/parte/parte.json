@@ -1,142 +1,142 @@
 {
- "fecha": "2026-12-13",
- "total": 849,
- "tropicales": 2,
+ "fecha": "2026-12-14",
+ "total": 850,
+ "tropicales": 0,
  "ecuatoriales": 0,
  "peor": {
-  "id": "C129V",
-  "nombre": "Fuencaliente-Salinas",
-  "min": 20.2,
+  "id": "C329Z",
+  "nombre": "San Sebastián de la Gomera",
+  "min": 19.4,
   "prov": "Santa Cruz de Tenerife"
  },
  "mejor": {
-  "id": "2766E",
-  "nombre": "El Puente (Casa Forestal)",
-  "min": -5.5,
-  "prov": "Zamora"
+  "id": "3319D",
+  "nombre": "Puerto el Pico",
+  "min": -6.7,
+  "prov": "Ávila"
  },
  "top_calor": [
   {
-   "id": "C129V",
-   "nombre": "Fuencaliente-Salinas",
-   "min": 20.2,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C929I",
-   "nombre": "El Hierro/Aeropuerto",
-   "min": 20.0,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C449C",
-   "nombre": "Santa Cruz de Tenerife",
-   "min": 19.7,
+   "id": "C329Z",
+   "nombre": "San Sebastián de la Gomera",
+   "min": 19.4,
    "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C919K",
    "nombre": "Tacorón-Lapillas-Tortuga",
-   "min": 19.7,
+   "min": 19.4,
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C139E",
-   "nombre": "La Palma/Aeropuerto",
+   "id": "C689E",
+   "nombre": "Maspalomas",
    "min": 19.3,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C929I",
+   "nombre": "El Hierro/Aeropuerto",
+   "min": 19.3,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C449C",
+   "nombre": "Santa Cruz de Tenerife",
+   "min": 19.1,
    "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C639M",
    "nombre": "San Bartolome Tirajana-C.Insular Turismo",
-   "min": 18.6,
+   "min": 19.0,
    "prov": "Las Palmas"
+  },
+  {
+   "id": "C129V",
+   "nombre": "Fuencaliente-Salinas",
+   "min": 18.8,
+   "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C229J",
    "nombre": "Pájara-Puerto Morro Jable",
-   "min": 18.4,
+   "min": 18.8,
    "prov": "Las Palmas"
   },
   {
    "id": "C249I",
    "nombre": "Fuerteventura/Aeropuerto",
-   "min": 18.4,
+   "min": 18.8,
    "prov": "Las Palmas"
   },
   {
-   "id": "C329Z",
-   "nombre": "San Sebastián de la Gomera",
-   "min": 18.4,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C429I",
-   "nombre": "Tenerife/Sur",
-   "min": 18.3,
+   "id": "C939T",
+   "nombre": "Sabinosa-Balneario",
+   "min": 18.7,
    "prov": "Santa Cruz de Tenerife"
   }
  ],
  "top_fresco": [
   {
-   "id": "2766E",
-   "nombre": "El Puente (Casa Forestal)",
-   "min": -5.5,
-   "prov": "Zamora"
-  },
-  {
-   "id": "2863C",
-   "nombre": "Pedraza de Alba-Vallelargo",
-   "min": -5.2,
-   "prov": "Salamanca"
+   "id": "3319D",
+   "nombre": "Puerto el Pico",
+   "min": -6.7,
+   "prov": "Ávila"
   },
   {
    "id": "9374X",
    "nombre": "Santa Eulalia del Campo",
-   "min": -5.2,
+   "min": -6.4,
    "prov": "Teruel"
   },
   {
-   "id": "8245Y",
-   "nombre": "Mira",
-   "min": -5.1,
-   "prov": "Cuenca"
+   "id": "2766E",
+   "nombre": "El Puente (Casa Forestal)",
+   "min": -6.0,
+   "prov": "Zamora"
+  },
+  {
+   "id": "3130C",
+   "nombre": "Sigüenza",
+   "min": -5.7,
+   "prov": "Guadalajara"
+  },
+  {
+   "id": "2298",
+   "nombre": "Palacios de la Sierra",
+   "min": -5.6,
+   "prov": "Burgos"
+  },
+  {
+   "id": "3013",
+   "nombre": "Molina de Aragón",
+   "min": -5.3,
+   "prov": "Guadalajara"
   },
   {
    "id": "8210Y",
    "nombre": "Salvacañete",
-   "min": -5.0,
+   "min": -4.9,
    "prov": "Cuenca"
   },
   {
    "id": "9988B",
    "nombre": "Cap de Vaquèira",
-   "min": -5.0,
+   "min": -4.9,
    "prov": "Lleida"
   },
   {
-   "id": "3130C",
-   "nombre": "Sigüenza",
+   "id": "9998X",
+   "nombre": "Bello",
+   "min": -4.9,
+   "prov": "Teruel"
+  },
+  {
+   "id": "1541B",
+   "nombre": "Villablino",
    "min": -4.7,
-   "prov": "Guadalajara"
-  },
-  {
-   "id": "3319D",
-   "nombre": "Puerto el Pico",
-   "min": -4.7,
-   "prov": "Ávila"
-  },
-  {
-   "id": "2930Y",
-   "nombre": "Navasfrías",
-   "min": -4.5,
-   "prov": "Salamanca"
-  },
-  {
-   "id": "9590",
-   "nombre": "Martinet",
-   "min": -4.4,
-   "prov": "Lleida"
+   "prov": "León"
   }
  ]
 }

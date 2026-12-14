@@ -1,9 +1,9 @@
 {
  "periodo": {
   "ini": "2026-08-29",
-  "fin": "2026-12-07",
-  "noches": 96,
-  "pares": 72839,
+  "fin": "2026-12-14",
+  "noches": 99,
+  "pares": 73731,
   "estaciones": 819
  },
  "ventana": {
@@ -13,7 +13,7 @@
  "minimas": [
   {
    "min": -4,
-   "n": 107,
+   "n": 125,
    "peor": 9,
    "mejor": 9,
    "mediana": 9,
@@ -22,7 +22,7 @@
   },
   {
    "min": -3,
-   "n": 156,
+   "n": 180,
    "peor": 9,
    "mejor": 9,
    "mediana": 9.0,
@@ -31,16 +31,7 @@
   },
   {
    "min": -2,
-   "n": 341,
-   "peor": 9,
-   "mejor": 9,
-   "mediana": 9,
-   "p10": 9,
-   "p90": 9
-  },
-  {
-   "min": -1,
-   "n": 470,
+   "n": 374,
    "peor": 9,
    "mejor": 9,
    "mediana": 9.0,
@@ -48,8 +39,17 @@
    "p90": 9
   },
   {
+   "min": -1,
+   "n": 521,
+   "peor": 9,
+   "mejor": 9,
+   "mediana": 9,
+   "p10": 9,
+   "p90": 9
+  },
+  {
    "min": 0,
-   "n": 813,
+   "n": 865,
    "peor": 9,
    "mejor": 9,
    "mediana": 9,
@@ -58,7 +58,7 @@
   },
   {
    "min": 1,
-   "n": 924,
+   "n": 976,
    "peor": 1,
    "mejor": 9,
    "mediana": 9.0,
@@ -67,7 +67,7 @@
   },
   {
    "min": 2,
-   "n": 1352,
+   "n": 1408,
    "peor": 9,
    "mejor": 9,
    "mediana": 9.0,
@@ -76,7 +76,7 @@
   },
   {
    "min": 3,
-   "n": 1332,
+   "n": 1396,
    "peor": 9,
    "mejor": 9,
    "mediana": 9.0,
@@ -85,7 +85,7 @@
   },
   {
    "min": 4,
-   "n": 1977,
+   "n": 2037,
    "peor": 9,
    "mejor": 9,
    "mediana": 9,
@@ -94,7 +94,7 @@
   },
   {
    "min": 5,
-   "n": 1928,
+   "n": 1978,
    "peor": 8,
    "mejor": 9,
    "mediana": 9.0,
@@ -103,7 +103,7 @@
   },
   {
    "min": 6,
-   "n": 2881,
+   "n": 2933,
    "peor": 8,
    "mejor": 9,
    "mediana": 9,
@@ -112,7 +112,7 @@
   },
   {
    "min": 7,
-   "n": 2652,
+   "n": 2692,
    "peor": 8,
    "mejor": 9,
    "mediana": 9.0,
@@ -121,16 +121,16 @@
   },
   {
    "min": 8,
-   "n": 3685,
+   "n": 3724,
    "peor": 7,
    "mejor": 9,
-   "mediana": 9,
+   "mediana": 9.0,
    "p10": 9,
    "p90": 9
   },
   {
    "min": 9,
-   "n": 3488,
+   "n": 3518,
    "peor": 6,
    "mejor": 9,
    "mediana": 9.0,
@@ -139,43 +139,43 @@
   },
   {
    "min": 10,
-   "n": 4466,
+   "n": 4501,
    "peor": 6,
    "mejor": 9,
-   "mediana": 9.0,
+   "mediana": 9,
    "p10": 9,
    "p90": 9
   },
   {
    "min": 11,
-   "n": 3970,
+   "n": 3995,
    "peor": 4,
    "mejor": 9,
-   "mediana": 9.0,
+   "mediana": 9,
    "p10": 9,
    "p90": 9
   },
   {
    "min": 12,
-   "n": 5126,
+   "n": 5149,
    "peor": 3,
    "mejor": 9,
-   "mediana": 9.0,
+   "mediana": 9,
    "p10": 9,
    "p90": 9
   },
   {
    "min": 13,
-   "n": 4166,
+   "n": 4183,
    "peor": 4,
    "mejor": 9,
-   "mediana": 9.0,
+   "mediana": 9,
    "p10": 9,
    "p90": 9
   },
   {
    "min": 14,
-   "n": 5124,
+   "n": 5148,
    "peor": 2,
    "mejor": 9,
    "mediana": 9.0,
@@ -184,25 +184,25 @@
   },
   {
    "min": 15,
-   "n": 3913,
+   "n": 3940,
    "peor": 2,
    "mejor": 9,
-   "mediana": 9,
+   "mediana": 9.0,
    "p10": 7,
    "p90": 9
   },
   {
    "min": 16,
-   "n": 4617,
+   "n": 4642,
    "peor": 2,
    "mejor": 9,
-   "mediana": 9,
+   "mediana": 9.0,
    "p10": 6,
    "p90": 9
   },
   {
    "min": 17,
-   "n": 3258,
+   "n": 3274,
    "peor": 1,
    "mejor": 9,
    "mediana": 9.0,
@@ -211,7 +211,7 @@
   },
   {
    "min": 18,
-   "n": 3730,
+   "n": 3752,
    "peor": 1,
    "mejor": 9,
    "mediana": 7.0,
@@ -220,16 +220,16 @@
   },
   {
    "min": 19,
-   "n": 2723,
+   "n": 2748,
    "peor": 1,
    "mejor": 9,
-   "mediana": 4,
+   "mediana": 4.0,
    "p10": 1,
    "p90": 9
   },
   {
    "min": 20,
-   "n": 2868,
+   "n": 2884,
    "peor": 0,
    "mejor": 9,
    "mediana": 0.0,
@@ -238,7 +238,7 @@
   },
   {
    "min": 21,
-   "n": 1824,
+   "n": 1826,
    "peor": 0,
    "mejor": 0,
    "mediana": 0.0,
@@ -294,43 +294,43 @@
  "cruces": [
   {
    "hora": 0,
-   "n": 2301
+   "n": 2303
   },
   {
    "hora": 1,
-   "n": 1889
+   "n": 1890
   },
   {
    "hora": 2,
-   "n": 1513
+   "n": 1518
   },
   {
    "hora": 3,
-   "n": 1260
+   "n": 1265
   },
   {
    "hora": 4,
-   "n": 1205
+   "n": 1208
   },
   {
    "hora": 5,
-   "n": 999
+   "n": 1000
   },
   {
    "hora": 6,
-   "n": 828
+   "n": 831
   },
   {
    "hora": 7,
-   "n": 731
+   "n": 732
   },
   {
    "hora": 23,
-   "n": 53879
+   "n": 54739
   },
   {
    "hora": "nunca",
-   "n": 8234
+   "n": 8245
   }
  ],
  "tramos": [
@@ -340,20 +340,20 @@
   },
   {
    "etq": "menos de 4 h",
-   "n": 10
+   "n": 8
   },
   {
    "etq": "de 4 a 7 h",
-   "n": 23
+   "n": 22
   },
   {
    "etq": "7 h o más",
-   "n": 748
+   "n": 751
   }
  ],
  "estaciones_resumidas": 817,
  "mediana_h20": 9.0,
- "mediana_h18": 9,
+ "mediana_h18": 9.0,
  "sin_respiro": {
   "n": 0,
   "lista": []
@@ -363,10 +363,10 @@
    "nombre": "RASCAFRÍA",
    "provincia": "MADRID",
    "altitud": 1159,
-   "h20_mediana": 9,
+   "h20_mediana": 9.0,
    "h20_peor": 9,
    "h20_mejor": 9,
-   "noches": 91,
+   "noches": 92,
    "noches_sin_alivio": 0,
    "cruce_20_tipico": 23,
    "tira": [
@@ -824,6 +824,11 @@
      "noche": "2026-12-07",
      "tmin": -2.0,
      "h": 9
+    },
+    {
+     "noche": "2026-12-08",
+     "tmin": -3.7,
+     "h": 9
     }
    ]
   },
@@ -831,10 +836,10 @@
    "nombre": "MADRID, RETIRO",
    "provincia": "MADRID",
    "altitud": 667,
-   "h20_mediana": 9.0,
+   "h20_mediana": 9,
    "h20_peor": 0,
    "h20_mejor": 9,
-   "noches": 96,
+   "noches": 97,
    "noches_sin_alivio": 16,
    "cruce_20_tipico": 23,
    "tira": [
@@ -1317,6 +1322,11 @@
      "noche": "2026-12-07",
      "tmin": 6.8,
      "h": 9
+    },
+    {
+     "noche": "2026-12-08",
+     "tmin": 4.1,
+     "h": 9
     }
    ]
   },
@@ -1324,10 +1334,10 @@
    "nombre": "CAPDEPERA",
    "provincia": "BALEARES",
    "altitud": 57,
-   "h20_mediana": 0.0,
+   "h20_mediana": 0,
    "h20_peor": 0,
    "h20_mejor": 9,
-   "noches": 96,
+   "noches": 97,
    "noches_sin_alivio": 51,
    "cruce_20_tipico": 23,
    "tira": [
@@ -1809,6 +1819,11 @@
     {
      "noche": "2026-12-07",
      "tmin": 14.9,
+     "h": 9
+    },
+    {
+     "noche": "2026-12-08",
+     "tmin": 13.3,
      "h": 9
     }
    ]

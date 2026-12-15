@@ -1,61 +1,31 @@
 {
- "fecha": "2026-12-14",
- "total": 850,
+ "fecha": "2026-12-15",
+ "total": 854,
  "tropicales": 0,
  "ecuatoriales": 0,
  "peor": {
-  "id": "C329Z",
-  "nombre": "San Sebastián de la Gomera",
-  "min": 19.4,
+  "id": "C919K",
+  "nombre": "Tacorón-Lapillas-Tortuga",
+  "min": 19.2,
   "prov": "Santa Cruz de Tenerife"
  },
  "mejor": {
-  "id": "3319D",
-  "nombre": "Puerto el Pico",
-  "min": -6.7,
-  "prov": "Ávila"
+  "id": "2192C",
+  "nombre": "Cuéllar",
+  "min": -7.7,
+  "prov": "Segovia"
  },
  "top_calor": [
   {
-   "id": "C329Z",
-   "nombre": "San Sebastián de la Gomera",
-   "min": 19.4,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
    "id": "C919K",
    "nombre": "Tacorón-Lapillas-Tortuga",
-   "min": 19.4,
+   "min": 19.2,
    "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C689E",
-   "nombre": "Maspalomas",
-   "min": 19.3,
-   "prov": "Las Palmas"
   },
   {
    "id": "C929I",
    "nombre": "El Hierro/Aeropuerto",
-   "min": 19.3,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C449C",
-   "nombre": "Santa Cruz de Tenerife",
-   "min": 19.1,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C639M",
-   "nombre": "San Bartolome Tirajana-C.Insular Turismo",
    "min": 19.0,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C129V",
-   "nombre": "Fuencaliente-Salinas",
-   "min": 18.8,
    "prov": "Santa Cruz de Tenerife"
   },
   {
@@ -67,76 +37,106 @@
   {
    "id": "C249I",
    "nombre": "Fuerteventura/Aeropuerto",
-   "min": 18.8,
+   "min": 18.3,
    "prov": "Las Palmas"
   },
   {
-   "id": "C939T",
-   "nombre": "Sabinosa-Balneario",
-   "min": 18.7,
+   "id": "C019V",
+   "nombre": "Yaiza-Playa Blanca",
+   "min": 18.0,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C839X",
+   "nombre": "Teguise la Graciosa-Helipuerto",
+   "min": 17.8,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C129V",
+   "nombre": "Fuencaliente-Salinas",
+   "min": 17.7,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C139E",
+   "nombre": "La Palma/Aeropuerto",
+   "min": 17.7,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C619X",
+   "nombre": "Agaete-Casco",
+   "min": 17.7,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C449C",
+   "nombre": "Santa Cruz de Tenerife",
+   "min": 17.6,
    "prov": "Santa Cruz de Tenerife"
   }
  ],
  "top_fresco": [
   {
-   "id": "3319D",
-   "nombre": "Puerto el Pico",
-   "min": -6.7,
-   "prov": "Ávila"
-  },
-  {
-   "id": "9374X",
-   "nombre": "Santa Eulalia del Campo",
-   "min": -6.4,
-   "prov": "Teruel"
+   "id": "2192C",
+   "nombre": "Cuéllar",
+   "min": -7.7,
+   "prov": "Segovia"
   },
   {
    "id": "2766E",
    "nombre": "El Puente (Casa Forestal)",
-   "min": -6.0,
+   "min": -7.2,
    "prov": "Zamora"
   },
   {
-   "id": "3130C",
-   "nombre": "Sigüenza",
-   "min": -5.7,
-   "prov": "Guadalajara"
-  },
-  {
-   "id": "2298",
-   "nombre": "Palacios de la Sierra",
-   "min": -5.6,
-   "prov": "Burgos"
+   "id": "3319D",
+   "nombre": "Puerto el Pico",
+   "min": -7.0,
+   "prov": "Ávila"
   },
   {
    "id": "3013",
    "nombre": "Molina de Aragón",
-   "min": -5.3,
+   "min": -6.9,
    "prov": "Guadalajara"
   },
   {
-   "id": "8210Y",
-   "nombre": "Salvacañete",
-   "min": -4.9,
-   "prov": "Cuenca"
+   "id": "3130C",
+   "nombre": "Sigüenza",
+   "min": -6.8,
+   "prov": "Guadalajara"
   },
   {
-   "id": "9988B",
-   "nombre": "Cap de Vaquèira",
-   "min": -4.9,
-   "prov": "Lleida"
+   "id": "9016X",
+   "nombre": "Cubillo de Ebro",
+   "min": -6.5,
+   "prov": "Cantabria"
+  },
+  {
+   "id": "2863C",
+   "nombre": "Pedraza de Alba-Vallelargo",
+   "min": -6.4,
+   "prov": "Salamanca"
+  },
+  {
+   "id": "9001D",
+   "nombre": "Nestares",
+   "min": -6.4,
+   "prov": "Cantabria"
+  },
+  {
+   "id": "2135A",
+   "nombre": "Fresno de Cantiespino",
+   "min": -6.0,
+   "prov": "Segovia"
   },
   {
    "id": "9998X",
    "nombre": "Bello",
-   "min": -4.9,
+   "min": -6.0,
    "prov": "Teruel"
-  },
-  {
-   "id": "1541B",
-   "nombre": "Villablino",
-   "min": -4.7,
-   "prov": "León"
   }
  ]
 }

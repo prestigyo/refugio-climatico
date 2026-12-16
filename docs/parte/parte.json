@@ -1,142 +1,142 @@
 {
- "fecha": "2026-12-15",
- "total": 854,
- "tropicales": 0,
+ "fecha": "2026-12-16",
+ "total": 846,
+ "tropicales": 2,
  "ecuatoriales": 0,
  "peor": {
   "id": "C919K",
   "nombre": "Tacorón-Lapillas-Tortuga",
-  "min": 19.2,
+  "min": 20.6,
   "prov": "Santa Cruz de Tenerife"
  },
  "mejor": {
-  "id": "2192C",
-  "nombre": "Cuéllar",
-  "min": -7.7,
-  "prov": "Segovia"
+  "id": "8210Y",
+  "nombre": "Salvacañete",
+  "min": -8.4,
+  "prov": "Cuenca"
  },
  "top_calor": [
   {
    "id": "C919K",
    "nombre": "Tacorón-Lapillas-Tortuga",
-   "min": 19.2,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C929I",
-   "nombre": "El Hierro/Aeropuerto",
-   "min": 19.0,
+   "min": 20.6,
    "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C229J",
    "nombre": "Pájara-Puerto Morro Jable",
+   "min": 20.5,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C639M",
+   "nombre": "San Bartolome Tirajana-C.Insular Turismo",
+   "min": 19.7,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C619X",
+   "nombre": "Agaete-Casco",
    "min": 18.8,
    "prov": "Las Palmas"
   },
   {
-   "id": "C249I",
-   "nombre": "Fuerteventura/Aeropuerto",
-   "min": 18.3,
+   "id": "C329Z",
+   "nombre": "San Sebastián de la Gomera",
+   "min": 18.7,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C689E",
+   "nombre": "Maspalomas",
+   "min": 18.6,
    "prov": "Las Palmas"
   },
   {
-   "id": "C019V",
-   "nombre": "Yaiza-Playa Blanca",
-   "min": 18.0,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C839X",
-   "nombre": "Teguise la Graciosa-Helipuerto",
-   "min": 17.8,
+   "id": "C659M",
+   "nombre": "Las Palmas de Gc. Plaza de la Feria",
+   "min": 17.9,
    "prov": "Las Palmas"
   },
   {
    "id": "C129V",
    "nombre": "Fuencaliente-Salinas",
-   "min": 17.7,
+   "min": 17.8,
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C139E",
-   "nombre": "La Palma/Aeropuerto",
-   "min": 17.7,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C619X",
-   "nombre": "Agaete-Casco",
+   "id": "C629X",
+   "nombre": "Puerto de Mogán",
    "min": 17.7,
    "prov": "Las Palmas"
   },
   {
-   "id": "C449C",
-   "nombre": "Santa Cruz de Tenerife",
-   "min": 17.6,
+   "id": "C929I",
+   "nombre": "El Hierro/Aeropuerto",
+   "min": 17.4,
    "prov": "Santa Cruz de Tenerife"
   }
  ],
  "top_fresco": [
   {
-   "id": "2192C",
-   "nombre": "Cuéllar",
-   "min": -7.7,
-   "prov": "Segovia"
-  },
-  {
-   "id": "2766E",
-   "nombre": "El Puente (Casa Forestal)",
-   "min": -7.2,
-   "prov": "Zamora"
-  },
-  {
-   "id": "3319D",
-   "nombre": "Puerto el Pico",
-   "min": -7.0,
-   "prov": "Ávila"
+   "id": "8210Y",
+   "nombre": "Salvacañete",
+   "min": -8.4,
+   "prov": "Cuenca"
   },
   {
    "id": "3013",
    "nombre": "Molina de Aragón",
-   "min": -6.9,
+   "min": -8.2,
    "prov": "Guadalajara"
   },
   {
    "id": "3130C",
    "nombre": "Sigüenza",
-   "min": -6.8,
+   "min": -7.6,
    "prov": "Guadalajara"
   },
   {
-   "id": "9016X",
-   "nombre": "Cubillo de Ebro",
-   "min": -6.5,
-   "prov": "Cantabria"
-  },
-  {
-   "id": "2863C",
-   "nombre": "Pedraza de Alba-Vallelargo",
-   "min": -6.4,
-   "prov": "Salamanca"
-  },
-  {
-   "id": "9001D",
-   "nombre": "Nestares",
-   "min": -6.4,
-   "prov": "Cantabria"
-  },
-  {
-   "id": "2135A",
-   "nombre": "Fresno de Cantiespino",
-   "min": -6.0,
+   "id": "2192C",
+   "nombre": "Cuéllar",
+   "min": -7.4,
    "prov": "Segovia"
+  },
+  {
+   "id": "8245Y",
+   "nombre": "Mira",
+   "min": -7.0,
+   "prov": "Cuenca"
   },
   {
    "id": "9998X",
    "nombre": "Bello",
-   "min": -6.0,
+   "min": -6.9,
    "prov": "Teruel"
+  },
+  {
+   "id": "8368U",
+   "nombre": "Teruel",
+   "min": -6.5,
+   "prov": "Teruel"
+  },
+  {
+   "id": "2728B",
+   "nombre": "Villameca",
+   "min": -6.3,
+   "prov": "León"
+  },
+  {
+   "id": "2766E",
+   "nombre": "El Puente (Casa Forestal)",
+   "min": -6.2,
+   "prov": "Zamora"
+  },
+  {
+   "id": "8381X",
+   "nombre": "Ademuz",
+   "min": -6.1,
+   "prov": "Valencia"
   }
  ]
 }

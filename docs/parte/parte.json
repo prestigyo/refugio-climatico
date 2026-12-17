@@ -35,12 +35,6 @@
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C449F",
-   "nombre": "Anaga-Col. Rep. Argentina",
-   "min": 19.2,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
    "id": "C619X",
    "nombre": "Agaete-Casco",
    "min": 19.1,
@@ -75,6 +69,12 @@
    "nombre": "Las Palmas de Gc. Plaza de la Feria",
    "min": 18.2,
    "prov": "Las Palmas"
+  },
+  {
+   "id": "C449F",
+   "nombre": "Anaga-Col. Rep. Argentina",
+   "min": 17.8,
+   "prov": "Santa Cruz de Tenerife"
   }
  ],
  "top_fresco": [

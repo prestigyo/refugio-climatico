@@ -204,16 +204,17 @@ fecha,total,tropicales,ecuatoriales,peor,peor_prov,peor_min,mejor,mejor_prov,mej
 2026-12-01,806,0,0,Fuencaliente,Santa Cruz de Tenerife,19.3,Esterri D'àneu,Lleida,-5.7
 2026-12-02,796,0,0,Sta.Cruz de Tenerife,Santa Cruz de Tenerife,18.8,Puerto del Pico,Ávila,-5.3
 2026-12-03,790,0,0,Fuencaliente,Santa Cruz de Tenerife,19.3,Puerto del Pico,Ávila,-5.6
-2026-12-04,803,0,0,Pájara,Las Palmas,19.8,Puerto del Pico,Ávila,-7.0
-2026-12-05,808,1,0,Pájara,Las Palmas,20.2,Puerto del Pico,Ávila,-6.1
-2026-12-06,808,0,0,Pájara,Las Palmas,19.3,"Pradollano, Parque Nacional Sierra Nevada",Granada,-8.0
-2026-12-07,803,3,0,Fuencaliente,Santa Cruz de Tenerife,20.8,"Pradollano, Parque Nacional Sierra Nevada",Granada,-6.9
-2026-12-08,807,3,0,Fuencaliente,Santa Cruz de Tenerife,20.3,"Valderredible, Cubillo de Ebro",Cantabria,-7.3
-2026-12-09,795,4,0,Hierro Aeropuerto,Santa Cruz de Tenerife,20.7,"Sanabria, Robleda-Cervantes",Zamora,-6.9
-2026-12-10,803,3,0,Hierro Aeropuerto,Santa Cruz de Tenerife,20.6,Santa Eulalia del Campo,Teruel,-7.1
-2026-12-11,807,5,0,Tacorón-Lapillas-Tortuga,Santa Cruz de Tenerife,20.7,Puerto del Pico,Ávila,-5.9
-2026-12-12,808,3,0,Tacorón-Lapillas-Tortuga,Santa Cruz de Tenerife,20.6,Cap de Vaquèira,Lleida,-6.6
-2026-12-13,849,2,0,Fuencaliente-Salinas,Santa Cruz de Tenerife,20.2,El Puente (Casa Forestal),Zamora,-5.5
+2026-12-04,804,0,0,Pájara,Las Palmas,19.8,Puerto del Pico,Ávila,-7.0
+2026-12-05,809,1,0,Pájara,Las Palmas,20.2,Puerto del Pico,Ávila,-6.1
+2026-12-06,809,0,0,Pájara,Las Palmas,19.3,"Pradollano, Parque Nacional Sierra Nevada",Granada,-8.0
+2026-12-07,804,3,0,Fuencaliente,Santa Cruz de Tenerife,20.8,"Pradollano, Parque Nacional Sierra Nevada",Granada,-6.9
+2026-12-08,808,3,0,Fuencaliente,Santa Cruz de Tenerife,20.3,"Valderredible, Cubillo de Ebro",Cantabria,-7.3
+2026-12-09,796,4,0,Hierro Aeropuerto,Santa Cruz de Tenerife,20.7,"Sanabria, Robleda-Cervantes",Zamora,-6.9
+2026-12-10,804,3,0,Hierro Aeropuerto,Santa Cruz de Tenerife,20.6,Santa Eulalia del Campo,Teruel,-7.1
+2026-12-11,808,5,0,Tacorón-Lapillas-Tortuga,Santa Cruz de Tenerife,20.7,Puerto del Pico,Ávila,-5.9
+2026-12-12,809,3,0,Tacorón-Lapillas-Tortuga,Santa Cruz de Tenerife,20.6,Cap de Vaquèira,Lleida,-6.6
+2026-12-13,809,1,0,Hierro Aeropuerto,Santa Cruz de Tenerife,20.0,"Sanabria, Robleda-Cervantes",Zamora,-5.5
 2026-12-14,850,0,0,San Sebastián de la Gomera,Santa Cruz de Tenerife,19.4,Puerto el Pico,Ávila,-6.7
 2026-12-15,854,0,0,Tacorón-Lapillas-Tortuga,Santa Cruz de Tenerife,19.2,Cuéllar,Segovia,-7.7
 2026-12-16,846,2,0,Tacorón-Lapillas-Tortuga,Santa Cruz de Tenerife,20.6,Salvacañete,Cuenca,-8.4
+2026-12-17,841,3,0,Pájara-Puerto Morro Jable,Las Palmas,20.7,Martinet,Lleida,-4.5

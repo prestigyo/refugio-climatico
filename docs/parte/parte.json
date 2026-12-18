@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-18",
- "total": 850,
+ "total": 851,
  "tropicales": 0,
  "ecuatoriales": 0,
  "peor": {
@@ -29,12 +29,6 @@
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C129V",
-   "nombre": "Fuencaliente-Salinas",
-   "min": 18.5,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
    "id": "C919K",
    "nombre": "Tacorón-Lapillas-Tortuga",
    "min": 18.5,
@@ -47,15 +41,21 @@
    "prov": "Las Palmas"
   },
   {
-   "id": "C939T",
-   "nombre": "Sabinosa-Balneario",
-   "min": 18.1,
+   "id": "C129V",
+   "nombre": "Fuencaliente-Salinas",
+   "min": 17.8,
    "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C449F",
    "nombre": "Anaga-Col. Rep. Argentina",
-   "min": 17.7,
+   "min": 17.6,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C939T",
+   "nombre": "Sabinosa-Balneario",
+   "min": 17.6,
    "prov": "Santa Cruz de Tenerife"
   },
   {

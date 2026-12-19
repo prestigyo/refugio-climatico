@@ -706,6 +706,16 @@ Los outputs se commitean automáticamente (los workflows tienen permiso de escri
     «refugio más cercano» de Sevilla). Un pueblo por estación en la lista.
   - Se busca en la **misma tierra** (`tierra_de()`): ninguna isla, ni Ceuta ni Melilla,
     tiene un pueblo refugio, y en línea recta Menorca mandaba a Mallorca por el mar.
+  **Cada veredicto se puede compartir** (2026-12-19): debajo sale «Comparte este
+  resultado» con imagen PNG de 1080×1350 dibujada en canvas en el navegador (sin
+  librerías), WhatsApp, X, copiar texto y copiar enlace `#m=<INE>`. El texto y la tarjeta
+  llevan la estación, su altitud y distancia, la confianza y el periodo (jun-ago,
+  2017-2026), y **miden las distancias desde el centro del municipio** aunque se llegue
+  con la ubicación: así cuadran con quien abre el enlace y la posición no sale del
+  navegador. **No es un certificado ni un dato oficial**: la fuente es AEMET, el
+  veredicto es cálculo nuestro, y la tarjeta lo dice así. Límite conocido: la vista
+  previa del enlace en WhatsApp es la de la página, no la del pueblo (un fragmento no
+  lo ve ningún rastreador); para eso está la imagen.
   **«Usar mi ubicación» hace lo mismo** desde el 2026-12-19: toma el municipio cuyo centro
   está más cerca (si hay alguno a menos de 25 km; si no, lo dice) y mide distancias y
   rutas desde la posición del visitante, que no se escribe en la URL. La vieja lista de

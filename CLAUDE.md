@@ -1,6 +1,6 @@
 # refugio-climatico — contexto del proyecto para Claude Code
 
-> Última revisión: 2026-12-12. Este fichero no se actualiza solo: si cambias la
+> Última revisión: 2026-12-19. Este fichero no se actualiza solo: si cambias la
 > estructura, añades un workflow o publicas una sección nueva, actualízalo en el
 > mismo commit.
 
@@ -41,7 +41,7 @@ refugio-climatico/
 
 | Script | Qué escribe en `docs/` |
 |---|---|
-| `generar_calculadora.py` (9.300 líneas, el núcleo) | `index.html` (reportaje + calculadora), las **52 landings de provincia**, `ranking-noches-tropicales/`, `prensa/`, `metodologia/`, `confortometro/`, `observatorio-del-descanso/`, `ola-de-calor/`, `la-espana-que-nunca-se-colorea/`, `refugios-climaticos-naturales-cerca-de-mi/`, `refugios-y-espana-vaciada/`, `hoteles-refugio-climatico/`, `tu-hotel/`, `tu-pueblo/`, `dormir-con-calor/`, `dormir-con-manta-en-verano/`, `vacaciones-sin-calor/`, `informes/`, `estudios/`, `en/` (versión inglesa: `en/best-climate-in-spain-year-round/`, `en/find-your-winter-address/` + `en/winter-stations.json`, `en/mild-winter/` y una página por sello, `en/winter-in-spain-long-stay/`, `en/climate-in-your-town/` + sus `towns.json` y `stations.json`), `badges/`, `sitemap.xml`, `robots.txt`, `llms.txt`, `favicon.svg`, `.nojekyll`, `CNAME` |
+| `generar_calculadora.py` (9.300 líneas, el núcleo) | `index.html` (reportaje + calculadora), las **52 landings de provincia**, `ranking-noches-tropicales/`, `prensa/`, `metodologia/`, `confortometro/`, `observatorio-del-descanso/`, `ola-de-calor/`, `la-espana-que-nunca-se-colorea/`, `refugios-climaticos-naturales-cerca-de-mi/` (+ su `municipios.json`, la calculadora por municipio), `refugios-y-espana-vaciada/`, `hoteles-refugio-climatico/`, `tu-hotel/`, `tu-pueblo/`, `dormir-con-calor/`, `dormir-con-manta-en-verano/`, `vacaciones-sin-calor/`, `informes/`, `estudios/`, `en/` (versión inglesa: `en/best-climate-in-spain-year-round/`, `en/find-your-winter-address/` + `en/winter-stations.json`, `en/mild-winter/` y una página por sello, `en/winter-in-spain-long-stay/`, `en/climate-in-your-town/` + sus `towns.json` y `stations.json`), `badges/`, `sitemap.xml`, `robots.txt`, `llms.txt`, `favicon.svg`, `.nojekyll`, `CNAME` |
 | `generar_miniaturas.py` | `miniaturas/<slug-provincia>.png` (1200×1200, la que usa Google) y `miniaturas/<slug-provincia>-og.png` (1200×630, la de redes) — silueta de la provincia + sus estaciones coloreadas + la cifra grande. Además las **7 páginas en inglés** (`miniaturas/en-*.png`), con España entera y sus 857 estaciones: ahí **el color codifica temperatura, nunca juicio** — en las de verano rojo = noche caliente (`color_nt`), en las de invierno azul = noche helada (`color_helada`), y en la de la herramienta de estancia azul = semanas sin un día que llegue a 18 °C (`color_sin_terraza`, sobre `estancia_por_ventana.csv`). Por eso el mismo tono cálido es malo en verano y bueno en invierno: la escala dice cuánto calor hace y es la estación del año la que decide si conviene. También `miniaturas/indice.json`, que dice qué provincias llevan mapa: lo lee `generar_calculadora.py` para escribir un `alt` que describa la imagen de verdad (Ceuta y Melilla no llevan silueta). **Tiene que correr ANTES que `generar_calculadora.py`**, y así está en el workflow |
 | `generar_calculadora.py` (descargas) | Copia a `datos/` los CSV de análisis que respaldan las fichas `Dataset`: `refugios_nocturnos_ranking.csv`, `horas_dormibles.csv`, `invierno_por_estacion.csv`, `invierno_por_temporada.csv` (1,1 MB). `tendencia_estaciones.csv` se copió a mano, porque su página también se mantiene a mano. Sin ellos las fichas irían sin `distribution` |
 | `generar_pagina_mapa.py` | `mapa-estaciones/index.html` — mapa interactivo, provincias y puntos proyectados en Python con la misma `project()`, sin librerías JS |
@@ -666,6 +666,35 @@ Los outputs se commitean automáticamente (los workflows tienen permiso de escri
   cuál»). **Sin fecha del día**, y el título del parte va fijo (`LLMS_TITULO_FIJO`): si no,
   cambiaría en cada build. `PERIODO_VERANOS` («2017–2026») está escrito a mano, como en el
   resto de páginas: hay que cambiarlo con la edición de 2027.
+- **La calculadora «¿tu pueblo es un refugio?» (2026-12-19)** vive en
+  `/refugios-climaticos-naturales-cerca-de-mi/`: buscador sobre los **8.132 municipios**
+  del NGMEP (no solo los 4.152 de más de 500 habitantes: los refugios son pueblos
+  pequeños). `datos_municipios_refugio()` los empareja en cada build con
+  `preparar_municipios.emparejar()` —la regla, sacada a una función para que no haya dos—
+  y escribe `municipios.json` por columnas y con deltas: **147 KB con gzip**, que el
+  navegador solo pide al tocar el buscador. Tres decisiones medidas:
+  - **Refugio** = menos de 1 noche tropical al año (la definición del sitio) y confianza
+    alta o media; con orientativa dice «probablemente». **Casi refugio** = menos de 5. En el
+    sur el refugio queda lejísimos (Sevilla 313 km, Málaga 226) y el casi a 50-70 km, así
+    que el veredicto dice las dos distancias.
+  - El destino es siempre un **municipio** refugio, nunca una estación: 31 de las 199
+    estaciones refugio no tienen pueblo cerca (el radiotelescopio de Sierra Nevada era el
+    «refugio más cercano» de Sevilla). Un pueblo por estación en la lista.
+  - Se busca en la **misma tierra** (`tierra_de()`): ninguna isla, ni Ceuta ni Melilla,
+    tiene un pueblo refugio, y en línea recta Menorca mandaba a Mallorca por el mar.
+  «Usar mi ubicación» sigue listando **estaciones**, como antes.
+- **La regla de emparejamiento pueblo→estación da prioridad al desnivel sobre la
+  distancia dentro de un mismo nivel de confianza**, y eso elige mal en las ciudades:
+  Madrid sale con Pozuelo de Alarcón (10,7 km, 14,2 noches) y no con Retiro (1,5 km,
+  48,5); Leganés, Móstoles y Palma igual. Mandar solo la distancia lo arregla pero rompe
+  otros (San Sebastián se iría a Añarbe, 159 m más arriba). Medido el 2026-12-19: un coste
+  **`d + |desnivel|/10`** (100 m ≈ 10 km) acierta en todos esos casos y cambia el 12 % de
+  los emparejamientos y 290 veredictos. **Pendiente de decidir**; afecta también a la
+  página de heladas y a la inglesa por pueblo (en cuanto se vuelva a correr
+  `preparar_municipios.py`).
+- **Hay tres arreglos de la elisión catalana** («Castell d'Aro»): `nombre_legible()` en
+  el parte, `elisiones()` en la calculadora y ninguno en `titular()`, que es donde debería
+  estar.
 - **No hay tests.** Serían bienvenidos para los parsers de fechas y la conversión DMS→decimal.
 - **`docs/` pesa lo suyo** (GIFs de 2-5 MB, 219 certificados PNG) y `datos/` son 217 MB versionados. Sostenible hoy, vigilarlo.
 
@@ -799,6 +828,7 @@ Los outputs se commitean automáticamente (los workflows tienen permiso de escri
 - Sello para hoteles + landing `/tu-hotel/`
 - Estudio "La España que nunca se colorea"
 - Página `/prensa/`, generador de informes por lead y export a Excel por estación
+- Calculadora «¿tu pueblo es un refugio climático?» sobre los 8.132 municipios, en `/refugios-climaticos-naturales-cerca-de-mi/`
 - **Inglesas de invierno reorientadas a sus consultas (2026-12-07).** Search Console
   (sep-dic 2026): las /en/ sumaban ~8.000 impresiones con un 0,6 % de CTR frente al
   1,7 % de las españolas, y tres páginas se repartían las mismas búsquedas. Cada una

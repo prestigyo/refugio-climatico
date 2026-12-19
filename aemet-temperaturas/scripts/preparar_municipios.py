@@ -75,7 +75,11 @@ def num(txt: str) -> float | None:
         return None
 
 
-def leer_municipios() -> tuple[list[dict], dict]:
+def leer_municipios(poblacion_minima: int | None = None) -> tuple[list[dict], dict]:
+    """Municipios del NGMEP con coordenadas. Por defecto, los de POBLACION_MINIMA
+    habitantes o más (las páginas de heladas); la calculadora de refugios pide 0,
+    porque los refugios son justo los pueblos pequeños."""
+    minimo = POBLACION_MINIMA if poblacion_minima is None else poblacion_minima
     if not NGMEP.exists():
         sys.exit(f"No encuentro el NGMEP en {NGMEP}. Descárgalo del CNIG y déjalo ahí.")
     log = {"leidos": 0, "sin_coordenadas": 0, "menos_de_500": 0}
@@ -88,7 +92,7 @@ def leer_municipios() -> tuple[list[dict], dict]:
                 log["sin_coordenadas"] += 1
                 continue
             pob = int(num(f["POBLACION_MUNI"]) or 0)
-            if pob < POBLACION_MINIMA:
+            if pob < minimo:
                 log["menos_de_500"] += 1
                 continue
             alt = num(f["ALTITUD"])
@@ -152,6 +156,37 @@ def nivel(d: float, dz: float) -> int | None:
     return None
 
 
+def emparejar(m: dict, candidatas: list) -> tuple | None:
+    """La estación que representa a un municipio, o None si ninguna vale.
+
+    Gana el mejor nivel de confianza; dentro del nivel, el menor desnivel, y
+    después la menor distancia. Devuelve (nivel, estación, km, desnivel), con
+    el desnivel como altitud de la estación menos la del municipio. Es LA regla
+    del proyecto: la usan la página de heladas, la inglesa por pueblo y la
+    calculadora de refugios de generar_calculadora.py, para que un pueblo no
+    tenga una estación distinta según la página."""
+    if m.get("altitud") is None:
+        return None
+    mejor = None
+    for e in candidatas:
+        if abs(e["lat"] - m["lat"]) > 0.4 or abs(e["lon"] - m["lon"]) > 0.55:
+            continue
+        d = km(m["lat"], m["lon"], e["lat"], e["lon"])
+        if d > RADIO_MAX_KM:
+            continue
+        dz = e["alt"] - m["altitud"]
+        n = nivel(d, dz)
+        if n is None:
+            continue
+        clave = (n, abs(dz), d)
+        if mejor is None or clave < mejor[0]:
+            mejor = (clave, e, d, dz)
+    if mejor is None:
+        return None
+    (n, _, _), e, d, dz = mejor
+    return n, e, d, dz
+
+
 def main() -> int:
     estaciones, _ = g.cargar_estaciones()
     municipios, log = leer_municipios()
@@ -177,23 +212,10 @@ def main() -> int:
     candidatas = [e for e in estaciones if e["id"] in serie]
     cruce = []
     for m in municipios:
-        mejor = None
-        for e in candidatas:
-            if abs(e["lat"] - m["lat"]) > 0.4 or abs(e["lon"] - m["lon"]) > 0.55:
-                continue
-            d = km(m["lat"], m["lon"], e["lat"], e["lon"])
-            if d > RADIO_MAX_KM:
-                continue
-            dz = e["alt"] - (m["altitud"] if m["altitud"] is not None else e["alt"])
-            n = nivel(d, dz) if m["altitud"] is not None else None
-            if n is None:
-                continue
-            clave = (n, abs(dz), d)
-            if mejor is None or clave < mejor[0]:
-                mejor = (clave, e, d, dz)
-        if not mejor:
+        par = emparejar(m, candidatas)
+        if par is None:
             continue
-        (n, _, _), e, d, dz = mejor
+        n, e, d, dz = par
         s = serie[e["id"]]
         heladas = [s[inv][k0] for inv in sorted(s)]
         ultimo = max(s)

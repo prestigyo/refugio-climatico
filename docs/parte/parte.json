@@ -1,141 +1,151 @@
 {
- "fecha": "2026-12-18",
- "total": 851,
+ "fecha": "2026-12-19",
+ "total": 847,
  "tropicales": 0,
  "ecuatoriales": 0,
+ "modo": "invierno",
+ "heladas": 14,
+ "titular": "heló en 14 estaciones",
+ "templadas_fecha": 413,
+ "frias_fecha": 0,
+ "con_referencia": 779,
+ "referencia": [
+  2017,
+  2025
+ ],
  "peor": {
   "id": "C929I",
   "nombre": "El Hierro/Aeropuerto",
-  "min": 19.6,
+  "min": 18.8,
   "prov": "Santa Cruz de Tenerife"
  },
  "mejor": {
-  "id": "5511",
-  "nombre": "Pradollano Parque Nacional Sierra Nevada",
-  "min": -10.3,
-  "prov": "Granada"
+  "id": "9677",
+  "nombre": "Port Aine l'Orri",
+  "min": -5.7,
+  "prov": "Lleida"
  },
  "top_calor": [
   {
    "id": "C929I",
    "nombre": "El Hierro/Aeropuerto",
-   "min": 19.6,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C329Z",
-   "nombre": "San Sebastián de la Gomera",
-   "min": 19.3,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C919K",
-   "nombre": "Tacorón-Lapillas-Tortuga",
-   "min": 18.5,
+   "min": 18.8,
    "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C229J",
    "nombre": "Pájara-Puerto Morro Jable",
-   "min": 18.2,
+   "min": 18.1,
    "prov": "Las Palmas"
   },
   {
-   "id": "C129V",
-   "nombre": "Fuencaliente-Salinas",
+   "id": "C659M",
+   "nombre": "Las Palmas de Gc. Plaza de la Feria",
+   "min": 18.1,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C919K",
+   "nombre": "Tacorón-Lapillas-Tortuga",
    "min": 17.8,
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C449F",
-   "nombre": "Anaga-Col. Rep. Argentina",
+   "id": "C129V",
+   "nombre": "Fuencaliente-Salinas",
    "min": 17.6,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C619X",
+   "nombre": "Agaete-Casco",
+   "min": 17.6,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C449C",
+   "nombre": "Santa Cruz de Tenerife",
+   "min": 17.3,
    "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C939T",
    "nombre": "Sabinosa-Balneario",
-   "min": 17.6,
+   "min": 17.3,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C329Z",
+   "nombre": "San Sebastián de la Gomera",
+   "min": 17.1,
    "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C139E",
    "nombre": "La Palma/Aeropuerto",
-   "min": 17.5,
+   "min": 16.8,
    "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C449C",
-   "nombre": "Santa Cruz de Tenerife",
-   "min": 17.4,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C659M",
-   "nombre": "Las Palmas de Gc. Plaza de la Feria",
-   "min": 17.4,
-   "prov": "Las Palmas"
   }
  ],
  "top_fresco": [
   {
-   "id": "5511",
-   "nombre": "Pradollano Parque Nacional Sierra Nevada",
-   "min": -10.3,
-   "prov": "Granada"
-  },
-  {
-   "id": "5516D",
-   "nombre": "Sierra Nevada - Radiotelescopio",
-   "min": -7.5,
-   "prov": "Granada"
-  },
-  {
-   "id": "9195C",
-   "nombre": "Astún - la Raca",
-   "min": -6.1,
-   "prov": "Huesca"
+   "id": "9677",
+   "nombre": "Port Aine l'Orri",
+   "min": -5.7,
+   "prov": "Lleida"
   },
   {
    "id": "9839V",
    "nombre": "Cerler Cogulla",
-   "min": -6.1,
+   "min": -5.5,
    "prov": "Huesca"
-  },
-  {
-   "id": "9677",
-   "nombre": "Port Aine l'Orri",
-   "min": -6.0,
-   "prov": "Lleida"
-  },
-  {
-   "id": "6299I",
-   "nombre": "Laguna Seca Parque Nacional Sierra Nevada",
-   "min": -4.9,
-   "prov": "Granada"
   },
   {
    "id": "9988B",
    "nombre": "Cap de Vaquèira",
-   "min": -4.9,
+   "min": -4.8,
    "prov": "Lleida"
   },
   {
    "id": "9590D",
    "nombre": "Cap de Rec",
-   "min": -4.6,
+   "min": -4.1,
    "prov": "Lleida"
   },
   {
-   "id": "9445L",
-   "nombre": "Formigal Sarrios",
-   "min": -3.4,
+   "id": "9195C",
+   "nombre": "Astún - la Raca",
+   "min": -3.8,
    "prov": "Huesca"
+  },
+  {
+   "id": "5511",
+   "nombre": "Pradollano Parque Nacional Sierra Nevada",
+   "min": -2.4,
+   "prov": "Granada"
+  },
+  {
+   "id": "9585",
+   "nombre": "La Molina",
+   "min": -2.3,
+   "prov": "Girona"
   },
   {
    "id": "9814I",
    "nombre": "Torla-Ordesa el Cebollar",
-   "min": -3.2,
+   "min": -2.1,
+   "prov": "Huesca"
+  },
+  {
+   "id": "9445L",
+   "nombre": "Formigal Sarrios",
+   "min": -1.9,
+   "prov": "Huesca"
+  },
+  {
+   "id": "9451F",
+   "nombre": "Panticosa Petrosos",
+   "min": -1.5,
    "prov": "Huesca"
   }
  ]

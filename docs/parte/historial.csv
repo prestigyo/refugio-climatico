@@ -1,10 +1,10 @@
 fecha,total,tropicales,ecuatoriales,peor,peor_prov,peor_min,mejor,mejor_prov,mejor_min,heladas
-2026-05-13,786,0,0,"Las Palmas de Gran Canaria, Pl. de la Feria",Las Palmas,18.4,Cap de Vaquèira,Lleida,-4.8,
-2026-05-14,795,0,0,San Sebastián de la Gomera,Santa Cruz de Tenerife,18.8,Cap de Vaquèira,Lleida,-5.6,
-2026-05-15,793,0,0,Pájara,Las Palmas,18.7,Cap de Vaquèira,Lleida,-7.1,
-2026-05-16,797,0,0,Pájara,Las Palmas,18.5,Port Ainé,Lleida,-8.6,
-2026-05-17,794,0,0,"Maspalomas, C. Insular Turismo",Las Palmas,18.7,Cap de Vaquèira,Lleida,-3.2,
-2026-05-18,793,0,0,Hierro Aeropuerto,Santa Cruz de Tenerife,18.3,Sierra Nevada 'radiotelescopio',Granada,-1.9,
+2026-05-13,786,0,0,"Las Palmas de Gran Canaria, Pl. de la Feria",Las Palmas,18.4,Cap de Vaquèira,Lleida,-4.8,10
+2026-05-14,795,0,0,San Sebastián de la Gomera,Santa Cruz de Tenerife,18.8,Cap de Vaquèira,Lleida,-5.6,15
+2026-05-15,793,0,0,Pájara,Las Palmas,18.7,Cap de Vaquèira,Lleida,-7.1,22
+2026-05-16,797,0,0,Pájara,Las Palmas,18.5,Port Ainé,Lleida,-8.6,73
+2026-05-17,794,0,0,"Maspalomas, C. Insular Turismo",Las Palmas,18.7,Cap de Vaquèira,Lleida,-3.2,8
+2026-05-18,793,0,0,Hierro Aeropuerto,Santa Cruz de Tenerife,18.3,Sierra Nevada 'radiotelescopio',Granada,-1.9,8
 2026-05-19,795,0,0,"Frontera, Sabinosa",Santa Cruz de Tenerife,18.9,Puerto del Pico,Ávila,0.0,
 2026-05-20,790,0,0,Valverde del Camino,Huelva,18.9,"Sanabria, Robleda-Cervantes",Zamora,1.0,
 2026-05-21,796,5,0,Cabo de Gata,Almería,23.2,Puerto del Pico,Ávila,4.0,
@@ -19,16 +19,16 @@ fecha,total,tropicales,ecuatoriales,peor,peor_prov,peor_min,mejor,mejor_prov,mej
 2026-05-30,799,58,0,Castuera,Badajoz,23.0,Puerto de Leitariegos,Asturias,6.7,
 2026-05-31,797,62,0,Alajar,Huelva,23.7,Sobrado,A Coruña,5.1,
 2026-06-01,791,72,1,Osuna,Sevilla,25.2,Reinosa,Cantabria,4.0,
-2026-06-02,793,74,0,Benahavís,Málaga,22.6,Astún- la Raca,Huesca,-0.3,
-2026-06-03,798,59,0,San Javier Aeropuerto,Murcia,22.9,Cap de Vaquèira,Lleida,-0.7,
-2026-06-04,798,38,0,Alicante-Elche Aeropuerto,Alicante,21.6,Cap de Vaquèira,Lleida,-0.2,
-2026-06-05,798,27,0,Rincón de la Victoria,Málaga,21.9,Astún- la Raca,Huesca,-1.4,
+2026-06-02,793,74,0,Benahavís,Málaga,22.6,Astún- la Raca,Huesca,-0.3,1
+2026-06-03,798,59,0,San Javier Aeropuerto,Murcia,22.9,Cap de Vaquèira,Lleida,-0.7,2
+2026-06-04,798,38,0,Alicante-Elche Aeropuerto,Alicante,21.6,Cap de Vaquèira,Lleida,-0.2,2
+2026-06-05,798,27,0,Rincón de la Victoria,Málaga,21.9,Astún- la Raca,Huesca,-1.4,3
 2026-06-06,798,39,0,Cabo de Gata,Almería,22.3,Puerto de San Isidro,León,2.4,
 2026-06-07,797,50,0,Melilla,Melilla,22.2,Beariz,Ourense,3.4,
 2026-06-08,793,26,0,Almería Aeropuerto,Almería,21.6,Navasfrías,Salamanca,4.1,
 2026-06-09,792,46,0,Osuna,Sevilla,22.3,Cap de Vaquèira,Lleida,2.1,
 2026-06-10,793,65,0,Almería Aeropuerto,Almería,23.1,"Coriscao, Parque Nacional Picos de Europa",Cantabria,0.0,
-2026-06-11,793,70,0,Cádiz,Cádiz,23.7,Cap de Vaquèira,Lleida,-1.3,
+2026-06-11,793,70,0,Cádiz,Cádiz,23.7,Cap de Vaquèira,Lleida,-1.3,2
 2026-06-12,796,97,0,Cañaveral,Cáceres,24.2,Puerto del Pico,Ávila,3.6,
 2026-06-13,797,89,0,Valverde del Fresno,Cáceres,24.5,"Valderredible, Cubillo de Ebro",Cantabria,5.1,
 2026-06-14,790,42,0,Cabo de Creus,Girona,22.7,Sierra Nevada 'radiotelescopio',Granada,4.8,
@@ -106,7 +106,7 @@ fecha,total,tropicales,ecuatoriales,peor,peor_prov,peor_min,mejor,mejor_prov,mej
 2026-08-25,818,182,13,"Sóller, Puerto",Illes Balears,26.1,Port Ainé,Lleida,6.8,0
 2026-08-26,824,195,13,"Sóller, Puerto",Illes Balears,26.7,"Mirador del Cable, Parque Nacional Picos de Europa",Cantabria,6.7,0
 2026-08-27,821,191,44,"Sóller, Puerto",Illes Balears,28.1,Puerto del Pico,Ávila,3.7,
-2026-08-28,820,111,10,"Palma, Puerto",Illes Balears,26.2,Puerto del Pico,Ávila,-0.1,
+2026-08-28,820,111,10,"Palma, Puerto",Illes Balears,26.2,Puerto del Pico,Ávila,-0.1,1
 2026-08-29,824,76,2,Capdepera,Illes Balears,25.6,Cuéllar,Segovia,3.7,0
 2026-08-30,822,88,1,Cabo de Creus,Girona,25.7,Puerto del Pico,Ávila,4.7,0
 2026-08-31,820,117,0,Cabo de Creus,Girona,24.9,"Sanabria, Robleda-Cervantes",Zamora,3.1,0
@@ -118,7 +118,7 @@ fecha,total,tropicales,ecuatoriales,peor,peor_prov,peor_min,mejor,mejor_prov,mej
 2026-09-06,795,353,25,Osuna,Sevilla,28.0,Salvacañete,Cuenca,8.3,0
 2026-09-07,803,300,16,"San Bartolome Tirajana, Lomo Pedro Alfonso",Las Palmas,27.1,"Sanabria, Robleda-Cervantes",Zamora,7.4,0
 2026-09-08,799,287,15,Agüimes,Las Palmas,28.8,"Sanabria, Robleda-Cervantes",Zamora,5.5,0
-2026-09-09,798,169,8,"San Bartolome Tirajana, Lomo Pedro Alfonso",Las Palmas,26.4,Cap de Vaquèira,Lleida,-0.8,0
+2026-09-09,798,169,8,"San Bartolome Tirajana, Lomo Pedro Alfonso",Las Palmas,26.4,Cap de Vaquèira,Lleida,-0.8,2
 2026-09-10,803,93,0,Agaete,Las Palmas,24.5,Cap de Vaquèira,Lleida,-1.0,3
 2026-09-11,813,76,0,Cabo de Gata,Almería,24.1,Puerto del Pico,Ávila,1.5,0
 2026-09-12,813,116,0,"Tuineje,Puerto Gran Tarajal",Las Palmas,24.5,Puerto del Pico,Ávila,3.8,0
@@ -147,7 +147,7 @@ fecha,total,tropicales,ecuatoriales,peor,peor_prov,peor_min,mejor,mejor_prov,mej
 2026-10-05,799,126,0,Pájara,Las Palmas,24.1,"Pradollano, Parque Nacional Sierra Nevada",Granada,2.7,0
 2026-10-06,798,96,0,"Mogán, Puerto",Las Palmas,24.3,"Pradollano, Parque Nacional Sierra Nevada",Granada,0.4,0
 2026-10-07,806,61,0,"Mogán, Puerto Rico",Las Palmas,23.9,"Pradollano, Parque Nacional Sierra Nevada",Granada,1.0,0
-2026-10-08,800,39,0,Hierro Aeropuerto,Santa Cruz de Tenerife,23.3,Cap de Vaquèira,Lleida,-5.5,4
+2026-10-08,800,39,0,Hierro Aeropuerto,Santa Cruz de Tenerife,23.3,Cap de Vaquèira,Lleida,-5.5,5
 2026-10-09,803,30,0,San Sebastián de la Gomera,Santa Cruz de Tenerife,22.9,Cap de Vaquèira,Lleida,-7.1,16
 2026-10-10,814,26,0,Hierro Aeropuerto,Santa Cruz de Tenerife,22.9,Cap de Vaquèira,Lleida,1.0,0
 2026-10-11,818,28,0,San Sebastián de la Gomera,Santa Cruz de Tenerife,23.0,Benasque,Huesca,2.5,0
@@ -156,66 +156,67 @@ fecha,total,tropicales,ecuatoriales,peor,peor_prov,peor_min,mejor,mejor_prov,mej
 2026-10-14,811,56,0,San Sebastián de la Gomera,Santa Cruz de Tenerife,23.7,"Pradollano, Parque Nacional Sierra Nevada",Granada,3.0,0
 2026-10-15,814,68,0,Agaete,Las Palmas,23.3,"Pradollano, Parque Nacional Sierra Nevada",Granada,2.5,0
 2026-10-16,813,61,0,Agaete,Las Palmas,23.5,"Pradollano, Parque Nacional Sierra Nevada",Granada,2.9,0
-2026-10-17,816,33,0,Pájara,Las Palmas,23.3,"Mirador del Cable, Parque Nacional Picos de Europa",Cantabria,-0.3,0
-2026-10-18,814,27,0,San Sebastián de la Gomera,Santa Cruz de Tenerife,22.8,"Astún, la Raca",Huesca,-3.4,7
-2026-10-19,811,14,0,Pájara,Las Palmas,22.0,Lagunas de Somoza,León,-3.2,20
-2026-10-20,814,14,0,Fuencaliente,Santa Cruz de Tenerife,22.1,Cap de Vaquèira,Lleida,-3.6,26
-2026-10-21,806,18,0,Fuencaliente,Santa Cruz de Tenerife,22.0,"Astún, la Raca",Huesca,-4.0,7
+2026-10-17,816,33,0,Pájara,Las Palmas,23.3,"Mirador del Cable, Parque Nacional Picos de Europa",Cantabria,-0.3,1
+2026-10-18,814,27,0,San Sebastián de la Gomera,Santa Cruz de Tenerife,22.8,"Astún, la Raca",Huesca,-3.4,9
+2026-10-19,811,14,0,Pájara,Las Palmas,22.0,Lagunas de Somoza,León,-3.2,19
+2026-10-20,814,14,0,Fuencaliente,Santa Cruz de Tenerife,22.1,Cap de Vaquèira,Lleida,-3.6,29
+2026-10-21,806,18,0,Fuencaliente,Santa Cruz de Tenerife,22.0,"Astún, la Raca",Huesca,-4.0,9
 2026-10-22,820,15,0,Hierro Aeropuerto,Santa Cruz de Tenerife,22.2,Cap de Vaquèira,Lleida,-3.8,23
-2026-10-23,816,19,0,Hierro Aeropuerto,Santa Cruz de Tenerife,22.8,Cap de Vaquèira,Lleida,-3.6,6
-2026-10-24,819,35,0,San Sebastián de la Gomera,Santa Cruz de Tenerife,23.8,Cuéllar,Segovia,-4.0,58
+2026-10-23,816,19,0,Hierro Aeropuerto,Santa Cruz de Tenerife,22.8,Cap de Vaquèira,Lleida,-3.6,11
+2026-10-24,819,35,0,San Sebastián de la Gomera,Santa Cruz de Tenerife,23.8,Cuéllar,Segovia,-4.0,57
 2026-10-25,817,41,0,San Sebastián de la Gomera,Santa Cruz de Tenerife,23.6,Cuéllar,Segovia,-2.6,8
 2026-10-26,817,50,0,Pájara,Las Palmas,24.4,"Sanabria, Robleda-Cervantes",Zamora,-1.4,2
 2026-10-27,813,44,0,San Sebastián de la Gomera,Santa Cruz de Tenerife,24.3,Cuéllar,Segovia,-1.2,1
-2026-10-28,814,40,0,Agaete,Las Palmas,24.1,Cuéllar,Segovia,-3.2,5
+2026-10-28,814,40,0,Agaete,Las Palmas,24.1,Cuéllar,Segovia,-3.2,6
 2026-10-29,818,29,0,Agaete,Las Palmas,23.3,Cuéllar,Segovia,-3.7,12
 2026-10-30,818,25,0,Agaete,Las Palmas,23.2,Esterri D'àneu,Lleida,0.0,0
-2026-10-31,824,20,0,Agaete,Las Palmas,22.3,Cuéllar,Segovia,-3.2,16
+2026-10-31,824,20,0,Agaete,Las Palmas,22.3,Cuéllar,Segovia,-3.2,19
 2026-11-01,814,24,0,Maspalomas,Las Palmas,22.9,Reinosa,Cantabria,-4.4,58
-2026-11-02,813,20,0,Pájara,Las Palmas,22.8,Puerto del Pico,Ávila,-6.0,77
-2026-11-03,805,11,0,Pájara,Las Palmas,22.0,Puerto del Pico,Ávila,-5.8,87
-2026-11-04,801,6,0,"Mogán, Puerto Rico",Las Palmas,20.8,Puerto del Pico,Ávila,-8.4,158
-2026-11-05,801,10,0,Yaiza Playa Blanca,Las Palmas,21.6,Cuéllar,Segovia,-8.7,158
-2026-11-06,805,20,0,Fuencaliente,Santa Cruz de Tenerife,22.7,Cuéllar,Segovia,-8.8,172
-2026-11-07,813,19,0,Fuencaliente,Santa Cruz de Tenerife,22.7,San Pedro Manrique,Soria,-4.0,25
+2026-11-02,813,20,0,Pájara,Las Palmas,22.8,Puerto del Pico,Ávila,-6.0,84
+2026-11-03,805,11,0,Pájara,Las Palmas,22.0,Puerto del Pico,Ávila,-5.8,108
+2026-11-04,801,6,0,"Mogán, Puerto Rico",Las Palmas,20.8,Puerto del Pico,Ávila,-8.4,173
+2026-11-05,801,10,0,Yaiza Playa Blanca,Las Palmas,21.6,Cuéllar,Segovia,-8.7,164
+2026-11-06,805,20,0,Fuencaliente,Santa Cruz de Tenerife,22.7,Cuéllar,Segovia,-8.8,173
+2026-11-07,813,19,0,Fuencaliente,Santa Cruz de Tenerife,22.7,San Pedro Manrique,Soria,-4.0,26
 2026-11-08,809,39,0,La Aldea de San Nicolás,Las Palmas,23.5,Esterri D'àneu,Lleida,-2.4,14
-2026-11-09,803,24,0,Agaete,Las Palmas,23.6,"Pradollano, Parque Nacional Sierra Nevada",Granada,-0.5,0
+2026-11-09,803,24,0,Agaete,Las Palmas,23.6,"Pradollano, Parque Nacional Sierra Nevada",Granada,-0.5,1
 2026-11-10,799,13,0,"Mogán, Puerto Rico",Las Palmas,21.6,"Pradollano, Parque Nacional Sierra Nevada",Granada,-0.6,1
-2026-11-11,802,37,0,Agaete,Las Palmas,24.7,"Pradollano, Parque Nacional Sierra Nevada",Granada,-0.7,0
+2026-11-11,802,37,0,Agaete,Las Palmas,24.7,"Pradollano, Parque Nacional Sierra Nevada",Granada,-0.7,1
 2026-11-12,794,18,0,Pájara,Las Palmas,22.3,"Pradollano, Parque Nacional Sierra Nevada",Granada,-5.7,2
-2026-11-13,800,12,0,"Mogán, Puerto Rico",Las Palmas,21.4,"Pradollano, Parque Nacional Sierra Nevada",Granada,-4.5,6
-2026-11-14,804,9,0,Pájara,Las Palmas,21.4,"Pradollano, Parque Nacional Sierra Nevada",Granada,-4.8,2
+2026-11-13,800,12,0,"Mogán, Puerto Rico",Las Palmas,21.4,"Pradollano, Parque Nacional Sierra Nevada",Granada,-4.5,5
+2026-11-14,804,9,0,Pájara,Las Palmas,21.4,"Pradollano, Parque Nacional Sierra Nevada",Granada,-4.8,5
 2026-11-15,798,4,0,"Las Palmas de Gran Canaria, Pl. de la Feria",Las Palmas,20.5,"Pradollano, Parque Nacional Sierra Nevada",Granada,-5.7,7
 2026-11-16,797,2,0,"Las Palmas de Gran Canaria, Pl. de la Feria",Las Palmas,20.2,"Pradollano, Parque Nacional Sierra Nevada",Granada,-3.3,6
 2026-11-17,800,3,0,"Sóller, Puerto",Illes Balears,20.5,"Pradollano, Parque Nacional Sierra Nevada",Granada,-0.1,1
 2026-11-18,778,24,0,"Sóller, Puerto",Illes Balears,21.5,"Pradollano, Parque Nacional Sierra Nevada",Granada,0.6,0
-2026-11-19,798,21,0,"Las Palmas de Gran Canaria, Pl. de la Feria",Las Palmas,22.3,Cap de Vaquèira,Lleida,-4.9,11
-2026-11-20,811,9,0,"Las Palmas de Gran Canaria, Pl. de la Feria",Las Palmas,21.5,Port Ainé,Lleida,-3.9,13
-2026-11-21,810,5,0,La Palma Aeropuerto,Santa Cruz de Tenerife,20.8,Port Ainé,Lleida,-2.3,6
-2026-11-22,808,14,0,Fuencaliente,Santa Cruz de Tenerife,21.4,Cap de Vaquèira,Lleida,-4.8,15
-2026-11-23,811,14,0,Hierro Aeropuerto,Santa Cruz de Tenerife,22.1,Puerto del Pico,Ávila,-5.8,101
-2026-11-24,812,15,0,Hierro Aeropuerto,Santa Cruz de Tenerife,21.9,"Pradollano, Parque Nacional Sierra Nevada",Granada,-3.5,35
-2026-11-25,813,15,0,"Mogán, Puerto Rico",Las Palmas,21.6,"Pradollano, Parque Nacional Sierra Nevada",Granada,-9.5,35
-2026-11-26,814,9,0,San Sebastián de la Gomera,Santa Cruz de Tenerife,20.7,"Pradollano, Parque Nacional Sierra Nevada",Granada,-9.0,102
-2026-11-27,817,1,0,Hierro Aeropuerto,Santa Cruz de Tenerife,20.4,Port Ainé,Lleida,-8.0,148
-2026-11-28,818,0,0,"Mogán, Puerto Rico",Las Palmas,19.3,Martinet,Lleida,-4.6,59
-2026-11-29,816,1,0,Hierro Aeropuerto,Santa Cruz de Tenerife,20.9,Mira,Cuenca,-3.3,33
-2026-11-30,817,2,0,Hierro Aeropuerto,Santa Cruz de Tenerife,21.1,Puerto del Pico,Ávila,-3.9,59
-2026-12-01,806,0,0,Fuencaliente,Santa Cruz de Tenerife,19.3,Esterri D'àneu,Lleida,-5.7,133
-2026-12-02,796,0,0,Sta.Cruz de Tenerife,Santa Cruz de Tenerife,18.8,Puerto del Pico,Ávila,-5.3,74
-2026-12-03,790,0,0,Fuencaliente,Santa Cruz de Tenerife,19.3,Puerto del Pico,Ávila,-5.6,65
-2026-12-04,804,0,0,Pájara,Las Palmas,19.8,Puerto del Pico,Ávila,-7.0,81
-2026-12-05,809,1,0,Pájara,Las Palmas,20.2,Puerto del Pico,Ávila,-6.1,110
-2026-12-06,809,0,0,Pájara,Las Palmas,19.3,"Pradollano, Parque Nacional Sierra Nevada",Granada,-8.0,90
-2026-12-07,804,3,0,Fuencaliente,Santa Cruz de Tenerife,20.8,"Pradollano, Parque Nacional Sierra Nevada",Granada,-6.9,155
-2026-12-08,808,3,0,Fuencaliente,Santa Cruz de Tenerife,20.3,"Valderredible, Cubillo de Ebro",Cantabria,-7.3,229
-2026-12-09,796,4,0,Hierro Aeropuerto,Santa Cruz de Tenerife,20.7,"Sanabria, Robleda-Cervantes",Zamora,-6.9,232
-2026-12-10,804,3,0,Hierro Aeropuerto,Santa Cruz de Tenerife,20.6,Santa Eulalia del Campo,Teruel,-7.1,245
-2026-12-11,808,5,0,Tacorón-Lapillas-Tortuga,Santa Cruz de Tenerife,20.7,Puerto del Pico,Ávila,-5.9,168
-2026-12-12,809,3,0,Tacorón-Lapillas-Tortuga,Santa Cruz de Tenerife,20.6,Cap de Vaquèira,Lleida,-6.6,126
-2026-12-13,809,1,0,Hierro Aeropuerto,Santa Cruz de Tenerife,20.0,"Sanabria, Robleda-Cervantes",Zamora,-5.5,206
-2026-12-14,811,0,0,Tacorón-Lapillas-Tortuga,Santa Cruz de Tenerife,19.3,Puerto del Pico,Ávila,-6.8,216
-2026-12-15,854,0,0,Tacorón-Lapillas-Tortuga,Santa Cruz de Tenerife,19.2,Cuéllar,Segovia,-7.7,261
+2026-11-19,798,21,0,"Las Palmas de Gran Canaria, Pl. de la Feria",Las Palmas,22.3,Cap de Vaquèira,Lleida,-4.9,14
+2026-11-20,811,9,0,"Las Palmas de Gran Canaria, Pl. de la Feria",Las Palmas,21.5,Port Ainé,Lleida,-3.9,14
+2026-11-21,810,5,0,La Palma Aeropuerto,Santa Cruz de Tenerife,20.8,Port Ainé,Lleida,-2.3,7
+2026-11-22,808,14,0,Fuencaliente,Santa Cruz de Tenerife,21.4,Cap de Vaquèira,Lleida,-4.8,28
+2026-11-23,811,14,0,Hierro Aeropuerto,Santa Cruz de Tenerife,22.1,Puerto del Pico,Ávila,-5.8,99
+2026-11-24,812,15,0,Hierro Aeropuerto,Santa Cruz de Tenerife,21.9,"Pradollano, Parque Nacional Sierra Nevada",Granada,-3.5,46
+2026-11-25,813,15,0,"Mogán, Puerto Rico",Las Palmas,21.6,"Pradollano, Parque Nacional Sierra Nevada",Granada,-9.5,39
+2026-11-26,814,9,0,San Sebastián de la Gomera,Santa Cruz de Tenerife,20.7,"Pradollano, Parque Nacional Sierra Nevada",Granada,-9.0,124
+2026-11-27,817,1,0,Hierro Aeropuerto,Santa Cruz de Tenerife,20.4,Port Ainé,Lleida,-8.0,134
+2026-11-28,818,0,0,"Mogán, Puerto Rico",Las Palmas,19.3,Martinet,Lleida,-4.6,63
+2026-11-29,816,1,0,Hierro Aeropuerto,Santa Cruz de Tenerife,20.9,Mira,Cuenca,-3.3,43
+2026-11-30,817,2,0,Hierro Aeropuerto,Santa Cruz de Tenerife,21.1,Puerto del Pico,Ávila,-3.9,88
+2026-12-01,806,0,0,Fuencaliente,Santa Cruz de Tenerife,19.3,Esterri D'àneu,Lleida,-5.7,131
+2026-12-02,796,0,0,Sta.Cruz de Tenerife,Santa Cruz de Tenerife,18.8,Puerto del Pico,Ávila,-5.3,102
+2026-12-03,791,0,0,Fuencaliente,Santa Cruz de Tenerife,19.3,Puerto del Pico,Ávila,-5.6,74
+2026-12-04,805,0,0,Pájara,Las Palmas,19.8,Puerto del Pico,Ávila,-7.0,85
+2026-12-05,810,1,0,Pájara,Las Palmas,20.2,Puerto del Pico,Ávila,-6.1,115
+2026-12-06,810,0,0,Pájara,Las Palmas,19.3,"Pradollano, Parque Nacional Sierra Nevada",Granada,-8.0,116
+2026-12-07,805,3,0,Fuencaliente,Santa Cruz de Tenerife,20.8,"Pradollano, Parque Nacional Sierra Nevada",Granada,-6.9,162
+2026-12-08,809,3,0,Fuencaliente,Santa Cruz de Tenerife,20.3,"Valderredible, Cubillo de Ebro",Cantabria,-7.3,226
+2026-12-09,797,4,0,Hierro Aeropuerto,Santa Cruz de Tenerife,20.7,"Sanabria, Robleda-Cervantes",Zamora,-6.9,251
+2026-12-10,805,3,0,Hierro Aeropuerto,Santa Cruz de Tenerife,20.6,Santa Eulalia del Campo,Teruel,-7.1,234
+2026-12-11,809,5,0,Tacorón-Lapillas-Tortuga,Santa Cruz de Tenerife,20.7,Puerto del Pico,Ávila,-5.9,161
+2026-12-12,810,3,0,Tacorón-Lapillas-Tortuga,Santa Cruz de Tenerife,20.6,Cap de Vaquèira,Lleida,-6.6,146
+2026-12-13,810,1,0,Hierro Aeropuerto,Santa Cruz de Tenerife,20.0,"Sanabria, Robleda-Cervantes",Zamora,-5.5,204
+2026-12-14,812,0,0,Tacorón-Lapillas-Tortuga,Santa Cruz de Tenerife,19.3,Puerto del Pico,Ávila,-6.8,227
+2026-12-15,804,0,0,Tacorón-Lapillas-Tortuga,Santa Cruz de Tenerife,18.8,Cuéllar,Segovia,-7.7,265
 2026-12-16,846,2,0,Tacorón-Lapillas-Tortuga,Santa Cruz de Tenerife,20.6,Salvacañete,Cuenca,-8.4,252
 2026-12-17,847,2,0,Pájara-Puerto Morro Jable,Las Palmas,20.7,Pradollano Parque Nacional Sierra Nevada,Granada,-7.5,61
 2026-12-18,851,0,0,El Hierro/Aeropuerto,Santa Cruz de Tenerife,19.6,Pradollano Parque Nacional Sierra Nevada,Granada,-10.3,41
+2026-12-19,847,0,0,El Hierro/Aeropuerto,Santa Cruz de Tenerife,18.8,Port Aine l'Orri,Lleida,-5.7,14

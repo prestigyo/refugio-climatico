@@ -202,7 +202,7 @@
 
     <p class="notas">
       <b>Cómo se calcula:</b> un <b>refugio climático natural</b> es un sitio cuya estación de AEMET registra <b>menos de una noche tropical al año</b> de media (junio a agosto, veranos 2017–2026); noche tropical es la que tiene la mínima por encima de 20&nbsp;°C. «Casi refugio» son menos de cinco. Cada municipio se asigna a su estación con la misma regla que el resto de la web: confianza <b>alta</b> si está a 15 km o menos y con menos de 100 m de desnivel; <b>media</b> si está a 25 km o menos y con menos de 200 m de desnivel; <b>orientativa</b> si está a 35 km o menos y con menos de 300 m de desnivel. Si ninguna estación cumple, no damos dato.<br>
-      El <b>refugio más cercano</b> es siempre un municipio cuya estación lo confirma con confianza alta o media, y se busca en tu misma isla o en la península. Con «Usar mi ubicación», la lista son las estaciones refugio más próximas, incluidas las de montaña sin pueblo al lado. La <b>distancia es en línea recta</b>; «Ver ruta» abre la ruta real por carretera.<br>
+      El <b>refugio más cercano</b> es siempre un municipio cuya estación lo confirma con confianza alta o media, y se busca en tu misma isla o en la península. Con «Usar mi ubicación» se toma el municipio cuyo centro tienes más cerca y las distancias se miden desde donde estás; tu ubicación no sale de tu navegador. La <b>distancia es en línea recta</b>; «Ver ruta» abre la ruta real por carretera.<br>
       <b>El límite honesto:</b> el dato es de la <b>estación meteorológica</b>, no del municipio exacto — y en montaña la noche cambia mucho con la altitud. Por eso decimos siempre a qué distancia y desnivel está la estación de cada pueblo.
     </p>
   </div></section>
@@ -269,7 +269,12 @@ gb.addEventListener("click",function(){
  gb.disabled=true; gb.textContent="Buscando tu ubicación…";
  navigator.geolocation.getCurrentPosition(function(p){
    gb.disabled=false; gb.textContent="Usar mi ubicación";
-   pinta(p.coords.latitude,p.coords.longitude,"tu ubicación");
+   var la=p.coords.latitude, lo=p.coords.longitude;
+   // Con ubicación, lo mismo que con el buscador: el veredicto del municipio
+   // más cercano y los pueblos refugio, medidos desde donde estás. La lista de
+   // estaciones queda solo de reserva, si no se pueden cargar los municipios.
+   if(!HAY_MUN){ pinta(la,lo,"tu ubicación"); return; }
+   cargar().then(function(){ desdePosicion(la,lo); }).catch(function(){ pinta(la,lo,"tu ubicación"); });
  },function(e){
    gb.disabled=false; gb.textContent="Usar mi ubicación";
    gh.textContent=(e&&e.code===1?'Has bloqueado el permiso de ubicación. Puedes darlo desde el candado de la barra de direcciones. Escribe tu municipio arriba.':e&&e.code===3?'La ubicación tarda más de lo normal. Vuelve a pulsar el botón: la segunda vez suele ser inmediata. Escribe tu municipio arriba.':'Tu dispositivo no ha podido determinar dónde estás. Escribe tu municipio arriba.');
@@ -371,18 +376,18 @@ function desnivel(dz){
  return a+" m más "+(dz>0?"arriba":"abajo")+" que el pueblo";
 }
 function ntCorto(nt){return nt<1?"menos de 1 noche tropical":(nt.toFixed(1).replace(".",",")+" noches tropicales");}
-function cercanos(i,lista,n){
+function cercanos(i,lista,n,org){
  var m=D.m[i], porEst={};
  lista.forEach(function(j){
    if(j===i||D.m[j][10]!==m[10]) return;
-   var d=hav(m[2],m[3],D.m[j][2],D.m[j][3]), e=D.m[j][6];
+   var d=hav(org.la,org.lo,D.m[j][2],D.m[j][3]), e=D.m[j][6];
    if(!porEst[e]||d<porEst[e].d) porEst[e]={j:j,d:d};   // un pueblo por estación
  });
  return Object.keys(porEst).map(function(k){return porEst[k];}).sort(function(a,b){return a.d-b.d;}).slice(0,n);
 }
-function fichaPueblo(i,o,origen,primero){
+function fichaPueblo(i,o,org,primero){
  var m=D.m[o.j], e=D.es[m[6]];
- var ruta="https://www.google.com/maps/dir/?api=1&origin="+origen[2]+","+origen[3]+"&destination="+m[2]+","+m[3];
+ var ruta="https://www.google.com/maps/dir/?api=1&origin="+org.la+","+org.lo+"&destination="+m[2]+","+m[3];
  return "<li class='ref"+(primero?" first":"")+"'><div class='rtop'><span class='rn'>"+esc(m[0])+"</span><span class='rkm'>"+km(o.d)+" km</span></div>"
    +"<div class='rp'>"+esc(provDe(o.j))+" · "+m[4]+" m · <span class='nt'>"+ntTxt(e[2])+"</span></div>"
    +"<div class='rp rh'>Según la estación de "+esc(e[0])+" ("+e[1]+" m), a "+km(m[7])+" km · confianza "+CONF[m[9]]+"</div>"
@@ -394,8 +399,11 @@ function elegir(i){
  if(location.hash!==h){ history.replaceState(null,"",h); }
  veredicto(i);
 }
-function veredicto(i){
+// `pos`: la ubicación del visitante, si llega por el botón. Entonces las
+// distancias y las rutas salen de ahí y no del centro del municipio.
+function veredicto(i,pos){
  var m=D.m[i], nom=esc(m[0]), tierra=D.ti[m[10]], e=m[6]>=0?D.es[m[6]]:null, cf=m[9];
+ var org=pos||{la:m[2],lo:m[3]};
  var clase, titulo, cuerpo="", buscaRef=true;
  if(e){
    var est="Su estación de referencia es <b>"+esc(e[0])+"</b> ("+e[1]+" m), a "+km(m[7])+" km y "+desnivel(m[8])
@@ -410,27 +418,29 @@ function veredicto(i){
    clase="sd"; titulo="No podemos decir si "+nom+" es un refugio climático";
    cuerpo="<p>Ninguna estación de AEMET está a menos de "+D.niveles[2][1]+" km y con menos de "+D.niveles[2][2]+" m de desnivel. Preferimos no darte un dato que no es de tu pueblo.</p>";
  }
- var refs=buscaRef?cercanos(i,D.ref,5):[], casi=[];
+ var refs=buscaRef?cercanos(i,D.ref,5,org):[], casi=[];
  if(refs.length){
    // La respuesta a «¿a cuántos km tengo el más cercano?» va en el propio
    // veredicto: en el sur el refugio puede estar a 300 km y el casi refugio
    // a 50, y eso tiene que leerse sin bajar.
    var r0=D.m[refs[0].j];
    cuerpo+="<p><b>El refugio climático más cercano está a "+km(refs[0].d)+" km</b>: "+esc(r0[0])+" ("+esc(provDe(refs[0].j))+", "+r0[4]+" m).";
-   casi=(clase==="no"||clase==="sd")?cercanos(i,D.casi,1):[];
+   casi=(clase==="no"||clase==="sd")?cercanos(i,D.casi,1,org):[];
    if(casi.length&&casi[0].d<refs[0].d*0.8){
      var c0=D.m[casi[0].j];
      cuerpo+=" Más cerca, a "+km(casi[0].d)+" km, <b>"+esc(c0[0])+"</b> se queda en "+ntCorto(D.es[c0[6]][2])+" al año: es un casi refugio.";
    } else casi=[];
    cuerpo+="</p>";
  }
- var html="<div class='verd "+clase+"'><p class='vk'>"+esc(provDe(i))+"</p><h2>"+titulo+"</h2>"+cuerpo+"</div>";
+ var vk=pos?"Desde tu ubicación · "+esc(provDe(i)):esc(provDe(i));
+ if(pos) cuerpo="<p class='aviso'>Es el municipio cuyo centro está más cerca de ti, a "+km(hav(pos.la,pos.lo,m[2],m[3]))+" km. Si no es el tuyo, escríbelo arriba.</p>"+cuerpo;
+ var html="<div class='verd "+clase+"'><p class='vk'>"+vk+"</p><h2>"+titulo+"</h2>"+cuerpo+"</div>";
  if(buscaRef){
    if(refs.length){
-     html+="<p class='mrsub'>Los refugios climáticos más cercanos a "+nom+":</p><ol class='refs'>"
-       +refs.map(function(o,k){return fichaPueblo(i,o,m,k===0);}).join("")+"</ol>";
+     html+="<p class='mrsub'>Los refugios climáticos más cercanos a "+(pos?"ti":nom)+":</p><ol class='refs'>"
+       +refs.map(function(o,k){return fichaPueblo(i,o,org,k===0);}).join("")+"</ol>";
      if(casi.length){
-       html+="<p class='mrsub'>Más cerca, un casi refugio (menos de cinco noches tropicales al año):</p><ol class='refs'>"+fichaPueblo(i,casi[0],m,false)+"</ol>";
+       html+="<p class='mrsub'>Más cerca, un casi refugio (menos de cinco noches tropicales al año):</p><ol class='refs'>"+fichaPueblo(i,casi[0],org,false)+"</ol>";
      }
    } else {
      var mejor=null;
@@ -438,14 +448,31 @@ function veredicto(i){
        if(!mejor||D.es[x[6]][2]<D.es[D.m[mejor][6]][2]) mejor=j; });
      html+="<p class='mrsub'>En "+esc(tierra)+" no hay ningún municipio que sea refugio climático según su estación.</p>";
      if(mejor!==null&&mejor!==undefined){
-       var dm=hav(m[2],m[3],D.m[mejor][2],D.m[mejor][3]);
-       html+="<p class='hint'>El que menos noches tropicales tiene:</p><ol class='refs'>"+fichaPueblo(i,{j:mejor,d:dm},m,false)+"</ol>";
+       var dm=hav(org.la,org.lo,D.m[mejor][2],D.m[mejor][3]);
+       html+="<p class='hint'>El que menos noches tropicales tiene:</p><ol class='refs'>"+fichaPueblo(i,{j:mejor,d:dm},org,false)+"</ol>";
      }
    }
  }
  document.getElementById("msg").textContent=""; document.getElementById("refs").innerHTML="";
  mres.innerHTML=html;
  mres.scrollIntoView({behavior:"smooth",block:"start"});
+}
+// Del punto del visitante al municipio cuyo centro tiene más cerca. Fuera de
+// España, o en el mar, no se inventa un pueblo: se dice y se ofrece el
+// buscador. La ubicación no va a la URL: no se comparte sin querer.
+var MAX_KM_MUNICIPIO=25;
+function desdePosicion(la,lo){
+ var mejor=-1, dmin=1e9;
+ for(var j=0;j<D.m.length;j++){ var d=hav(la,lo,D.m[j][2],D.m[j][3]); if(d<dmin){dmin=d;mejor=j;} }
+ if(location.hash) history.replaceState(null,"",location.pathname+location.search);
+ document.getElementById("msg").textContent=""; document.getElementById("refs").innerHTML="";
+ if(mejor<0||dmin>MAX_KM_MUNICIPIO){
+   mres.innerHTML="<div class='verd sd'><p class='vk'>Desde tu ubicación</p><h2>No estás cerca de ningún municipio de España</h2><p>El más cercano"
+     +(mejor>=0?", "+esc(D.m[mejor][0])+", está a "+km(dmin)+" km":"")+". Escribe un municipio en el buscador para ver si es refugio climático.</p></div>";
+   mres.scrollIntoView({behavior:"smooth",block:"start"}); return;
+ }
+ inp.value=D.m[mejor][0];
+ veredicto(mejor,{la:la,lo:lo});
 }
 // Enlace compartible: #m=<código INE>. Al cambiar el hash se recalcula todo
 // desde cero, sin arrastrar nada del municipio anterior.

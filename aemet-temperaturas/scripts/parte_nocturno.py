@@ -1432,13 +1432,32 @@ def main() -> int:
 
     # Un parte rehecho lo dice: no se publicó esa mañana y el lector tiene que
     # poder distinguirlo de los que sí.
+    # Y no todos los rehechos son iguales: unos no salieron nunca y otros salieron y
+    # se rehicieron después (con el formato de invierno, o con la noche completa).
+    # Decir «no se publicó» de uno que sí salió sería falso. Se mira la página que
+    # hay: si ya avisaba de que no salió, sigue sin haber salido.
     nota_rehecho = ""
     if rehacer:
         hoy_real = datetime.now(timezone.utc)
-        nota_rehecho = (
-            '\n  <p class="nota">Este parte no se publicó en su día. Se reconstruyó el '
-            f'{hoy_real.day} de {MESES[hoy_real.month - 1]} de {hoy_real.year} con las mismas '
-            'lecturas horarias de AEMET, que el proyecto archiva cada noche.</p>')
+        cuando = f"{hoy_real.day} de {MESES[hoy_real.month - 1]} de {hoy_real.year}"
+        previa = OUT_DIR / ahora.strftime("%Y-%m-%d") / "index.html"
+        try:
+            html_previo = previa.read_text(encoding="utf-8")
+        except OSError:
+            html_previo = None
+        if html_previo is None or "no se publicó en su día" in html_previo:
+            nota_rehecho = (
+                '\n  <p class="nota">Este parte no se publicó en su día. Se reconstruyó el '
+                f'{cuando} con las mismas lecturas horarias de AEMET, que el proyecto archiva '
+                'cada noche.</p>')
+        else:
+            nota_rehecho = (
+                '\n  <p class="nota">Este parte se publicó en su día y se rehízo el '
+                f'{cuando} con las lecturas horarias de AEMET de la noche entera, que el '
+                'proyecto archiva'
+                + (', para darle el formato de invierno' if modo == "invierno" else '')
+                + '. Alguna cifra puede diferir de la que salió entonces: aquella se calculó '
+                'con lo que la API conservaba a la hora en que corrió.</p>')
 
     schema = json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [

@@ -18,6 +18,12 @@ Uso local sin clave:  python parte_nocturno.py --demo   (datos sintéticos)
 Solo archivar:        python parte_nocturno.py --solo-archivo
 Rehacer una noche:    python parte_nocturno.py --fecha 2026-11-09
                       (sin clave ni red: sale del archivo horario del repo)
+Referencia invierno:  python parte_nocturno.py --climatologia
+                      (rehace datos/climatologia_noche.json; lo corre analisis.yml)
+
+De junio a septiembre el parte cuenta noches tropicales; de noviembre a abril,
+heladas y noches raras PARA LA FECHA (ver «EL PARTE DE INVIERNO» más abajo). En
+octubre y mayo decide cada noche: si hubo más heladas que tropicales, invierno.
 
 Códigos de salida: 0 hay parte · 1 fallo · 3 se archivó pero HOY NO HAY PARTE.
 El 3 existe para que el workflow pueda commitear el archivo horario —que no se
@@ -337,7 +343,8 @@ def dec(v: float) -> str:
 HISTORIAL_CSV = OUT_DIR / "historial.csv"
 DIARIOS_CSV = g.AEMET_DIR / "datos" / "diarios_estaciones.csv"
 CAMPOS_HIST = ["fecha", "total", "tropicales", "ecuatoriales",
-               "peor", "peor_prov", "peor_min", "mejor", "mejor_prov", "mejor_min"]
+               "peor", "peor_prov", "peor_min", "mejor", "mejor_prov", "mejor_min",
+               "heladas"]
 
 
 def backfill_desde_diarios(historial: list[dict], hoy_iso: str) -> list[dict]:
@@ -364,6 +371,7 @@ def backfill_desde_diarios(historial: list[dict], hoy_iso: str) -> list[dict]:
             continue
         trop = sum(1 for t, _ in lst if t >= 20)
         ecua = sum(1 for t, _ in lst if t >= 25)
+        hel = sum(1 for t, _ in lst if t < HELADA)
         tp, rp = max(lst, key=lambda x: x[0])
         tm, rm = min(lst, key=lambda x: x[0])
         filas[fecha] = {"fecha": fecha, "total": len(lst),
@@ -371,7 +379,7 @@ def backfill_desde_diarios(historial: list[dict], hoy_iso: str) -> list[dict]:
                         "peor": g.titular(rp["nombre"]), "peor_prov": canon_provincia(rp["provincia"]),
                         "peor_min": tp,
                         "mejor": g.titular(rm["nombre"]), "mejor_prov": canon_provincia(rm["provincia"]),
-                        "mejor_min": tm}
+                        "mejor_min": tm, "heladas": hel}
     return sorted(filas.values(), key=lambda x: x["fecha"])
 
 
@@ -380,6 +388,23 @@ def cargar_historial() -> list[dict]:
         return []
     with open(HISTORIAL_CSV, encoding="utf-8") as f:
         return list(csv.DictReader(f))
+
+
+def completar_heladas(filas: list[dict]) -> list[dict]:
+    """Las filas de antes de diciembre de 2026 no traían la columna «heladas».
+    Si falta, sale del archivo del día (docs/parte/dias/), que guarda la mínima
+    de todas las estaciones; si tampoco está, se queda VACÍA: un dato que falta
+    no es un cero."""
+    for f in filas:
+        if str(f.get("heladas") or "").strip():
+            continue
+        ruta = OUT_DIR / "dias" / f"{f['fecha']}.json"
+        try:
+            est = json.loads(ruta.read_text(encoding="utf-8"))["estaciones"]
+            f["heladas"] = sum(1 for e in est if e["min"] < HELADA)
+        except (OSError, ValueError, KeyError):
+            f["heladas"] = ""
+    return filas
 
 
 def guardar_historial(filas: list[dict]) -> None:
@@ -391,12 +416,16 @@ def guardar_historial(filas: list[dict]) -> None:
             w.writerow(fila)
 
 
-def svg_historial(filas: list[dict]) -> str:
-    """La curva del verano: una barra por noche = estaciones en noche tropical."""
+def svg_historial(filas: list[dict], campo: str = "tropicales",
+                  etiqueta: str = "Estaciones en noche tropical, noche a noche",
+                  max_noches: int = 70) -> str:
+    """La curva de la temporada: una barra por noche = estaciones en noche
+    tropical (verano) o con helada (invierno)."""
+    filas = [f for f in filas if str(f.get(campo) or "").strip()]
     if not filas:
         return ""
-    filas = sorted(filas, key=lambda x: x["fecha"])[-70:]   # hasta ~10 semanas
-    vals = [int(f["tropicales"]) for f in filas]
+    filas = sorted(filas, key=lambda x: x["fecha"])[-max_noches:]   # verano: ~10 semanas
+    vals = [int(float(f[campo])) for f in filas]
     vmax = max(max(vals), 1)
     W, H, mB = 700, 150, 22
     n = len(filas)
@@ -412,9 +441,12 @@ def svg_historial(filas: list[dict]) -> str:
                       f'width="{bw:.1f}" height="{max(h, 1):.1f}" rx="1"/>')
         if i % cada == 0 or i == n - 1:
             d = f["fecha"][8:10].lstrip("0") + "/" + f["fecha"][5:7].lstrip("0")
-            etiquetas.append(f'<text x="{x + bw / 2:.1f}" y="{H - 6}">{d}</text>')
+            ancla = (' style="text-anchor:start"' if i == 0 else
+                     ' style="text-anchor:end"' if i == n - 1 else "")
+            xt = x if i == 0 else (x + bw if i == n - 1 else x + bw / 2)
+            etiquetas.append(f'<text x="{xt:.1f}" y="{H - 6}"{ancla}>{d}</text>')
     return (f'<svg viewBox="0 0 {W} {H}" role="img" '
-            f'aria-label="Estaciones en noche tropical, noche a noche">'
+            f'aria-label="{etiqueta}">'
             f'<text class="ymax" x="2" y="12">máx {vmax}</text>'
             f'<g class="barras">{"".join(barras)}</g>'
             f'<g class="ejes">{"".join(etiquetas)}</g></svg>')
@@ -512,6 +544,451 @@ def seccion_temporada_html(a: dict | None, site: str) -> str:
         f'climáticos</a> que el calor no ha rendido.</p></div>')
 
 
+# --- EL PARTE DE INVIERNO ------------------------------------------------------
+# En verano la pregunta es «¿quién durmió fresco?» y la vara es fija: 20 °C. En
+# invierno esa vara no dice nada —nadie pasa de 20— y el parte contaba cada
+# mañana «765 estaciones durmieron fresco», que es verdad y no es noticia.
+#
+# El parte de invierno responde a dos cosas: dónde HELÓ (mínima < 0,0 °C, el mismo
+# umbral de analisis_invierno.py) y si la noche fue rara PARA LA FECHA. Esto
+# último compara cada estación consigo misma: su mínima de anoche frente a las
+# mínimas de esas mismas fechas (±7 días) en los años completos que tenemos.
+#
+# Lo que se midió antes de escribirlo (oct-dic 2026, 59.598 estación-noche):
+#  - La mínima del parte (ventana 18-08 UTC) y la tmin validada del día coinciden
+#    a ±0,2 °C en el 68 % de los casos, pero el parte sale >1 °C más templado en
+#    el 16 %: cuando entra frío por la tarde, la mínima del DÍA cae fuera de la
+#    ventana nocturna. La referencia (tmin diaria) es por tanto algo más fría que
+#    una «mínima nocturna» de verdad.
+#  - Consecuencia: el lado FRÍO y las heladas casi no se mueven (el parte, si
+#    acaso, se queda corto: es conservador), pero el lado TEMPLADO se infla — el
+#    19-nov el parte decía 48 % de estaciones templadas para la fecha y el dato
+#    validado, 15 %. Por eso el titular templado pide el 60 % y no la mitad, y la
+#    página lo explica. Con el 60 %, de oct a dic solo una noche (6-oct, 66 % frente
+#    a 49 % validado) habría titulado de más.
+#  - Por la misma razón NO se dan récords («la noche de diciembre más templada
+#    desde 2017») en el parte diario: con ese sesgo saldrían récords falsos. Eso
+#    es para un resumen con el dato validado, no para la observación provisional.
+
+CLIMA_JSON = g.AEMET_DIR / "datos" / "climatologia_noche.json"
+MESES_VERANO = {6, 7, 8, 9}
+MESES_INVIERNO = {11, 12, 1, 2, 3, 4}   # octubre y mayo los decide cada noche
+HELADA = 0.0                  # mínima < 0,0 °C, como en analisis_invierno.py
+VENTANA_CLIMA = 7             # ± días alrededor de la fecha
+MIN_VALORES_CLIMA = 60        # de ~135 posibles (9 años × 15 días)
+DIA_CIERRE_ANIO = "12-25"     # un año entra en la referencia si llega a esta fecha
+TITULAR_TEMPLADA = 60         # % de estaciones sobre su P90 (ver arriba por qué no 50)
+TITULAR_FRIA = 25             # % de estaciones bajo su P10
+
+
+def _percentil(vals: list[float], p: float) -> float:
+    vals = sorted(vals)
+    return vals[round(p * (len(vals) - 1))]
+
+
+def indice_pentada(fecha_iso: str) -> int:
+    """La pentada (0-72) del día del año; el 29-feb y el 31-dic caen en la última."""
+    doy = min(datetime.strptime(fecha_iso, "%Y-%m-%d").timetuple().tm_yday, 365) - 1
+    return min(72, max(0, round((doy - 2) / 5)))
+
+
+def generar_climatologia() -> int:
+    """Escribe datos/climatologia_noche.json: por estación y pentada, los
+    percentiles 10, 50 y 90 de la tmin VALIDADA de AEMET en las mismas fechas
+    (±7 días) de cada año completo. En décimas de grado, para que pese poco.
+
+    Solo años cerrados (con dato hasta el 25 de diciembre): un año en curso no es
+    un año. En 2026 la referencia es 2017-2025; en cuanto 2026 esté completo,
+    la siguiente pasada lo incluye sola. Idempotente."""
+    ahora = datetime.now(timezone.utc)
+    datos_dir = g.AEMET_DIR / "datos"
+    series: dict[str, list[list[float]]] = {}
+    anios = []
+    for anio in range(2017, ahora.year):
+        ruta = datos_dir / f"diarios_{anio}.csv"
+        if not ruta.exists():
+            continue
+        ultima = ""
+        filas = []
+        with open(ruta, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                try:
+                    v = float(r["tmin"])
+                except (KeyError, TypeError, ValueError):
+                    continue
+                filas.append((r["indicativo"], r["fecha"], v))
+                ultima = max(ultima, r["fecha"])
+        if ultima[5:] < DIA_CIERRE_ANIO:
+            print(f"   {anio}: el dato llega al {ultima or '¿?'}; año sin cerrar, fuera.")
+            continue
+        anios.append(anio)
+        doy_de: dict[str, int] = {}
+        for ind, fecha, v in filas:
+            doy = doy_de.get(fecha)
+            if doy is None:
+                doy = doy_de[fecha] = min(datetime.strptime(fecha, "%Y-%m-%d").timetuple().tm_yday, 365) - 1
+            series.setdefault(ind, [[] for _ in range(365)])[doy].append(v)
+    if not anios:
+        print("ERROR: no hay ningún año completo de diarios.", file=sys.stderr)
+        return 1
+    estaciones = {}
+    for ind, por_doy in series.items():
+        p10, p50, p90 = [], [], []
+        for centro in range(2, 365, 5):
+            vals = [v for o in range(-VENTANA_CLIMA, VENTANA_CLIMA + 1)
+                    for v in por_doy[(centro + o) % 365]]
+            if len(vals) < MIN_VALORES_CLIMA:
+                p10.append(None), p50.append(None), p90.append(None)
+                continue
+            p10.append(round(_percentil(vals, .10) * 10))
+            p50.append(round(_percentil(vals, .50) * 10))
+            p90.append(round(_percentil(vals, .90) * 10))
+        if any(x is not None for x in p50):
+            estaciones[ind] = [p10, p50, p90]
+    salida = {"anios": [anios[0], anios[-1]], "n_anios": len(anios),
+              "ventana_dias": VENTANA_CLIMA, "unidad": "décimas de °C",
+              "campos": ["p10", "p50", "p90"], "estaciones": estaciones}
+    nuevo = json.dumps(salida, separators=(",", ":"), sort_keys=True)
+    viejo = CLIMA_JSON.read_text(encoding="utf-8") if CLIMA_JSON.exists() else ""
+    if nuevo == viejo:
+        print(f"   climatología sin cambios ({anios[0]}-{anios[-1]}, {len(estaciones)} estaciones)")
+        return 0
+    CLIMA_JSON.write_text(nuevo, encoding="utf-8")
+    print(f"OK -> {CLIMA_JSON.name}: {len(estaciones)} estaciones, años {anios[0]}-{anios[-1]} "
+          f"({len(anios)}), {CLIMA_JSON.stat().st_size // 1024} KB")
+    return 0
+
+
+def cargar_climatologia() -> dict | None:
+    try:
+        return json.loads(CLIMA_JSON.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def modo_de_la_noche(mes: int, tropicales: int, heladas: int) -> str:
+    """Verano de junio a septiembre, invierno de noviembre a abril. En octubre y
+    mayo, lo que haya pasado: si hubo más heladas que noches tropicales, invierno.
+    Medido en 2017-2025: en octubre la mediana es de 28 estaciones tropicales por
+    noche y 1 con helada; en mayo, 0 y 1."""
+    if mes in MESES_VERANO:
+        return "verano"
+    if mes in MESES_INVIERNO:
+        return "invierno"
+    return "invierno" if heladas > tropicales else "verano"
+
+
+def metricas_invierno(lista: list[dict], clima: dict | None, fecha_iso: str) -> dict:
+    """Heladas y comparación de cada estación con SUS mínimas de esas fechas."""
+    heladas = [e for e in lista if e["min"] < HELADA]
+    m = {"heladas": len(heladas), "con_clima": 0, "templadas": 0, "frias": 0,
+         "anios": None, "desvios": []}
+    if not clima:
+        return m
+    i = indice_pentada(fecha_iso)
+    m["anios"] = clima.get("anios")
+    est = clima.get("estaciones", {})
+    for e in lista:
+        c = est.get(e["id"])
+        if not c or c[1][i] is None:
+            continue
+        p10, p50, p90 = (x / 10 for x in (c[0][i], c[1][i], c[2][i]))
+        m["con_clima"] += 1
+        if e["min"] > p90:
+            m["templadas"] += 1
+        elif e["min"] < p10:
+            m["frias"] += 1
+        m["desvios"].append({**e, "normal": p50, "desvio": round(e["min"] - p50, 1)})
+    return m
+
+
+def _pct(n: int, total: int) -> int:
+    return round(100 * n / total) if total else 0
+
+
+def titular_invierno(m: dict, total: int) -> tuple[str, str]:
+    """(titular corto para <title> y tuit, frase completa para la página)."""
+    cc = m["con_clima"]
+    pt, pf = _pct(m["templadas"], cc), _pct(m["frias"], cc)
+    a = m.get("anios") or [2017, 2025]
+    ref = f"esas mismas fechas de {a[0]} a {a[1]}"
+    if cc >= MIN_ESTACIONES and pt >= TITULAR_TEMPLADA:
+        return (f"noche templada para la época en el {pt} % de las estaciones",
+                f"Noche templada para la época: en el <b>{pt} %</b> de las estaciones la "
+                f"mínima quedó por encima de 9 de cada 10 noches de {ref}.")
+    if cc >= MIN_ESTACIONES and pf >= TITULAR_FRIA:
+        hel = (f" Heló en <b>{m['heladas']}</b>." if m["heladas"] else "")
+        return (f"noche fría para la época en el {pf} % de las estaciones",
+                f"Noche fría para la época: en el <b>{pf} %</b> de las estaciones la "
+                f"mínima quedó por debajo de 9 de cada 10 noches de {ref}.{hel}")
+    if m["heladas"]:
+        return (f"heló en {m['heladas']} estaciones",
+                f"Heló en <b>{m['heladas']}</b> de las {total} estaciones con datos.")
+    return ("no heló en ninguna estación",
+            f"No heló en ninguna de las {total} estaciones con datos.")
+
+
+def analisis_invierno_en_curso(fecha_iso: str) -> dict | None:
+    """El invierno en curso con el dato VALIDADO (diarios_AAAA.csv, que llega con
+    3-5 días de retraso): heladas acumuladas por estación desde el 1 de
+    noviembre, la racha más larga de heladas seguidas, la noche más fría y cuántas
+    estaciones no han helado ni una vez. Recuentos, nunca medias.
+
+    «No ha helado» exige haber medido el 80 % de los días: un dato que falta no
+    es un cero."""
+    hoy = datetime.strptime(fecha_iso, "%Y-%m-%d")
+    if hoy.month == 10:
+        return None                      # el invierno empieza el 1 de noviembre
+    ini = f"{hoy.year if hoy.month >= 11 else hoy.year - 1}-11-01"
+    por_est: dict[str, list] = {}
+    fechas: set[str] = set()
+    for anio in sorted({int(ini[:4]), hoy.year}):
+        ruta = g.AEMET_DIR / "datos" / f"diarios_{anio}.csv"
+        if not ruta.exists():
+            continue
+        with open(ruta, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                fe = r.get("fecha", "")
+                if not (ini <= fe < fecha_iso):
+                    continue
+                try:
+                    t = float(r["tmin"])
+                except (KeyError, TypeError, ValueError):
+                    continue
+                fechas.add(fe)
+                por_est.setdefault(r["indicativo"], []).append(
+                    (fe, t, g.titular(r.get("nombre", "")), canon_provincia(r.get("provincia", ""))))
+    if len(fechas) < 10:
+        return None
+    n_dias = len(fechas)
+    rank, frio = [], None
+    for regs in por_est.values():
+        regs.sort()
+        hel = sum(1 for _, t, *_ in regs if t < HELADA)
+        mejor = cur = 0
+        prev = None
+        for fe, t, *_ in regs:
+            if t < HELADA:
+                seguida = prev is not None and (
+                    datetime.strptime(fe, "%Y-%m-%d") - datetime.strptime(prev, "%Y-%m-%d")).days == 1
+                cur = cur + 1 if seguida else 1
+                mejor = max(mejor, cur)
+                prev = fe
+            else:
+                cur, prev = 0, None
+        nombre, prov = regs[-1][2], regs[-1][3]
+        rank.append({"hel": hel, "racha": mejor, "nombre": nombre, "prov": prov,
+                     "completa": len(regs) >= 0.8 * n_dias})
+        fmin = min(regs, key=lambda x: x[1])
+        if frio is None or fmin[1] < frio[0]:
+            frio = (fmin[1], fmin[2], fmin[3], fmin[0])
+    rank.sort(key=lambda x: (-x["hel"], x["nombre"]))
+    completas = [r for r in rank if r["completa"]]
+    return {"desde": min(fechas), "hasta": max(fechas), "noches": n_dias,
+            "estaciones": len(rank), "medidas": len(completas),
+            "top": [r for r in rank if r["hel"] > 0][:12],
+            "racha": max(rank, key=lambda x: x["racha"]),
+            "sin_helada": sum(1 for r in completas if r["hel"] == 0),
+            "frio": frio}
+
+
+def seccion_invierno_html(a: dict | None, site: str) -> str:
+    if not a or not a["top"]:
+        return ""
+    filas = "".join(
+        f'<tr><td class="loc">{r["nombre"]}</td>'
+        f'<td><a href="{site}/{g.slug(r["prov"])}/">{r["prov"]}</a></td>'
+        f'<td class="n">{r["hel"]}</td></tr>'
+        for r in a["top"] if r["prov"])
+    racha, frio = a["racha"], a["frio"]
+    frio_html = ""
+    if frio:
+        frio_html = (f'<p class="hist-nota"><b>La noche más fría</b> del invierno: '
+                     f'{frio[1]} ({frio[2]}) bajó a <b>{dec(frio[0])} °C</b> '
+                     f'la noche del {_fecha_corta(frio[3])}.</p>')
+    racha_html = ""
+    if racha["racha"] >= 2:
+        racha_html = (f'<p class="hist-nota"><b>La racha más larga:</b> {racha["nombre"]} '
+                      f'({racha["prov"]}) encadenó <b>{racha["racha"]} noches seguidas '
+                      f'de helada</b>.</p>')
+    pct = _pct(a["sin_helada"], a["medidas"])
+    return (
+        '<h2>El invierno en curso</h2>'
+        f'<p class="hist-nota">Recuento con datos <b>validados</b> de AEMET, del '
+        f'{_fecha_corta(a["desde"])} al {_fecha_corta(a["hasta"])} '
+        f'({a["noches"]} noches, {a["estaciones"]} estaciones). Noches de helada '
+        f'(mínima por debajo de 0 °C) acumuladas por estación:</p>'
+        '<div class="twrap"><table><thead><tr><th>Estación</th><th>Provincia</th>'
+        '<th style="text-align:right">Heladas</th></tr></thead>'
+        f'<tbody>{filas}</tbody></table></div>'
+        f'{racha_html}{frio_html}'
+        '<div class="mision"><div class="mt">Donde no hiela</div>'
+        f'<p><b>{a["sin_helada"]} de {a["medidas"]}</b> estaciones ({pct} %) no han '
+        f'marcado <b>ni una sola helada</b> en lo que va de invierno (contamos solo las '
+        f'que han medido al menos el 80 % de las noches). Pueblo a pueblo, en '
+        f'<a href="{site}/municipios-sin-heladas/">municipios sin heladas</a>.</p></div>')
+
+
+def tabla_desvios_html(m: dict, sentido: str, site: str) -> str:
+    """Las estaciones más alejadas de SU mínima habitual para la fecha."""
+    if sentido == "templada":
+        sel = sorted((d for d in m["desvios"] if d["desvio"] > 0 and d["prov"]),
+                     key=lambda d: -d["desvio"])[:10]
+        titulo = "Las más templadas para la fecha"
+    else:
+        sel = sorted((d for d in m["desvios"] if d["desvio"] < 0 and d["prov"]),
+                     key=lambda d: d["desvio"])[:10]
+        titulo = "Las más frías para la fecha"
+    if not sel:
+        return ""
+    a = m.get("anios") or [2017, 2025]
+    filas = "".join(
+        f'<tr><td class="loc">{d["nombre"]}</td>'
+        f'<td><a href="{site}/{g.slug(d["prov"])}/">{d["prov"]}</a></td>'
+        f'<td class="n">{dec(d["min"])}&nbsp;°C</td>'
+        f'<td class="n">{dec(d["normal"])}&nbsp;°C</td>'
+        f'<td class="n">{"+" if d["desvio"] > 0 else ""}{dec(d["desvio"])}</td></tr>'
+        for d in sel)
+    return (f'<h2>{titulo}</h2>'
+            f'<p class="hist-nota">Cada estación frente a sí misma: su mínima de anoche y la '
+            f'mínima mediana de esas fechas (±{VENTANA_CLIMA} días) de {a[0]} a {a[1]}.</p>'
+            '<div class="twrap"><table><thead><tr><th>Estación</th><th>Provincia</th>'
+            '<th style="text-align:right">Anoche</th><th style="text-align:right">Lo normal</th>'
+            '<th style="text-align:right">Diferencia</th></tr></thead>'
+            f'<tbody>{filas}</tbody></table></div>')
+
+
+def piezas_invierno(m: dict, frase: str, corto: str, total: int, mejor: dict) -> dict:
+    """Las piezas de la plantilla en invierno (las de verano están en VERANO)."""
+    cc = m["con_clima"]
+    a = m.get("anios") or [2017, 2025]
+    con_ref = cc >= MIN_ESTACIONES
+    estaciones_hel = "estación" if m["heladas"] == 1 else "estaciones"
+    if con_ref:
+        nums = (
+            '<div class="nums">\n'
+            '    <div class="num hela"><div class="v">__HELADAS__</div><div class="l">' + estaciones_hel + ' '
+            'con <b>helada</b> (mínima &lt; 0 °C)</div></div>\n'
+            f'    <div class="num tem"><div class="v">{_pct(m["templadas"], cc)}&nbsp;%</div>'
+            '<div class="l"><b>templadas para la fecha</b>: más que 9 de cada 10 noches de esas fechas</div></div>\n'
+            f'    <div class="num fri"><div class="v">{_pct(m["frias"], cc)}&nbsp;%</div>'
+            '<div class="l"><b>frías para la fecha</b>: menos que 9 de cada 10 noches de esas fechas</div></div>\n'
+            '  </div>\n'
+            f'  <p class="nota" style="margin-top:-14px">De __TOTAL__ estaciones con datos esta noche; '
+            f'{cc} tienen referencia propia para comparar ({m["templadas"]} templadas y '
+            f'{m["frias"]} frías para la fecha), sacada de sus mínimas de esas fechas de {a[0]} a {a[1]}.</p>')
+    else:
+        nums = (
+            '<div class="nums">\n'
+            '    <div class="num hela"><div class="v">__HELADAS__</div><div class="l">' + estaciones_hel + ' '
+            'con <b>helada</b> (mínima &lt; 0 °C)</div></div>\n'
+            '    <div class="num tot"><div class="v">__TOTAL__</div><div class="l">estaciones con datos</div></div>\n'
+            '  </div>')
+    sentido = ""
+    if con_ref and _pct(m["templadas"], cc) >= TITULAR_TEMPLADA:
+        sentido = "templada"
+    elif con_ref and _pct(m["frias"], cc) >= TITULAR_FRIA:
+        sentido = "fria"
+    desvios = tabla_desvios_html(m, sentido, "__SITE__") if sentido else ""
+    plano = re.sub(r"<[^>]+>", "", frase)
+    return {
+        "titulo": f"El parte de la noche: {corto}",
+        "desc": ("El parte diario de la noche en España con la observación de AEMET: dónde "
+                 "heló, la estación más fría y la más templada, y qué estaciones tuvieron una "
+                 "noche fuera de lo normal para la fecha. Actualizado cada mañana."),
+        "og_desc": f"{plano} La más fría: __MEJOR_LOC__ (__MEJOR_MIN__ °C).",
+        "h1": "¿Dónde heló anoche en España?",
+        "titular": f'\n  <p class="titular">{frase}</p>',
+        "nums": nums,
+        "duelo": ('<div class="duelo">\n'
+                  '    <div class="card frio"><div class="t">🥶 La más fría</div><div class="loc">__MEJOR_LOC__</div>'
+                  '<div class="m">__MEJOR_MIN__ °C</div><div class="p">de mínima · __MEJOR_PROV__</div></div>\n'
+                  '    <div class="card templ"><div class="t">La más templada</div><div class="loc">__PEOR_LOC__</div>'
+                  '<div class="m">__PEOR_MIN__ °C</div><div class="p">de mínima · __PEOR_PROV__</div></div>\n'
+                  '  </div>'),
+        "h2a": "Donde más heló" if m["heladas"] >= 10 else "Las noches más frías",
+        "h2b": "Donde la noche fue más templada",
+        "mision": "",
+        "desvios": desvios,
+        "nota_datos": (
+            '<p class="nota">Datos de la red de observación de AEMET (provisionales y sin validar; '
+            'ventana nocturna 18:00–08:00 UTC, hora a hora). Una lectura suelta que cae 5 °C o más y '
+            'los recupera a la hora siguiente se descarta como fallo del sensor. «Para la fecha» '
+            f'compara cada estación consigo misma: su mínima de anoche frente a sus mínimas '
+            f'validadas de esas fechas (±{VENTANA_CLIMA} días) de {a[0]} a {a[1]}. Esa referencia '
+            'es la mínima del día entero, así que en las noches de cambio de tiempo el parte puede '
+            'salir algo más templado de lo que dirá el dato validado; por eso solo titulamos '
+            f'«templada para la época» cuando lo es más del {TITULAR_TEMPLADA - 1} % de las estaciones.</p>'),
+        "nota_final": (
+            '<p class="nota">Pueblo a pueblo: <a href="__SITE__/municipios-sin-heladas/">cuántos '
+            'inviernos lleva el tuyo sin helar</a> y, para el verano, <a href="__SITE__/refugios-climaticos-'
+            'naturales-cerca-de-mi/">si es un refugio climático</a>.</p>'),
+    }
+
+
+LIMITE_X = 280
+URL_X = 23          # X cuenta cualquier enlace como 23 caracteres
+
+
+def tuit_invierno(m: dict, total: int, fecha_corta: str, mejor: dict, peor: dict,
+                  url: str) -> str:
+    """El tuit de invierno. La frase de la noche rara es más corta que la de la
+    página, y si aun así no cabe en 280 se cae la más templada: la más fría es
+    la que cuenta en invierno."""
+    cc = m["con_clima"]
+    pt, pf = _pct(m["templadas"], cc), _pct(m["frias"], cc)
+    a = m.get("anios") or [2017, 2025]
+    ref = f"9 de cada 10 noches de esas fechas ({a[0]}-{a[1]})"
+    if cc >= MIN_ESTACIONES and pt >= TITULAR_TEMPLADA:
+        linea = f"Noche templada para la época: el {pt} % de las estaciones de AEMET, por encima de {ref}."
+    elif cc >= MIN_ESTACIONES and pf >= TITULAR_FRIA:
+        linea = (f"Noche fría para la época: el {pf} % de las estaciones de AEMET, por debajo de {ref}."
+                 + (f" Heló en {m['heladas']}." if m["heladas"] else ""))
+    elif m["heladas"]:
+        linea = f"Heló en {m['heladas']} de las {total} estaciones de AEMET."
+    else:
+        linea = f"No heló en ninguna de las {total} estaciones de AEMET."
+    fria = f"La más fría: {mejor['nombre']} {dec(mejor['min'])}°."
+    templ = f" La más templada: {peor['nombre']} {dec(peor['min'])}°."
+    for extremos in (fria + templ, fria):
+        texto = f"El parte de la noche · {fecha_corta}\n{linea}\n{extremos}\n→ {url}"
+        if len(texto) - len(url) + URL_X <= LIMITE_X:
+            return texto
+    return texto
+
+
+def seccion_historial_invierno(historial: list[dict], fecha_iso: str) -> str:
+    """El invierno noche a noche: estaciones con helada, desde el 1 de noviembre."""
+    hoy = datetime.strptime(fecha_iso, "%Y-%m-%d")
+    ini = f"{hoy.year if hoy.month >= 10 else hoy.year - 1}-10-01"
+    filas = [f for f in historial
+             if ini <= f["fecha"] <= fecha_iso and str(f.get("heladas") or "").strip()]
+    if len(filas) < 2:
+        return ""
+    vmax = max(filas, key=lambda x: int(float(x["heladas"])))
+    rec = ""
+    if vmax["fecha"] == fecha_iso:
+        rec = " <b>Anoche fue la noche con más heladas de la temporada.</b>"
+    return ('<h2>El invierno, noche a noche</h2>'
+            f'<p class="hist-nota">Cada barra es una noche: en cuántas estaciones heló. Llevamos '
+            f'<b>{len(filas)}</b> noches contadas desde octubre; el máximo, <b>{int(float(vmax["heladas"]))}</b> '
+            f'estaciones ({int(vmax["fecha"][8:10])}/{int(vmax["fecha"][5:7])}).{rec}</p>'
+            f'<div class="histwrap inv">{svg_historial(filas, "heladas", "Estaciones con helada, noche a noche", 215)}</div>')
+
+
+def mision_sin_heladas(site: str) -> str:
+    """Cuando aún no hay invierno validado que contar (octubre, primeros días):
+    la cifra del último invierno completo, la misma que publica su página."""
+    try:
+        n, total, invierno = g.resumen_sin_heladas()
+    except Exception:
+        return ""
+    return ('<div class="mision"><div class="mt">Donde no hiela</div>'
+            f'<p>En el invierno {invierno}, la estación de referencia de <b>{n} de {total}</b> '
+            f'municipios no marcó ni una sola helada. Pueblo a pueblo, en '
+            f'<a href="{site}/municipios-sin-heladas/">municipios sin heladas</a>.</p></div>')
+
+
 def fila_html(e: dict, site: str) -> str:
     prov = e["prov"]
     enlace = (f'<a href="{site}/{g.slug(prov)}/">{prov}</a>' if prov else "—")
@@ -524,14 +1001,14 @@ PLANTILLA = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>El parte de la noche: __TROP__ estaciones no bajaron de 20 °C | Noche Tropical</title>
-<meta name="description" content="El parte diario de las noches tropicales en España, con la observación de AEMET de anoche: cuántas estaciones no bajaron de 20 °C, la más tórrida y la más fresca. Actualizado cada mañana.">
+<title>__TITULO__ | Noche Tropical</title>
+<meta name="description" content="__DESC__">
 <link rel="canonical" href="__SITE__/parte/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="Ramón J. Lowesting">
 <meta property="og:type" content="article">
 <meta property="og:title" content="El parte de la noche · __FECHA_CORTA__">
-<meta property="og:description" content="__TROP__ estaciones de AEMET no bajaron de 20 °C anoche. La más tórrida: __PEOR_LOC__ (__PEOR_MIN__ °C).">
+<meta property="og:description" content="__OG_DESC__">
 <meta property="og:url" content="__SITE__/parte/">
 <meta property="og:image" content="__SITE__/og.png">
 <meta property="og:locale" content="es_ES">
@@ -579,6 +1056,7 @@ PLANTILLA = r"""<!doctype html>
  .histwrap svg{width:100%;height:auto;display:block}
  .histwrap .barras rect{fill:var(--teja)}
  .histwrap .barras rect.rec{fill:var(--teja2)}
+ .histwrap.inv .barras rect{fill:#6f97a8} .histwrap.inv .barras rect.rec{fill:var(--teal)}
  .histwrap .ejes text{fill:var(--muted);font-family:var(--fm);font-size:10px;text-anchor:middle}
  .histwrap .ymax{fill:var(--muted);font-family:var(--fm);font-size:10px}
  .hist-nota{font-size:13.5px;color:var(--muted);margin:0 0 10px}
@@ -605,6 +1083,9 @@ PLANTILLA = r"""<!doctype html>
  .cta a:hover{background:var(--teja2);text-decoration:none}
  footer{border-top:1px solid var(--line);padding:28px 0 60px;color:#9a8a6f;font-size:12.5px;margin-top:24px}
  footer a{color:#9a8a6f}
+ .titular{font-family:var(--fd);font-size:clamp(17px,3vw,20px);line-height:1.4;color:#e7dcc8;margin:14px 0 0}
+ .num.hela .v{color:var(--teal)} .num.fri .v{color:#b9d3df} .num.tem .v{color:var(--teja2)}
+ .card.frio .t{color:var(--teal)}.card.frio .m{color:var(--teal)}.card.templ .t{color:var(--teja2)}.card.templ .m{color:var(--teja2)}
  @media(max-width:560px){.nums{grid-template-columns:1fr 1fr}.duelo{grid-template-columns:1fr}}
 </style>
 </head>
@@ -612,35 +1093,26 @@ PLANTILLA = r"""<!doctype html>
 <header class="h"><div class="wrap">
   <nav class="crumb" aria-label="breadcrumb"><a href="__SITE__/">Refugio Climático</a> · El parte de la noche</nav>
   <div class="kick">El parte de la noche · se actualiza cada mañana</div>
-  <h1>¿Quién durmió fresco anoche en España?</h1>
-  <p class="fecha">Noche del __FECHA_LARGA__ · observación de AEMET</p>__NOTA_REHECHO__
+  <h1>__H1__</h1>
+  <p class="fecha">Noche del __FECHA_LARGA__ · observación de AEMET</p>__TITULAR____NOTA_REHECHO__
 </div></header>
 
 <section><div class="wrap">
-  <div class="nums">
-    <div class="num fresco"><div class="v">__FRESCAS__</div><div class="l">estaciones donde <b>se durmió fresco</b> (mínima &lt; 20 °C)</div></div>
-    <div class="num trop"><div class="v">__TROP__</div><div class="l">en <b>noche tropical</b> (mínima ≥ 20 °C)</div></div>
-    <div class="num ecua"><div class="v">__ECUA__</div><div class="l">en <b>noche ecuatorial</b> (mínima ≥ 25 °C)</div></div>
-  </div>
-  <p class="nota" style="margin-top:-14px">De __TOTAL__ estaciones con datos esta noche.</p>
+  __NUMS__
 
-  <div class="duelo">
-    <div class="card calor"><div class="t">🥵 La más tórrida</div><div class="loc">__PEOR_LOC__</div><div class="m">__PEOR_MIN__ °C</div><div class="p">de mínima · __PEOR_PROV__</div></div>
-    <div class="card fresco"><div class="t">🥶 La más fresca</div><div class="loc">__MEJOR_LOC__</div><div class="m">__MEJOR_MIN__ °C</div><div class="p">de mínima · __MEJOR_PROV__</div></div>
-  </div>
+  __DUELO__
 
-  <h2>Donde peor se durmió</h2>
+  <h2>__H2_A__</h2>
   <div class="twrap"><table><thead><tr><th>Estación</th><th>Provincia</th><th style="text-align:right">Mínima</th></tr></thead>
   <tbody>__TOP_CALOR__</tbody></table></div>
 
-  <h2>Donde mejor se durmió</h2>
+  <h2>__H2_B__</h2>
   <div class="twrap"><table><thead><tr><th>Estación</th><th>Provincia</th><th style="text-align:right">Mínima</th></tr></thead>
   <tbody>__TOP_FRESCO__</tbody></table></div>
 
-  <div class="mision">
-    <div class="mt">Aún hay refugios</div>
-    <p>Incluso en plena ola de calor, en estos pueblos —casi todos de montaña interior— se sigue durmiendo tapado. Son la España que el calor no ha rendido. Muchos coinciden con la <b>España vaciada</b>: el frío que un día los despobló es hoy su mayor activo. → <a href="__SITE__/refugios-y-espana-vaciada/">Refugios climáticos y España vaciada</a></p>
-  </div>
+  __SECCION_DESVIOS__
+
+  __MISION__
 
   __SECCION_HISTORIAL__
 
@@ -659,11 +1131,11 @@ PLANTILLA = r"""<!doctype html>
 
   __ARCHIVO__
 
-  <p class="nota">Datos de la red de observación de AEMET (provisionales y sin validar; ventana nocturna 18:00–08:00 UTC, hora a hora). Una lectura suelta que cae 5 °C o más y los recupera a la hora siguiente se descarta como fallo del sensor. La media histórica, pueblo a pueblo y con diez veranos validados, está en la <a href="__SITE__/">calculadora</a>.</p>
+  __NOTA_DATOS__
 
   <div class="cta"><a href="__SITE__/">¿Y tu pueblo? Míralo en la calculadora →</a></div>
 
-  <p class="nota">¿Mala noche? <a href="__SITE__/dormir-con-calor/">Qué funciona de verdad para dormir con calor</a> —sin comprar nada—, y <a href="__SITE__/vacaciones-sin-calor/">dónde se duerme fresco</a> si lo que quieres es escaparte.</p>
+  __NOTA_FINAL__
 </div></section>
 
 <footer><div class="wrap">
@@ -682,6 +1154,22 @@ if(nativo&&navigator.share){nativo.hidden=false;nativo.addEventListener("click",
 </body>
 </html>
 """
+
+# Lo que cambia del verano al invierno. Las piezas de VERANO son, letra a letra,
+# las que llevaba la plantilla: el parte de verano sale idéntico.
+VERANO = {
+    'titulo': 'El parte de la noche: __TROP__ estaciones no bajaron de 20 °C',
+    'desc': 'El parte diario de las noches tropicales en España, con la observación de AEMET de anoche: cuántas estaciones no bajaron de 20 °C, la más tórrida y la más fresca. Actualizado cada mañana.',
+    'og_desc': '__TROP__ estaciones de AEMET no bajaron de 20 °C anoche. La más tórrida: __PEOR_LOC__ (__PEOR_MIN__ °C).',
+    'h1': '¿Quién durmió fresco anoche en España?',
+    'nums': '<div class="nums">\n    <div class="num fresco"><div class="v">__FRESCAS__</div><div class="l">estaciones donde <b>se durmió fresco</b> (mínima &lt; 20 °C)</div></div>\n    <div class="num trop"><div class="v">__TROP__</div><div class="l">en <b>noche tropical</b> (mínima ≥ 20 °C)</div></div>\n    <div class="num ecua"><div class="v">__ECUA__</div><div class="l">en <b>noche ecuatorial</b> (mínima ≥ 25 °C)</div></div>\n  </div>\n  <p class="nota" style="margin-top:-14px">De __TOTAL__ estaciones con datos esta noche.</p>',
+    'duelo': '<div class="duelo">\n    <div class="card calor"><div class="t">🥵 La más tórrida</div><div class="loc">__PEOR_LOC__</div><div class="m">__PEOR_MIN__ °C</div><div class="p">de mínima · __PEOR_PROV__</div></div>\n    <div class="card fresco"><div class="t">🥶 La más fresca</div><div class="loc">__MEJOR_LOC__</div><div class="m">__MEJOR_MIN__ °C</div><div class="p">de mínima · __MEJOR_PROV__</div></div>\n  </div>',
+    'h2a': 'Donde peor se durmió',
+    'h2b': 'Donde mejor se durmió',
+    'mision': '<div class="mision">\n    <div class="mt">Aún hay refugios</div>\n    <p>Incluso en plena ola de calor, en estos pueblos —casi todos de montaña interior— se sigue durmiendo tapado. Son la España que el calor no ha rendido. Muchos coinciden con la <b>España vaciada</b>: el frío que un día los despobló es hoy su mayor activo. → <a href="__SITE__/refugios-y-espana-vaciada/">Refugios climáticos y España vaciada</a></p>\n  </div>',
+    'nota_datos': '<p class="nota">Datos de la red de observación de AEMET (provisionales y sin validar; ventana nocturna 18:00–08:00 UTC, hora a hora). Una lectura suelta que cae 5 °C o más y los recupera a la hora siguiente se descarta como fallo del sensor. La media histórica, pueblo a pueblo y con diez veranos validados, está en la <a href="__SITE__/">calculadora</a>.</p>',
+    'nota_final': '<p class="nota">¿Mala noche? <a href="__SITE__/dormir-con-calor/">Qué funciona de verdad para dormir con calor</a> —sin comprar nada—, y <a href="__SITE__/vacaciones-sin-calor/">dónde se duerme fresco</a> si lo que quieres es escaparte.</p>',
+}
 
 
 # ---------------------------------------------------------------------------
@@ -797,6 +1285,8 @@ SIN_PARTE = 3   # se archivó, pero el parte de hoy no existe (ver la cabecera)
 
 
 def main() -> int:
+    if "--climatologia" in sys.argv:
+        return generar_climatologia()
     demo = "--demo" in sys.argv
     solo_archivo = "--solo-archivo" in sys.argv
     # --fecha: rehacer el parte de una noche pasada SOLO con el archivo horario.
@@ -899,6 +1389,22 @@ def main() -> int:
     top_calor = sel[:10]
     top_fresco = sorted(sel, key=lambda e: e["min"])[:10]
 
+    fecha_iso = ahora.strftime("%Y-%m-%d")
+    heladas = sum(1 for e in lista if e["min"] < HELADA)
+    modo = modo_de_la_noche(ahora.month, trop, heladas)
+    inv = None
+    if modo == "invierno":
+        clima = cargar_climatologia()
+        if clima is None:
+            print("   AVISO: falta datos/climatologia_noche.json; el parte de invierno sale "
+                  "sin comparar con la fecha (python parte_nocturno.py --climatologia)",
+                  file=sys.stderr)
+        inv = metricas_invierno(lista, clima, fecha_iso)
+        corto, frase = titular_invierno(inv, total)
+        print(f"   modo invierno: {heladas} heladas · {inv['templadas']} templadas y "
+              f"{inv['frias']} frías para la fecha de {inv['con_clima']} con referencia · "
+              f"titular: {corto}")
+
     ayer = ahora - timedelta(days=1)
     if ayer.month == ahora.month:
         fecha_larga = f"{ayer.day} al {ahora.day} de {MESES[ahora.month - 1]} de {ahora.year}"
@@ -920,6 +1426,9 @@ def main() -> int:
             f"La más fresca: {mejor['nombre']} {dec(mejor['min'])}°. "
             f"La más cálida: {peor['nombre']} {dec(peor['min'])}°.\n"
             f"Aún hay refugios → {dominio}/parte/{fecha_iso_tuit}/")
+    if modo == "invierno":
+        tuit = tuit_invierno(inv, total, fecha_corta, mejor, peor,
+                             f"{dominio}/parte/{fecha_iso_tuit}/")
 
     # Un parte rehecho lo dice: no se publicó esa mañana y el lector tiene que
     # poder distinguirlo de los que sí.
@@ -936,8 +1445,11 @@ def main() -> int:
             {"@type": "ListItem", "position": 1, "name": "Refugio Climático", "item": site + "/"},
             {"@type": "ListItem", "position": 2, "name": "El parte de la noche", "item": site + "/parte/"}]},
         {"@type": "Article",
-         "headline": f"El parte de la noche: {trop} estaciones no bajaron de 20 °C",
-         "description": f"El parte diario de las noches tropicales en España con la observación de AEMET. La más tórrida: {peor['nombre']} ({dec(peor['min'])} °C).",
+         "headline": (f"El parte de la noche: {corto}" if modo == "invierno"
+                      else f"El parte de la noche: {trop} estaciones no bajaron de 20 °C"),
+         "description": (f"El parte diario de la noche en España con la observación de AEMET. La más fría: {mejor['nombre']} ({dec(mejor['min'])} °C)."
+                         if modo == "invierno" else
+                         f"El parte diario de las noches tropicales en España con la observación de AEMET. La más tórrida: {peor['nombre']} ({dec(peor['min'])} °C)."),
          "image": site + "/og.png",
          "author": {"@type": "Person", "name": "Ramón J. Lowesting"},
          "publisher": {"@type": "Organization", "name": "Refugio Climático",
@@ -946,7 +1458,19 @@ def main() -> int:
          "dateModified": g.iso_tz(ahora.strftime("%Y-%m-%d")),
          "mainEntityOfPage": site + "/parte/"}]}, ensure_ascii=False)
 
-    html = (PLANTILLA
+    piezas = VERANO if modo == "verano" else piezas_invierno(inv, frase, corto, total, mejor)
+    filas_a, filas_b = top_calor, top_fresco
+    if modo == "invierno":
+        filas_a, filas_b = top_fresco, top_calor       # primero, donde más heló
+    html = PLANTILLA
+    for clave, marca in (("titulo", "__TITULO__"), ("desc", "__DESC__"), ("og_desc", "__OG_DESC__"),
+                         ("h1", "__H1__"), ("nums", "__NUMS__"), ("duelo", "__DUELO__"),
+                         ("h2a", "__H2_A__"), ("h2b", "__H2_B__"), ("mision", "__MISION__"),
+                         ("nota_datos", "__NOTA_DATOS__"), ("nota_final", "__NOTA_FINAL__")):
+        html = html.replace(marca, piezas[clave])
+    html = html.replace("__TITULAR__", piezas.get("titular", ""))
+    html = html.replace("__SECCION_DESVIOS__", piezas.get("desvios", ""))
+    html = (html
             .replace("__SCHEMA__", schema)
             .replace("__FECHA_LARGA__", fecha_larga)
             .replace("__NOTA_REHECHO__", nota_rehecho)
@@ -961,31 +1485,32 @@ def main() -> int:
             .replace("__MEJOR_LOC__", mejor["nombre"])
             .replace("__MEJOR_MIN__", dec(mejor["min"]))
             .replace("__MEJOR_PROV__", mejor["prov"] or "—")
-            .replace("__TOP_CALOR__", "".join(fila_html(e, site) for e in top_calor))
-            .replace("__TOP_FRESCO__", "".join(fila_html(e, site) for e in top_fresco))
+            .replace("__HELADAS__", str(heladas))
+            .replace("__TOP_CALOR__", "".join(fila_html(e, site) for e in filas_a))
+            .replace("__TOP_FRESCO__", "".join(fila_html(e, site) for e in filas_b))
             .replace("__TUIT__", tuit)
             .replace("__SITE__", site))
 
     # Histórico: upsert de la noche de hoy + curva del verano + archivo del día.
-    fecha_iso = ahora.strftime("%Y-%m-%d")
     fila_hoy = {"fecha": fecha_iso, "total": total, "tropicales": trop,
                 "ecuatoriales": ecua,
                 "peor": peor["nombre"], "peor_prov": peor["prov"], "peor_min": peor["min"],
-                "mejor": mejor["nombre"], "mejor_prov": mejor["prov"], "mejor_min": mejor["min"]}
+                "mejor": mejor["nombre"], "mejor_prov": mejor["prov"], "mejor_min": mejor["min"],
+                "heladas": heladas}
     if rehacer:
         # Una noche pasada puede tener ya su fila con el dato VALIDADO de AEMET
         # (backfill_desde_diarios): esa manda. Solo se añade si falta. Y la
         # gráfica de esa página llega hasta su noche, no hasta hoy.
-        todo = cargar_historial()
+        todo = completar_heladas(cargar_historial())
         if not any(f["fecha"] == fecha_iso for f in todo):
             todo.append(fila_hoy)
-            guardar_historial(todo)
+        guardar_historial(todo)
         historial = sorted((f for f in todo if f["fecha"] <= fecha_iso),
                            key=lambda x: x["fecha"])
     else:
         base = [f for f in cargar_historial() if f["fecha"] != fecha_iso]
         base = backfill_desde_diarios(base, fecha_iso)
-        historial = base + [fila_hoy]
+        historial = completar_heladas(base) + [fila_hoy]
         if not demo:
             guardar_historial(historial)
     if demo and len(historial) < 5:   # datos de relleno SOLO para ver el gráfico en local
@@ -993,7 +1518,9 @@ def main() -> int:
                       "tropicales": str(int(100 + 140 * abs((25 - d) / 25) + d % 7 * 9))}
                      for d in range(30, 0, -1)] + [fila_hoy]
     seccion_hist = ""
-    if len(historial) >= 2:
+    if modo == "invierno":
+        seccion_hist = seccion_historial_invierno(historial, fecha_iso)
+    elif len(historial) >= 2:
         vmax_fila = max(historial, key=lambda x: int(x["tropicales"]))
         rec_txt = ""
         if vmax_fila["fecha"] == fecha_iso:
@@ -1006,8 +1533,13 @@ def main() -> int:
             f'{vmax_fila["fecha"][5:7].lstrip("0")}).{rec_txt}</p>'
             f'<div class="histwrap">{svg_historial(historial)}</div>')
     html = html.replace("__SECCION_HISTORIAL__", seccion_hist)
-    html = html.replace("__SECCION_TEMPORADA__",
-                        seccion_temporada_html(analisis_temporada(), site))
+    if modo == "invierno":
+        sec_temp = seccion_invierno_html(analisis_invierno_en_curso(fecha_iso), site)
+        if not sec_temp:
+            sec_temp = mision_sin_heladas(site)
+    else:
+        sec_temp = seccion_temporada_html(analisis_temporada(), site)
+    html = html.replace("__SECCION_TEMPORADA__", sec_temp)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     # Archivo navegable. ANTES solo enlazaba los 12 últimos, así que de los 96
@@ -1052,6 +1584,9 @@ def main() -> int:
     (OUT_DIR / "dias").mkdir(exist_ok=True)
     (OUT_DIR / "dias" / f"{fecha_iso}.json").write_text(json.dumps(
         {"fecha": fecha_iso, "total": total, "tropicales": trop, "ecuatoriales": ecua,
+         "modo": modo, "heladas": heladas,
+         **({"titular": corto, "templadas_fecha": inv["templadas"], "frias_fecha": inv["frias"],
+             "con_referencia": inv["con_clima"], "referencia": inv["anios"]} if inv else {}),
          "peor": peor, "mejor": mejor, "top_calor": top_calor, "top_fresco": top_fresco,
          "estaciones": [{"id": e["id"], "nombre": e["nombre"], "prov": e["prov"],
                          "min": round(e["min"], 1)} for e in lista],
@@ -1059,16 +1594,20 @@ def main() -> int:
         ensure_ascii=False), encoding="utf-8")
     if rehacer:
         print(f"OK -> parte del {fecha_iso} REHECHO desde el archivo horario · {total} "
-              f"estaciones · {trop} tropicales ({ecua} ecuatoriales). No se toca el parte "
+              f"estaciones · {modo} · {trop} tropicales · {heladas} heladas. No se toca el parte "
               "de hoy ni se publica en X.")
         return 0
     (OUT_DIR / "parte.txt").write_text(tuit + "\n", encoding="utf-8")
     (OUT_DIR / "parte.json").write_text(json.dumps(
         {"fecha": ahora.strftime("%Y-%m-%d"), "total": total, "tropicales": trop,
-         "ecuatoriales": ecua, "peor": peor, "mejor": mejor,
+         "ecuatoriales": ecua,
+         "modo": modo, "heladas": heladas,
+         **({"titular": corto, "templadas_fecha": inv["templadas"], "frias_fecha": inv["frias"],
+             "con_referencia": inv["con_clima"], "referencia": inv["anios"]} if inv else {}),
+         "peor": peor, "mejor": mejor,
          "top_calor": top_calor, "top_fresco": top_fresco},
         ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"OK -> {OUT_DIR} · {total} estaciones · {trop} tropicales ({ecua} ecuatoriales)"
+    print(f"OK -> {OUT_DIR} · {modo} · {total} estaciones · {trop} tropicales ({ecua} ecuatoriales) · {heladas} heladas"
           + (" · [DEMO]" if demo else ""))
     print(tuit)
     return 0

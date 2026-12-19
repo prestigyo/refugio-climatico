@@ -53,7 +53,7 @@ refugio-climatico/
 | `analisis_estancia.py` | `en/stays/stations.json` (catálogo) + `en/stays/<mes>-<días>.json` (60 ventanas: 12 meses de llegada × 5 duraciones, con el valor de **cada año** por separado). De ahí vive `/en/find-your-winter-address/`. 7,2 MB en disco; por la red son 16-36 KB, que es lo que descarga el visitante de una ventana |
 | `analisis_curva_nocturna.py` | `estudios/horas-datos.json` (las cifras de la landing `/cuantas-horas-se-duerme-en-verano/`, que arma `generar_calculadora.py`) |
 | `generar_presskit.py` | `prensa/kit/index.html` — dosier de prensa de dos A4, pensado para imprimirse o guardarse en PDF. **Lee las cifras de los ficheros de análisis en cada ejecución**, para que un PDF estático no se quede viejo: por eso es **el último paso de `construir-web.yml`** y no un workflow aparte. Lleva `noindex`, así que el filtro `_es_noindex()` lo deja fuera del sitemap; sus URLs van en `<a>` con la dirección a la vista, que es lo único que sirve a la vez en papel y en pantalla. No necesita pandas —`csv` y `statistics`— para no engordar la instalación del build diario |
-| `parte_nocturno.py` | `parte/index.html`, `parte/parte.txt`, `parte/parte.json` |
+| `parte_nocturno.py` | `parte/index.html`, `parte/parte.txt`, `parte/parte.json`. **Dos enfoques** (2026-12-19): de junio a septiembre, noches tropicales; de noviembre a abril, **heladas y noches raras para la fecha**; en octubre y mayo, el que gane esa noche (más heladas que tropicales → invierno). Ver el gotcha «El parte de invierno» |
 
 **`generar_calculadora.py` es además un módulo compartido**: varios scripts hacen `import generar_calculadora as g` para reutilizar `PROVINCIAS`, `slug()`, `RANKING_CSV`, `DOCS_DIR` (lo hacen `generar_certificados.py`, `generar_calendario_datos.py`, `generar_informe_lead.py`, `publicar_x.py`). Si tocas esos nombres, rompes a los demás.
 
@@ -66,7 +66,7 @@ refugio-climatico/
 | `parte-nocturno.yml` | cron 01:07, 03:07, 07:15 y 08:50 UTC + manual (campo `fecha` para rehacer una noche pasada) | `parte_nocturno.py` (parte + **archivo horario**) + `publicar_x.py`. Los cron de madrugada existen por el retraso de GitHub: antes de las 07:00 UTC el script sale sin hacer nada. **Grupo propio** (`parte-nocturno`). Acaba en rojo si hoy no hay parte o si X lo rechaza |
 | `actualizar-gifs.yml` | **cron 11:00 UTC de abril a octubre** (`0 11 * 4-10 *`) + manual con año/recorte | Solo `generar_gif.py`. Fuera de temporada no dispara; el botón «Run workflow» funciona los 365 días |
 | `datos-calendario.yml` | lunes 05:00 UTC | `generar_calendario_datos.py` |
-| `analisis.yml` | mensual (día 1, 06:00 UTC) | `analisis_refugios.py` + `analisis_refugios_nocturnos.py` |
+| `analisis.yml` | mensual (día 1, 06:00 UTC) | `analisis_refugios.py` + `analisis_refugios_nocturnos.py` + `parte_nocturno.py --climatologia` (la referencia del parte de invierno; solo cambia al entrar un año cerrado) |
 | `estudio-horario.yml` | lunes 04:00 UTC + manual | `analisis_curva_nocturna.py` (rehace `docs/estudios/horas-datos.json`; la landing la construye el build de las 11:00) |
 | `estudio-invierno.yml` | día 1 de cada mes, 08:00 UTC + manual | `analisis_invierno.py` (rehace `docs/estudios/invierno-datos.json`; corre tras `analisis.yml`, que rehace `noches_por_anio.csv`) |
 | `estudio-estancia.yml` | día 1 de cada mes, 09:00 UTC + manual | `analisis_estancia.py` (rehace `docs/en/stays/`; va tras `estudio-invierno.yml` y antes del build de las 11:00). **Grupo propio**, por lo del `commit-docs` |
@@ -481,6 +481,21 @@ Los outputs se commitean automáticamente (los workflows tienen permiso de escri
   todo el resto del sitio: 10 estaciones del catálogo. No se tocó porque es
   compartido y cambia ~400 páginas; el arreglo es mover ahí la regla de
   `nombre_legible()`.
+- **El parte de invierno (2026-12-19) compara cada estación CONSIGO MISMA**, no con un
+  umbral: su mínima de anoche frente a los percentiles 10/50/90 de su tmin validada en
+  esas fechas (±7 días) de los años cerrados (`datos/climatologia_noche.json`, 2017-2025,
+  866 estaciones, 675 KB). **Esa comparación tiene un sesgo medido**: sobre 59.598
+  estación-noche de oct-dic 2026, la mínima del parte (ventana 18-08 UTC) coincide con la
+  tmin validada a ±0,2 °C en el 68 % de los casos, pero sale >1 °C más templada en el 16 %
+  —cuando el frío entra por la tarde, la mínima del DÍA cae fuera de la ventana—. Así que
+  las heladas y el lado frío son fiables (el parte, si acaso, se queda corto), y el lado
+  templado se infla: el 19 de noviembre el parte daba 48 % de estaciones templadas para la
+  fecha y el validado, 15 %. Por eso **el titular templado pide el 60 %** (`TITULAR_TEMPLADA`)
+  y el frío el 25 % (`TITULAR_FRIA`), y por eso **el parte diario NO da récords** («la noche
+  de diciembre más templada desde 2017»): con ese sesgo saldrían falsos. Un resumen con
+  récords tiene que hacerse con el dato validado. Si no hay titular de noche rara, el
+  titular son las heladas (`< 0,0`, como `analisis_invierno.py`). El tuit de invierno se
+  acorta solo (cae «la más templada») si pasa de 280.
 - **El parte cuenta noche tropical con `>= 20`, el resto del proyecto con `> 20,0`.**
   Sin tocar todavía: la página dice «no bajaron de 20 °C», que es coherente consigo
   misma, pero el recuento del parte y el de la web no son comparables noche a noche.
@@ -746,6 +761,8 @@ Los outputs se commitean automáticamente (los workflows tienen permiso de escri
 - `datos/gradiente_nocturno.json` + `pares_estaciones.csv` — gradiente térmico nocturno
 - `datos/tendencia_estaciones.csv` + `tendencia_resumen.json` — tendencia de noches tropicales
 - `datos/estaciones_termicas.csv` + `estaciones_termicas.json` — estaciones del año térmicas
+- `datos/climatologia_noche.json` — por estación y pentada, P10/P50/P90 de la tmin validada
+  (±7 días, años cerrados), en décimas. La referencia del parte de invierno
 - `analisis/refugios_nocturnos_ranking.csv` — **la fuente de verdad de la web**; todo `docs/` se construye a partir de él
 - `analisis/noches_por_anio.csv` — una fila por estación y **año natural completo** (no por
   verano): noches tropicales del año y las que caen en jun-ago, noches >22 y >25, racha
@@ -846,7 +863,7 @@ Los outputs se commitean automáticamente (los workflows tienen permiso de escri
 - Pipeline diario funcionando (mapas + OpenData)
 - Backfill de 10 años
 - Web completa en producción en **nochetropical.es**: reportaje, calculadora, 52 landings provinciales, mapa interactivo, metodología, versión en inglés
-- Parte de la noche diario en la web, desde el 6 de julio. **La publicación en X NO funciona**: devuelve 401 y hay que renovar los cuatro secretos `X_*` (ver gotcha «Verde no era publicado»)
+- Parte de la noche diario en la web, desde el 6 de julio; **con enfoque de invierno** (heladas y noches raras para la fecha) de noviembre a abril desde el 2026-12-19. **La publicación en X NO funciona**: devuelve 401 y hay que renovar los cuatro secretos `X_*` (ver gotcha «Verde no era publicado»)
 - Certificados "Refugio Climático de España 2026" para 25 ayuntamientos
 - Observatorio del Descanso y Confortómetro con backend en Apps Script
 - Sello para hoteles + landing `/tu-hotel/`

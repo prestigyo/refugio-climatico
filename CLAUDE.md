@@ -617,6 +617,15 @@ Los outputs se commitean automáticamente (los workflows tienen permiso de escri
   es otra (845 en 2025/26)—. Avisa y sigue: una miniatura vieja publicada es mala,
   tumbar el build por un aviso es peor. Iguala la coma decimal española con el punto
   inglés, o saltaría con razón aparente en «10,3».
+  **Y una cifra tecleada en la miniatura se queda vieja sola**: la de
+  `/en/frost-free-towns-spain/` decía «845» y, al regenerar los datos el 2026-12-19, la
+  página pasó a otra cifra. Desde entonces la calculan `resumen_sin_heladas()` (miniatura
+  y su `alt`). Al hacerlo salió un error de la propia página: contaba como «sin heladas
+  en 2025/26» a **50 municipios cuya estación no tiene medido ese invierno** (su último
+  invierno evaluado era 2024/25 o anterior), así que publicaba 835 donde las fichas
+  provinciales suman 785. Ahora exige el invierno medido, como ya hacía su script con
+  los demás umbrales. Ojo: el primer build tras un cambio así avisa una vez de que la
+  miniatura no cuadra, porque las miniaturas se generan antes que la página.
 - **`docs/en/stays/` son 7,2 MB** (60 ventanas × ~120 KB + catálogo) sobre los 90 MB que
   ya pesaba `docs/`. Por la red el visitante solo baja la ventana que pide (16-36 KB con
   gzip, que es lo que sirve Pages) más 13 KB de catálogo, así que el coste es de repo, no

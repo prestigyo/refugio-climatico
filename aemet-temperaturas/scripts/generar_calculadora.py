@@ -1949,10 +1949,10 @@ MINIS_EN = {
         "The 822 AEMET stations by their worst run with no terrace day in a "
         "three-month stay. Warm: the day reaches 18 \u00b0C within days. Blue: "
         "it does not for weeks."),
+    # La cifra de esta va por resumen_sin_heladas(), no aquí: estaba tecleada
+    # («845») y se quedó vieja en cuanto se regeneraron los datos (835).
     "en/frost-free-towns-spain": (
-        "Map of Spain with 837 AEMET weather stations coloured by frost nights: "
-        "the reference station of 845 of the 4,113 Spanish towns measured "
-        "recorded no frost at all in the winter of 2025/26.",
+        "Map of Spain with 837 AEMET weather stations coloured by frost nights.",
         "The 837 AEMET stations by median frost nights per winter."),
     "en/winter-in-spain-long-stay": (
         "Map of Spain with 837 AEMET weather stations coloured by frost nights: the "
@@ -1978,6 +1978,9 @@ def inyectar_miniatura(html: str, site: str, ruta: str) -> str:
     if not (DOCS_DIR / "miniaturas" / f"{base}.png").exists():
         return html
     alt, cap = MINIS_EN.get(ruta, ("", ""))
+    if ruta == "en/frost-free-towns-spain" and (r := resumen_sin_heladas()):
+        alt = (f"{alt[:-1]}: the reference station of {r[0]:,} of the {r[1]:,} Spanish towns "
+               f"measured recorded no frost at all in the winter of {r[2]}.")
     cua = f"{site}/miniaturas/{base}.png"
     og = f"{site}/miniaturas/{base}-og.png"
     html = re.sub(r'<meta property="og:image" content="[^"]*">',
@@ -6280,7 +6283,14 @@ def construir_pagina_sin_heladas(site: str, lang: str = "es") -> tuple[str, dict
             continue
         filas.append([m["nombre"], sp, m["poblacion"], m["altitud"], m["estacion"],
                       m["distancia_km"], m["delta_altitud"], m["confianza"][0], m["inviernos"],
-                      m["heladas_por_año"], m["inviernos_sin_heladas"], 1 if m["sin_heladas"] else 0,
+                      m["heladas_por_año"], m["inviernos_sin_heladas"],
+                      # «Sin heladas en el último invierno» exige que ESE invierno
+                      # esté medido: sin_heladas habla del último invierno evaluado
+                      # de la estación, que para 50 municipios era 2024/25 o antes.
+                      # La página decía 835 «en 2025/26» y eran 785, lo que suman
+                      # las fichas provinciales; el script ya lo hacía así con los
+                      # demás umbrales.
+                      1 if m["sin_heladas"] and m.get("invierno_evaluado") == ultimo else 0,
                       m["lat"], m["lon"]])
         por_prov_series.setdefault(sp, set()).add(m["estacion"])
     if faltan and not en:
@@ -6480,6 +6490,20 @@ def construir_pagina_sin_heladas(site: str, lang: str = "es") -> tuple[str, dict
 # 2026, 385 de 4.113 municipios se quedan entre 2021 y 2024). Toda frase que
 # diga «en el invierno X» cuenta solo los que tienen ese invierno medido.
 # ---------------------------------------------------------------------------
+def resumen_sin_heladas() -> tuple[int, int, str] | None:
+    """(municipios sin heladas en el último invierno, municipios medidos,
+    «2025/26»), con el MISMO criterio que la página /en/frost-free-towns-spain/
+    y que sin_heladas_ultimo_por_provincia(). Lo usan el alt y la miniatura de
+    esa página, para que su cifra no pueda quedarse vieja."""
+    d = cargar_sin_heladas()
+    if not d or not d.get("inviernos"):
+        return None
+    ult = d["inviernos"][-1]
+    n_sin = sum(1 for m in d["municipios"]
+                if m.get("sin_heladas") and m.get("invierno_evaluado") == ult)
+    return n_sin, len(d["municipios"]), f"{ult}/{str(ult + 1)[2:]}"
+
+
 def sin_heladas_ultimo_por_provincia() -> dict:
     """{slug de provincia: (municipios cuya estación tiene medido el último
     invierno del estudio y no registró heladas en él, municipios en total)}."""

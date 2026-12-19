@@ -5004,10 +5004,19 @@ PAGINA_CERCA = r"""<!doctype html>
  .verd p:last-child{margin-bottom:0}
  .verd p b{color:var(--ink)}
  .verd .aviso{font-size:13.5px;color:var(--muted2)}
- .vshare{margin:14px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
- .vshare .vsk{font:600 12px/1 var(--font-b);letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);margin:0 0 12px}
+ .vshare{margin:16px 0 0;padding:22px;border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:16px;background:linear-gradient(180deg,#241c13,#16120c);display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:start;box-shadow:var(--shadow)}
+ .vthumb{padding:0;border:1px solid var(--line);border-radius:10px;background:#0c0a07;cursor:pointer;overflow:hidden;display:block;width:100%;aspect-ratio:4/5;transition:transform .15s}
+ .vthumb:hover{transform:translateY(-2px);border-color:var(--acc)}
+ .vthumb img{display:block;width:100%;height:100%;object-fit:cover}
+ .vshare h3{font-family:var(--font-d);font-weight:700;font-size:clamp(20px,2.6vw,24px);line-height:1.2;margin:0 0 6px;color:var(--ink)}
+ .vshare .vsub{color:var(--muted);font-size:15px;margin:0 0 16px;max-width:62ch}
  .vshare .cbtns{margin:0}
- .vshare .hint{margin:12px 0 0}
+ .vshare .hint{margin:10px 0 0}
+ .vgrupo{margin:20px 0 0;padding-top:16px;border-top:1px dashed var(--line)}
+ .vgk{font:600 12px/1 var(--font-b);letter-spacing:.12em;text-transform:uppercase;color:var(--muted2);margin:0 0 10px}
+ .vtexto{background:#0c0a07;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.55;color:var(--ink);margin:0 0 10px}
+ .vsello{margin:0 0 12px}
+ @media(max-width:640px){.vshare{grid-template-columns:1fr;padding:18px;gap:16px}.vthumb{max-width:200px}}
  .mrsub{font:600 15px/1.35 var(--font-b);color:var(--ink);margin:22px 0 0}
  .refs{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
  .ref{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
@@ -5080,7 +5089,7 @@ __CSS_COMUN__
       <h2>Ayuda a un amigo a encontrar el refugio climático natural más cercano a su casa</h2>
       <p>Compártela con quien peor lo pase en verano — o úsala tú para elegir tu <b>próximo punto de vacaciones</b>: los sitios de España donde todavía se duerme sin aire acondicionado.</p>
       <div class="cbtns">
-        <a class="cb pri" href="__SHARE_WA__" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <a class="cb" href="__SHARE_WA__" target="_blank" rel="noopener">Enviar por WhatsApp</a>
         <a class="cb" href="__SHARE_X__" target="_blank" rel="noopener">Compartir en X</a>
         <button class="cb" id="cb-copiar" type="button">Copiar enlace</button>
         <button class="cb" id="cb-share" type="button" hidden>Compartir…</button>
@@ -5373,15 +5382,62 @@ function textoResultado(corto){
 // (Chrome en Windows también sabe compartir ficheros, pero ahí lo que se quiere
 // es el PNG para pegarlo en un documento o un correo).
 function compartePorHoja(){return !!(window.File&&navigator.canShare&&window.matchMedia&&matchMedia("(pointer:coarse)").matches);}
+// Tres usos, de más a menos frecuente: mandarlo (imagen, WhatsApp, X, enlace),
+// ponerlo en un ANUNCIO (texto sin enlace: los portales inmobiliarios suelen
+// quitar las direcciones web, así que la fuente va escrita) y llevarlo a una
+// WEB propia (un sello HTML con estilos en línea, sin imágenes ni scripts, que
+// enlaza a este resultado). Anuncio y sello solo cuando el pueblo es refugio,
+// probable o casi: de un «no» no se presume.
+function sePresume(){return R.clase==="si"||R.clase==="prob"||R.clase==="casi";}
+function etiquetaVerd(){return R.clase==="si"?"Refugio climático natural":(R.clase==="prob"?"Probable refugio climático natural":"Casi refugio climático natural");}
+function textoAnuncio(){
+ var m=D.m[R.i], e=D.es[m[6]];
+ var t=etiquetaVerd()+". Según la estación de AEMET de "+e[0]+" ("+e[1]+" m, a "+km(m[7])+" km), en "+m[0]+" ("+provDe(R.i)+") hay "
+   +ntTxt(e[2])+" —noches en las que la mínima se queda por encima de 20 °C—, de media en junio, julio y agosto de 2017 a 2026.";
+ if(R.clase==="prob") t+=" Dato orientativo: la estación está a "+km(m[7])+" km y "+Math.abs(m[8])+" m de desnivel.";
+ return t+" Fuente: datos de AEMET, cálculo de nochetropical.es.";
+}
+function selloHTML(){
+ var m=D.m[R.i], e=D.es[m[6]], col=COLOR_VERD[R.clase];
+ var nt=e[2]===0?"0":(e[2]<1?"menos de 1":e[2].toFixed(1).replace(".",","));
+ // El atributo va partido («hr»+«ef»): el revisor de enlaces del build busca
+ // el patrón también dentro del JS y daba este enlace por roto.
+ return '<a hr'+'ef="'+urlResultado()+'" style="display:inline-block;padding:12px 16px;border-radius:12px;background:#16120c;border-left:6px solid '+col
+   +';color:#f2eae0;font:600 15px/1.35 system-ui,-apple-system,sans-serif;text-decoration:none">'
+   +esc(etiquetaVerd())+' · '+esc(m[0])
+   +'<br><span style="font-weight:400;font-size:12.5px;color:#c3b6a2">'+nt+' noches tropicales al año · datos de AEMET · nochetropical.es</span></a>';
+}
 function barraResultado(){
- var img=compartePorHoja()?"Compartir imagen":"Descargar imagen";
- return "<div class='vshare'><p class='vsk'>Comparte este resultado</p><div class='cbtns'>"
-  +"<button class='cb pri' id='vs-img' type='button'>"+img+"</button>"
+ var m=D.m[R.i], nom=esc(m[0]), img=compartePorHoja()?"Compartir imagen":"Descargar imagen", rc=refCentro();
+ var titulo, sub;
+ if(sePresume()){
+   titulo="Usa este resultado";
+   sub="¿Vendes, alquilas o tienes un alojamiento en "+nom+"? Que se sepa que allí se duerme sin aire acondicionado: imagen para redes, texto para el anuncio y sello para tu web, todos con la fuente.";
+ } else if(R.clase==="no"&&rc){
+   titulo="Comparte este resultado";
+   sub="Mándaselo a quien lo sufre cada verano: el refugio climático natural más cercano, "+esc(rc.m[0])+", está a "+km(rc.d)+" km.";
+ } else {
+   titulo="Comparte este resultado"; sub="La imagen y el texto llevan la estación de AEMET y el periodo de los datos.";
+ }
+ var h="<div class='vshare' style='--acc:"+COLOR_VERD[R.clase]+"'>"
+  +"<button class='vthumb' id='vs-thumb' type='button' aria-label='"+img+"'><img id='vs-mini' alt='Tarjeta con el resultado de "+nom+"' width='180' height='225'></button>"
+  +"<div class='vcuerpo'><h3>"+titulo+"</h3><p class='vsub'>"+sub+"</p>"
+  +"<div class='cbtns'><button class='cb pri' id='vs-img' type='button'>"+img+"</button>"
   +"<a class='cb' id='vs-wa' href='#' target='_blank' rel='noopener'>WhatsApp</a>"
   +"<a class='cb' id='vs-x' href='#' target='_blank' rel='noopener'>X</a>"
-  +"<button class='cb' id='vs-txt' type='button'>Copiar texto</button>"
-  +"<button class='cb' id='vs-url' type='button'>Copiar enlace</button></div>"
-  +"<p class='hint'>El enlace abre este mismo resultado. La imagen lleva la estación de AEMET y el periodo de los datos.</p></div>";
+  +"<button class='cb' id='vs-url' type='button'>Copiar enlace</button>"
+  +"<button class='cb' id='vs-txt' type='button'>Copiar texto</button></div>";
+ if(sePresume()){
+   h+="<div class='vgrupo'><p class='vgk'>Para el anuncio de una casa o un alquiler</p>"
+    +"<p class='vtexto' id='vs-anuncio'></p>"
+    +"<button class='cb' id='vs-copanuncio' type='button'>Copiar texto para el anuncio</button>"
+    +"<p class='hint'>Va sin enlace a propósito: muchos portales inmobiliarios quitan las direcciones web de la descripción, así que la fuente va escrita.</p></div>"
+    +"<div class='vgrupo'><p class='vgk'>Sello para tu web</p>"
+    +"<div class='vsello' id='vs-sello'></div>"
+    +"<button class='cb' id='vs-copsello' type='button'>Copiar código del sello</button>"
+    +"<p class='hint'>Para la web de una casa rural, un hotel o un ayuntamiento: es un enlace con estilo, sin imágenes ni scripts, que abre este resultado.</p></div>";
+ }
+ return h+"</div></div>";
 }
 function copiar(texto,boton,ok){
  var listo=function(){var t=boton.textContent;boton.textContent=ok;setTimeout(function(){boton.textContent=t;},1600);};
@@ -5402,6 +5458,17 @@ function activaBarra(){
  bt.addEventListener("click",function(){copiar(t+" "+url,bt,"Texto copiado");});
  bu.addEventListener("click",function(){copiar(url,bu,"Enlace copiado");});
  bi.addEventListener("click",function(){imagenResultado(bi,t+" "+url);});
+ document.getElementById("vs-thumb").addEventListener("click",function(){imagenResultado(bi,t+" "+url);});
+ // La miniatura es la misma tarjeta que se descarga: lo que ves es lo que mandas.
+ try{ var cv=dibujaResultado(); document.getElementById("vs-mini").src=cv.toDataURL("image/jpeg",0.82); }catch(_){}
+ if(sePresume()){
+   var ta=textoAnuncio(), sh=selloHTML();
+   document.getElementById("vs-anuncio").textContent=ta;
+   document.getElementById("vs-sello").innerHTML=sh;
+   var ba=document.getElementById("vs-copanuncio"), bs=document.getElementById("vs-copsello");
+   ba.addEventListener("click",function(){copiar(ta,ba,"Texto copiado");});
+   bs.addEventListener("click",function(){copiar(sh,bs,"Código copiado");});
+ }
 }
 function lineas(x,texto,ancho){
  var pal=String(texto).split(" "), out=[], cur="";

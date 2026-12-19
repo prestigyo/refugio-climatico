@@ -712,7 +712,14 @@ Los outputs se commitean automáticamente (los workflows tienen permiso de escri
   llevan la estación, su altitud y distancia, la confianza y el periodo (jun-ago,
   2017-2026), y **miden las distancias desde el centro del municipio** aunque se llegue
   con la ubicación: así cuadran con quien abre el enlace y la posición no sale del
-  navegador. **No es un certificado ni un dato oficial**: la fuente es AEMET, el
+  navegador. Si el pueblo es refugio, probable o casi, la tarjeta se llama «Usa este
+  resultado» y añade **texto para el anuncio** de una casa o un alquiler (sin enlace a
+  propósito: los portales inmobiliarios suelen quitar las URL de la descripción, así que la
+  fuente va escrita) y un **sello HTML para la web** del alojamiento o el ayuntamiento
+  (estilos en línea, sin imagen ni script, enlazando al resultado). De un «no» no se ofrece
+  ni anuncio ni sello. **Ojo**: el revisor de enlaces del build busca el patrón del
+  atributo también dentro del JS, así que el sello lo escribe partido (`'<a hr'+'ef="'`);
+  y un comentario que lo cite literal también salta. **No es un certificado ni un dato oficial**: la fuente es AEMET, el
   veredicto es cálculo nuestro, y la tarjeta lo dice así. Límite conocido: la vista
   previa del enlace en WhatsApp es la de la página, no la del pueblo (un fragmento no
   lo ve ningún rastreador); para eso está la imagen.

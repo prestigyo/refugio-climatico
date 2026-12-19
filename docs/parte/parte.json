@@ -1,14 +1,14 @@
 {
  "fecha": "2026-12-19",
- "total": 847,
+ "total": 849,
  "tropicales": 0,
  "ecuatoriales": 0,
  "modo": "invierno",
  "heladas": 14,
  "titular": "heló en 14 estaciones",
- "templadas_fecha": 413,
+ "templadas_fecha": 405,
  "frias_fecha": 0,
- "con_referencia": 779,
+ "con_referencia": 781,
  "referencia": [
   2017,
   2025
@@ -51,16 +51,16 @@
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C129V",
-   "nombre": "Fuencaliente-Salinas",
-   "min": 17.6,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
    "id": "C619X",
    "nombre": "Agaete-Casco",
    "min": 17.6,
    "prov": "Las Palmas"
+  },
+  {
+   "id": "C129V",
+   "nombre": "Fuencaliente-Salinas",
+   "min": 17.5,
+   "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C449C",

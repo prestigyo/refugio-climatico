@@ -4928,13 +4928,13 @@ PAGINA_CERCA = r"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Refugios climáticos cerca de ti: el más próximo</title>
-<meta name="description" content="Los pueblos sin noches tropicales más cercanos a ti, con la distancia y la ruta para llegar. Diez veranos de datos de AEMET.">
+<meta name="description" content="Escribe tu municipio: te decimos si es un refugio climático natural y, si no, a cuántos km tienes el más cercano, con la ruta. Diez veranos de datos de AEMET.">
 <link rel="canonical" href="__SITE__/refugios-climaticos-naturales-cerca-de-mi/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="Ramón J. Lowesting">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Refugios climáticos cerca de ti">
-<meta property="og:description" content="Los pueblos donde se duerme fresco más cerca de ti, con distancia y ruta. Datos de AEMET.">
+<meta property="og:description" content="¿Tu pueblo es un refugio climático? Y si no, ¿cuál tienes más cerca? Con datos de AEMET.">
 <meta property="og:url" content="__SITE__/refugios-climaticos-naturales-cerca-de-mi/">
 <meta property="og:image" content="__SITE__/og.png">
 <meta property="og:locale" content="es_ES">
@@ -4978,6 +4978,30 @@ PAGINA_CERCA = r"""<!doctype html>
  .field select:focus{outline:2px solid var(--brand);outline-offset:1px}
  .field::after{content:"";position:absolute;right:16px;top:50%;width:9px;height:9px;border-right:2.5px solid var(--brand);border-bottom:2.5px solid var(--brand);transform:translateY(-70%) rotate(45deg);pointer-events:none}
  .msg{font-size:15px;color:var(--ink);margin:26px 0 0;font-weight:600}
+ .lbl{display:block;font:600 15px/1.3 var(--font-b);color:var(--ink);margin:0 0 10px}
+ .busca{position:relative}
+ .busca input{width:100%;background:#2c2216;border:1.5px solid #5f5138;border-radius:11px;color:var(--ink);font-size:16px;padding:14px 15px;font-family:var(--font-b)}
+ .busca input::placeholder{color:var(--muted2)}
+ .busca input:hover{border-color:#7d6a49}
+ .busca input:focus{outline:2px solid var(--brand);outline-offset:1px}
+ .sug{position:absolute;left:0;right:0;top:100%;margin:6px 0 0;padding:6px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);z-index:5;max-height:330px;overflow-y:auto}
+ .sug li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:15px}
+ .sug li span{color:var(--muted2);font-size:13px;text-align:right}
+ .sug li[aria-selected="true"],.sug li:hover{background:rgba(238,151,105,.16)}
+ .sug li.nada{cursor:default;color:var(--muted)}
+ .mres{margin:26px 0 0;scroll-margin-top:84px}
+ .mres:empty{display:none}
+ .verd{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--muted2);border-radius:14px;padding:18px 20px}
+ .verd.si,.verd.prob{border-left-color:var(--c-ref)}
+ .verd.casi{border-left-color:#d6b25e}
+ .verd.no{border-left-color:var(--brand)}
+ .verd .vk{font:600 12px/1 var(--font-b);letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);margin:0 0 10px}
+ .verd h2{font-family:var(--font-d);font-weight:700;font-size:clamp(21px,3vw,27px);line-height:1.2;margin:0 0 10px;text-wrap:balance}
+ .verd p{margin:0 0 8px;color:var(--muted);font-size:15px}
+ .verd p:last-child{margin-bottom:0}
+ .verd p b{color:var(--ink)}
+ .verd .aviso{font-size:13.5px;color:var(--muted2)}
+ .mrsub{font:600 15px/1.35 var(--font-b);color:var(--ink);margin:22px 0 0}
  .refs{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
  .ref{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
  .ref.first{border-color:var(--c-ref)}
@@ -5021,20 +5045,27 @@ __CSS_COMUN__
 
   <header class="hero"><div class="in">
     <p class="kick">Herramienta · Datos de AEMET</p>
-    <h1>¿Dónde está tu refugio climático más cercano?</h1>
-    <p class="lede">En España hay <b>__CERO__ estaciones de AEMET</b> que no registran ni una noche tropical al año: sitios donde se sigue durmiendo tapado en agosto. Te decimos cuáles tienes más cerca, a qué distancia y cómo llegar.</p>
+    <h1>¿Tu pueblo es un refugio climático? Y si no, ¿cuál tienes más cerca?</h1>
+    <p class="lede">Escribe tu municipio y te decimos si es un <b>refugio climático natural</b> —un sitio donde no se registra ni una noche tropical al año y se sigue durmiendo tapado en agosto— y, si no lo es, a cuántos kilómetros tienes el más cercano. En España hay <b>__CERO__ estaciones de AEMET</b> así.</p>
   </div></header>
 
   <section><div class="in">
     <div class="tool">
+      <div class="munbox" id="munbox">
+        <label class="lbl" for="mun">Escribe tu municipio</label>
+        <div class="busca">
+          <input id="mun" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"
+                 placeholder="Por ejemplo: Teruel, Dénia, Rascafría…" role="combobox" aria-autocomplete="list"
+                 aria-expanded="false" aria-controls="sug">
+          <ul class="sug" id="sug" role="listbox" aria-label="Municipios" hidden></ul>
+        </div>
+        <p class="hint" id="munhint">Los __N_MUN__ municipios de España, cada uno con su estación de AEMET de referencia.</p>
+        <div class="orsep">o usa tu ubicación</div>
+      </div>
       <button class="geobtn" id="geo" type="button">Usar mi ubicación</button>
       <p class="hint" id="geohint">El cálculo se hace en tu navegador: no guardamos ni enviamos tu ubicación.</p>
-      <div class="orsep">o elige tu pueblo (o el más cercano)</div>
-      <div class="picks">
-        <div class="field"><select id="prov" aria-label="Provincia"><option value="">Elige provincia…</option></select></div>
-        <div class="field"><select id="est" aria-label="Estación"><option value="">…y tu estación</option></select></div>
-      </div>
     </div>
+    <div class="mres" id="mres" aria-live="polite"></div>
     <p class="msg" id="msg"></p>
     <ol class="refs" id="refs"></ol>
 
@@ -5050,8 +5081,9 @@ __CSS_COMUN__
     </div>
 
     <p class="notas">
-      <b>Cómo se calcula:</b> un <b>refugio climático natural</b> es una estación de AEMET con <b>menos de una noche tropical al año</b> de media (veranos 2017–2026); una noche tropical es aquella en que la mínima no baja de 20&nbsp;°C. La <b>distancia es en línea recta</b>; el botón «Ver ruta» abre el mapa con la ruta real por carretera, con kilómetros y tiempo.<br>
-      <b>El límite honesto:</b> el dato es de la <b>estación meteorológica</b>, no del municipio exacto — y en montaña la noche cambia mucho con la altitud. Los pueblos del entorno de un refugio suelen compartir su clima; eso lo mediremos pronto.
+      <b>Cómo se calcula:</b> un <b>refugio climático natural</b> es un sitio cuya estación de AEMET registra <b>menos de una noche tropical al año</b> de media (junio a agosto, veranos 2017–2026); noche tropical es la que tiene la mínima por encima de 20&nbsp;°C. «Casi refugio» son menos de cinco. Cada municipio se asigna a su estación con la misma regla que el resto de la web: confianza __REGLA__. Si ninguna estación cumple, no damos dato.<br>
+      El <b>refugio más cercano</b> es siempre un municipio cuya estación lo confirma con confianza alta o media, y se busca en tu misma isla o en la península. Con «Usar mi ubicación», la lista son las estaciones refugio más próximas, incluidas las de montaña sin pueblo al lado. La <b>distancia es en línea recta</b>; «Ver ruta» abre la ruta real por carretera.<br>
+      <b>El límite honesto:</b> el dato es de la <b>estación meteorológica</b>, no del municipio exacto — y en montaña la noche cambia mucho con la altitud. Por eso decimos siempre a qué distancia y desnivel está la estación de cada pueblo.
     </p>
   </div></section>
 
@@ -5059,7 +5091,7 @@ __CSS_COMUN__
 </div>
 <script>
 const REF=__REF__;
-const EST=__EST__;
+const HAY_MUN=__HAY_MUN__;
 const SITE="__SITE__";
 function hav(la1,lo1,la2,lo2){var R=6371,r=Math.PI/180,dLa=(la2-la1)*r,dLo=(lo2-lo1)*r;
  var x=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(la1*r)*Math.cos(la2*r)*Math.sin(dLo/2)*Math.sin(dLo/2);
@@ -5067,6 +5099,7 @@ function hav(la1,lo1,la2,lo2){var R=6371,r=Math.PI/180,dLa=(la2-la1)*r,dLo=(lo2-
 function km(d){return d<10?d.toFixed(1).replace(".",","):Math.round(d)+"";}
 function ntTxt(nt){return nt===0?"cero noches tropicales al año":(nt<1?"menos de una noche tropical al año":(nt.toFixed(1)==="1.0"?"una noche tropical al año":nt.toFixed(1).replace(".",",")+" noches tropicales al año"));}
 function pinta(la,lo,origen){
+ document.getElementById("mres").innerHTML="";
  var lista=REF.map(function(x){return {x:x,d:hav(la,lo,x.la,x.lo)};}).sort(function(a,b){return a.d-b.d;}).slice(0,5);
  var ol=document.getElementById("refs"); ol.innerHTML="";
  lista.forEach(function(o,i){
@@ -5101,26 +5134,198 @@ function pinta(la,lo,origen){
 // fino tarda mucho más y aquí la red de wifi/móvil da de sobra.
 var gb=document.getElementById("geo"), gh=document.getElementById("geohint");
 gb.addEventListener("click",function(){
- if(!navigator.geolocation){gh.textContent="Tu navegador no permite la geolocalización. Elige tu provincia y estación aquí abajo.";return;}
+ if(!navigator.geolocation){gh.textContent="Tu navegador no permite la geolocalización. Escribe tu municipio arriba.";return;}
  gb.disabled=true; gb.textContent="Buscando tu ubicación…";
  navigator.geolocation.getCurrentPosition(function(p){
    gb.disabled=false; gb.textContent="Usar mi ubicación";
    pinta(p.coords.latitude,p.coords.longitude,"tu ubicación");
  },function(e){
    gb.disabled=false; gb.textContent="Usar mi ubicación";
-   gh.textContent=(e&&e.code===1?'Has bloqueado el permiso de ubicación. Puedes darlo desde el candado de la barra de direcciones. Elige tu provincia y estación aquí abajo.':e&&e.code===3?'La ubicación tarda más de lo normal. Vuelve a pulsar el botón: la segunda vez suele ser inmediata. Elige tu provincia y estación aquí abajo.':'Tu dispositivo no ha podido determinar dónde estás. Elige tu provincia y estación aquí abajo.');
+   gh.textContent=(e&&e.code===1?'Has bloqueado el permiso de ubicación. Puedes darlo desde el candado de la barra de direcciones. Escribe tu municipio arriba.':e&&e.code===3?'La ubicación tarda más de lo normal. Vuelve a pulsar el botón: la segunda vez suele ser inmediata. Escribe tu municipio arriba.':'Tu dispositivo no ha podido determinar dónde estás. Escribe tu municipio arriba.');
  },{enableHighAccuracy:false,timeout:25000,maximumAge:300000});
 });
-var prov=document.getElementById("prov"), est=document.getElementById("est");
-Object.keys(EST).forEach(function(p){var o=document.createElement("option");o.value=p;o.textContent=p;prov.appendChild(o);});
-prov.addEventListener("change",function(){
- est.innerHTML='<option value="">…y tu estación</option>';
- (EST[prov.value]||[]).forEach(function(e,i){var o=document.createElement("option");o.value=i;o.textContent=e.n+" ("+e.a+" m)";est.appendChild(o);});
-});
-est.addEventListener("change",function(){
- var l=EST[prov.value]; if(!l||est.value==="")return;
- var e=l[+est.value]; pinta(e.la,e.lo,e.n);
-});
+// ── ¿ES MI PUEBLO UN REFUGIO? ─────────────────────────────────────────────
+// Los municipios se descargan la primera vez que alguien toca el buscador
+// (unos 100 KB con gzip), no con la página. El veredicto sale de la estación
+// de referencia de cada municipio, con la regla de preparar_municipios.py.
+var D=null, cargaMun=null, sugIdx=-1, sugLista=[];
+var CONF=["alta","media","orientativa"];
+var mres=document.getElementById("mres"), inp=document.getElementById("mun"),
+    sug=document.getElementById("sug"), mh=document.getElementById("munhint");
+if(!HAY_MUN){document.getElementById("munbox").hidden=true;}
+function norm(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function cargar(){
+ if(cargaMun) return cargaMun;
+ mh.textContent="Cargando los municipios…";
+ cargaMun=fetch(SITE+"/refugios-climaticos-naturales-cerca-de-mi/municipios.json").then(function(r){
+   if(!r.ok) throw new Error(r.status); return r.json();
+ }).then(function(d){
+   // Deshace el formato por columnas (ver datos_municipios_refugio) en filas
+   // [nombre, prov, lat, lon, alt, habitantes, estación, km, desnivel, confianza, tierra, INE].
+   var c=d.col, la=0, lo=0, ine=0; d.m=[];
+   for(var i=0;i<c.n.length;i++){
+     la+=c.la[i]; lo+=c.lo[i]; ine+=c.ine[i];
+     d.m.push([c.n[i],c.p[i],la/1000,lo/1000,c.a[i],c.h[i],c.e[i],c.d[i]/10,c.z[i],c.c[i],c.t[i],("0000"+ine).slice(-5)]);
+   }
+   delete d.col;
+   // Cada municipio se busca por todos sus nombres: «València/Valencia».
+   d.k=d.m.map(function(m){return m[0].split("/").map(norm);});
+   d.ref=[]; d.casi=[];
+   d.m.forEach(function(m,i){
+     if(m[6]<0||m[9]<0||m[9]>1) return;      // solo confianza alta o media
+     var nt=d.es[m[6]][2];
+     if(nt<d.u[0]) d.ref.push(i); else if(nt<d.u[1]) d.casi.push(i);
+   });
+   D=d; mh.textContent="Los "+d.m.length.toLocaleString("es-ES")+" municipios de España, cada uno con su estación de AEMET de referencia.";
+   return d;
+ }).catch(function(){
+   cargaMun=null; mh.textContent="No se han podido cargar los municipios. Comprueba la conexión y vuelve a intentarlo.";
+   throw new Error("sin municipios");
+ });
+ return cargaMun;
+}
+function buscar(q){
+ var qn=norm(q); if(qn.length<2) return [];
+ var toks=qn.split(" "), out=[];
+ D.k.forEach(function(alias,i){
+   var mejor=9;
+   alias.forEach(function(a){
+     if(a===qn) mejor=0;
+     else if(a.indexOf(qn)===0) mejor=Math.min(mejor,1);
+     else if(toks.every(function(t){return (" "+a).indexOf(" "+t)>=0;})) mejor=Math.min(mejor,2);
+   });
+   if(mejor<9) out.push([mejor,i]);
+ });
+ out.sort(function(a,b){return a[0]-b[0]||D.m[b[1]][5]-D.m[a[1]][5];});
+ return out.slice(0,8).map(function(x){return x[1];});
+}
+function provDe(i){return D.pr[D.m[i][1]];}
+function pintaSug(){
+ sug.innerHTML="";
+ if(!sugLista.length){
+   if(norm(inp.value).length>=2){sug.innerHTML='<li class="nada" role="option" aria-disabled="true">Ningún municipio con ese nombre</li>';abreSug(true);}
+   else abreSug(false);
+   return;
+ }
+ sugLista.forEach(function(i,k){
+   var li=document.createElement("li");
+   li.setAttribute("role","option"); li.id="sug-"+k;
+   li.setAttribute("aria-selected",k===sugIdx?"true":"false");
+   li.innerHTML=esc(D.m[i][0])+"<span>"+esc(provDe(i))+"</span>";
+   li.addEventListener("mousedown",function(ev){ev.preventDefault();elegir(i);});
+   sug.appendChild(li);
+ });
+ inp.setAttribute("aria-activedescendant",sugIdx>=0?"sug-"+sugIdx:"");
+ abreSug(true);
+}
+function abreSug(si){sug.hidden=!si;inp.setAttribute("aria-expanded",si?"true":"false");}
+if(HAY_MUN){
+ inp.addEventListener("focus",function(){cargar().catch(function(){});});
+ inp.addEventListener("input",function(){
+   var v=inp.value;
+   cargar().then(function(){ if(inp.value!==v) return; sugLista=buscar(v); sugIdx=sugLista.length?0:-1; pintaSug(); }).catch(function(){});
+ });
+ inp.addEventListener("keydown",function(ev){
+   if(sug.hidden||!sugLista.length){ if(ev.key==="Enter") ev.preventDefault(); return; }
+   if(ev.key==="ArrowDown"){ev.preventDefault();sugIdx=(sugIdx+1)%sugLista.length;pintaSug();}
+   else if(ev.key==="ArrowUp"){ev.preventDefault();sugIdx=(sugIdx-1+sugLista.length)%sugLista.length;pintaSug();}
+   else if(ev.key==="Enter"){ev.preventDefault();if(sugIdx>=0) elegir(sugLista[sugIdx]);}
+   else if(ev.key==="Escape"){abreSug(false);}
+ });
+ inp.addEventListener("blur",function(){setTimeout(function(){abreSug(false);},120);});
+}
+function desnivel(dz){
+ var a=Math.abs(dz); if(a<25) return "casi a la misma altitud";
+ return a+" m más "+(dz>0?"arriba":"abajo")+" que el pueblo";
+}
+function ntCorto(nt){return nt<1?"menos de 1 noche tropical":(nt.toFixed(1).replace(".",",")+" noches tropicales");}
+function cercanos(i,lista,n){
+ var m=D.m[i], porEst={};
+ lista.forEach(function(j){
+   if(j===i||D.m[j][10]!==m[10]) return;
+   var d=hav(m[2],m[3],D.m[j][2],D.m[j][3]), e=D.m[j][6];
+   if(!porEst[e]||d<porEst[e].d) porEst[e]={j:j,d:d};   // un pueblo por estación
+ });
+ return Object.keys(porEst).map(function(k){return porEst[k];}).sort(function(a,b){return a.d-b.d;}).slice(0,n);
+}
+function fichaPueblo(i,o,origen,primero){
+ var m=D.m[o.j], e=D.es[m[6]];
+ var ruta="https://www.google.com/maps/dir/?api=1&origin="+origen[2]+","+origen[3]+"&destination="+m[2]+","+m[3];
+ return "<li class='ref"+(primero?" first":"")+"'><div class='rtop'><span class='rn'>"+esc(m[0])+"</span><span class='rkm'>"+km(o.d)+" km</span></div>"
+   +"<div class='rp'>"+esc(provDe(o.j))+" · "+m[4]+" m · <span class='nt'>"+ntTxt(e[2])+"</span></div>"
+   +"<div class='rp rh'>Según la estación de "+esc(e[0])+" ("+e[1]+" m), a "+km(m[7])+" km · confianza "+CONF[m[9]]+"</div>"
+   +"<div class='racc'><a class='pri' href='"+ruta+"' target='_blank' rel='noopener'>Ver ruta</a></div></li>";
+}
+function elegir(i){
+ inp.value=D.m[i][0]; abreSug(false);
+ var h="#m="+D.m[i][11];
+ if(location.hash!==h){ history.replaceState(null,"",h); }
+ veredicto(i);
+}
+function veredicto(i){
+ var m=D.m[i], nom=esc(m[0]), tierra=D.ti[m[10]], e=m[6]>=0?D.es[m[6]]:null, cf=m[9];
+ var clase, titulo, cuerpo="", buscaRef=true;
+ if(e){
+   var est="Su estación de referencia es <b>"+esc(e[0])+"</b> ("+e[1]+" m), a "+km(m[7])+" km y "+desnivel(m[8])
+     +": <b>"+ntTxt(e[2])+"</b> de media (junio a agosto, veranos 2017–2026). Confianza "+CONF[cf]+".";
+   if(e[2]<D.u[0]&&cf<=1){clase="si";titulo="Sí: "+nom+" es un refugio climático natural";buscaRef=false;}
+   else if(e[2]<D.u[0]){clase="prob";titulo="Probablemente sí: "+nom+" es un refugio climático";
+     est+="</p><p class='aviso'>La estación está a "+km(m[7])+" km y "+Math.abs(m[8])+" m de desnivel: el dato es orientativo para este pueblo.";}
+   else if(e[2]<D.u[1]){clase="casi";titulo=nom+" casi es un refugio climático";}
+   else {clase="no";titulo="No: "+nom+" no es un refugio climático";}
+   cuerpo="<p>"+est+"</p>";
+ } else {
+   clase="sd"; titulo="No podemos decir si "+nom+" es un refugio climático";
+   cuerpo="<p>Ninguna estación de AEMET está a menos de "+D.niveles[2][1]+" km y con menos de "+D.niveles[2][2]+" m de desnivel. Preferimos no darte un dato que no es de tu pueblo.</p>";
+ }
+ var refs=buscaRef?cercanos(i,D.ref,5):[], casi=[];
+ if(refs.length){
+   // La respuesta a «¿a cuántos km tengo el más cercano?» va en el propio
+   // veredicto: en el sur el refugio puede estar a 300 km y el casi refugio
+   // a 50, y eso tiene que leerse sin bajar.
+   var r0=D.m[refs[0].j];
+   cuerpo+="<p><b>El refugio climático más cercano está a "+km(refs[0].d)+" km</b>: "+esc(r0[0])+" ("+esc(provDe(refs[0].j))+", "+r0[4]+" m).";
+   casi=(clase==="no"||clase==="sd")?cercanos(i,D.casi,1):[];
+   if(casi.length&&casi[0].d<refs[0].d*0.8){
+     var c0=D.m[casi[0].j];
+     cuerpo+=" Más cerca, a "+km(casi[0].d)+" km, <b>"+esc(c0[0])+"</b> se queda en "+ntCorto(D.es[c0[6]][2])+" al año: es un casi refugio.";
+   } else casi=[];
+   cuerpo+="</p>";
+ }
+ var html="<div class='verd "+clase+"'><p class='vk'>"+esc(provDe(i))+"</p><h2>"+titulo+"</h2>"+cuerpo+"</div>";
+ if(buscaRef){
+   if(refs.length){
+     html+="<p class='mrsub'>Los refugios climáticos más cercanos a "+nom+":</p><ol class='refs'>"
+       +refs.map(function(o,k){return fichaPueblo(i,o,m,k===0);}).join("")+"</ol>";
+     if(casi.length){
+       html+="<p class='mrsub'>Más cerca, un casi refugio (menos de cinco noches tropicales al año):</p><ol class='refs'>"+fichaPueblo(i,casi[0],m,false)+"</ol>";
+     }
+   } else {
+     var mejor=null;
+     D.m.forEach(function(x,j){ if(j===i||x[10]!==m[10]||x[6]<0||x[9]<0||x[9]>1) return;
+       if(!mejor||D.es[x[6]][2]<D.es[D.m[mejor][6]][2]) mejor=j; });
+     html+="<p class='mrsub'>En "+esc(tierra)+" no hay ningún municipio que sea refugio climático según su estación.</p>";
+     if(mejor!==null&&mejor!==undefined){
+       var dm=hav(m[2],m[3],D.m[mejor][2],D.m[mejor][3]);
+       html+="<p class='hint'>El que menos noches tropicales tiene:</p><ol class='refs'>"+fichaPueblo(i,{j:mejor,d:dm},m,false)+"</ol>";
+     }
+   }
+ }
+ document.getElementById("msg").textContent=""; document.getElementById("refs").innerHTML="";
+ mres.innerHTML=html;
+ mres.scrollIntoView({behavior:"smooth",block:"start"});
+}
+// Enlace compartible: #m=<código INE>. Al cambiar el hash se recalcula todo
+// desde cero, sin arrastrar nada del municipio anterior.
+function desdeHash(){
+ var r=/m=(\d{5})/.exec(location.hash); if(!r||!HAY_MUN) return;
+ cargar().then(function(d){
+   for(var i=0;i<d.m.length;i++) if(d.m[i][11]===r[1]){ inp.value=d.m[i][0]; veredicto(i); return; }
+ }).catch(function(){});
+}
+window.addEventListener("hashchange",desdeHash);
+desdeHash();
 
 // Compartir: copiar al portapapeles y hoja nativa del móvil (si la hay).
 (function(){
@@ -5145,8 +5350,113 @@ est.addEventListener("change",function(){
 """
 
 
+# ─── ¿Es mi pueblo un refugio climático? ──────────────────────────────────
+# Los 8.132 municipios del NGMEP (IGN), cada uno con su estación de AEMET de
+# referencia según LA regla del proyecto (preparar_municipios.emparejar: la
+# misma de la página de heladas y de la inglesa por pueblo). El navegador lo
+# descarga solo cuando alguien empieza a escribir. Se rehace en cada build,
+# así que sigue al ranking: si una estación deja de ser refugio, sus pueblos
+# también.
+UMBRAL_REFUGIO = 1.0         # noches tropicales al año (media jun-ago): la definición del sitio
+UMBRAL_CASI_REFUGIO = 5.0    # «casi refugio»: medido, ver CLAUDE.md
+MUNICIPIOS_REFUGIO_JSON = "municipios.json"
+
+
+def tierra_de(lat: float, lon: float) -> str:
+    """Isla, península, Ceuta o Melilla. El refugio más cercano se busca en la
+    misma tierra: en línea recta, Menorca te mandaba a Mallorca por el mar."""
+    if lat < 30:
+        if lon < -17.8:
+            return "El Hierro" if lat < 27.9 else "La Palma"
+        if lon < -17.0:
+            return "La Palma" if lat > 28.4 else "La Gomera"
+        if lon < -16.0:
+            return "Tenerife"
+        if lon < -15.2:
+            return "Gran Canaria"
+        return "Lanzarote" if lat > 28.8 else "Fuerteventura"
+    if 38.6 < lat < 40.2 and lon > 1.1:
+        if lon > 3.7:
+            return "Menorca"
+        return "Mallorca" if lon > 2.2 else "Ibiza y Formentera"
+    if lat < 36.0 and lon < -5.2:
+        return "Ceuta"
+    if lat < 35.5 and lon > -3.2:
+        return "Melilla"
+    return "la península"
+
+
+_ELISION_CAT = re.compile(r"(^|[\s,(\-/])([DdLlSsNn])'(\w)")
+
+
+def elisiones(nombre: str) -> str:
+    """«Castell D'aro» → «Castell d'Aro», «L'estartit» → «L'Estartit». titular()
+    capitaliza mal la elisión catalana en todo el sitio (ver CLAUDE.md); aquí se
+    arregla para la calculadora, que enseña muchos nombres de estación."""
+    def f(m: re.Match) -> str:
+        antes, letra, sig = m.groups()
+        letra = letra.upper() if m.start() == 0 and not antes else letra.lower()
+        return f"{antes}{letra}'{sig.upper()}"
+    return _ELISION_CAT.sub(f, nombre)
+
+
+def datos_municipios_refugio(estaciones: list) -> dict | None:
+    """Datos compactos de la calculadora, o None si falta el NGMEP (sin datos
+    no hay buscador: un dato que falta no es un cero)."""
+    try:
+        import preparar_municipios as pm
+    except Exception as e:  # noqa: BLE001
+        avisar("calculadora por municipio", f"no se pudo cargar preparar_municipios.py ({e}): se omite")
+        return None
+    if not pm.NGMEP.exists():
+        avisar("calculadora por municipio", "falta el NGMEP del IGN: se omite")
+        return None
+    municipios, _ = pm.leer_municipios(poblacion_minima=0)
+    provincias, tierras, est_idx, est_out, filas = [], [], {}, [], []
+
+    def idx(lista: list, valor: str) -> int:
+        if valor not in lista:
+            lista.append(valor)
+        return lista.index(valor)
+
+    for m in municipios:
+        par = pm.emparejar(m, estaciones)
+        ie, d, dz, n = -1, 0.0, 0, -1
+        if par:
+            n, e, d, dz = par
+            if e["id"] not in est_idx:
+                est_idx[e["id"]] = len(est_out)
+                est_out.append([elisiones(e["loc"]), e["alt"], round(e["nt"], 2)])
+            ie = est_idx[e["id"]]
+        filas.append([m["nombre"], idx(provincias, m["provincia"]),
+                      round(m["lat"], 4), round(m["lon"], 4), m["altitud"], m["poblacion"],
+                      ie, round(d, 1), int(dz), n, idx(tierras, tierra_de(m["lat"], m["lon"])),
+                      m["ine"]])
+    refugio = [f for f in filas if f[6] >= 0 and 0 <= f[9] <= 1 and est_out[f[6]][2] < UMBRAL_REFUGIO]
+
+    # Por columnas, con enteros y lat/lon/INE como diferencia con el anterior
+    # (el NGMEP viene ordenado por INE, así que los vecinos van juntos): 138 KB
+    # con gzip frente a 221 de la lista de filas. El navegador lo deshace con
+    # tres sumas acumuladas.
+    def delta(v: list) -> list:
+        return [v[0]] + [b - a for a, b in zip(v, v[1:])] if v else []
+    col = list(zip(*filas)) if filas else [[]] * 12
+    columnas = {
+        "n": list(col[0]), "p": list(col[1]),
+        "la": delta([round(x * 1000) for x in col[2]]), "lo": delta([round(x * 1000) for x in col[3]]),
+        "a": list(col[4]), "h": list(col[5]), "e": list(col[6]),
+        "d": [round(x * 10) for x in col[7]], "z": list(col[8]), "c": list(col[9]), "t": list(col[10]),
+        "ine": delta([int(x) for x in col[11]]),
+    }
+    return {"pr": provincias, "ti": tierras, "es": est_out, "col": columnas,
+            "u": [UMBRAL_REFUGIO, UMBRAL_CASI_REFUGIO],
+            "niveles": [[nom, dmax, zmax] for nom, dmax, zmax in pm.NIVELES],
+            "_n": len(filas), "_refugio": len(refugio),
+            "_sin": sum(1 for f in filas if f[6] < 0)}
+
+
 def construir_pagina_cerca(estaciones: list, datos: dict, site: str,
-                           humedad: dict | None = None) -> str:
+                           humedad: dict | None = None, mun: dict | None = None) -> str:
     """Los refugios (nt<1) con coordenadas + todas las estaciones para poder
     elegir origen sin geolocalización. El cálculo (Haversine) va en el navegador.
     Cada refugio lleva, si existe, el complemento de humedad/viento de agosto."""
@@ -5163,10 +5473,13 @@ def construir_pagina_cerca(estaciones: list, datos: dict, site: str,
         return r
     refs = [_ref(e) for e in sorted(estaciones, key=lambda x: (x["nt"], -x["alt"]))
             if e["nt"] < 1]
-    est = {prov: [{"n": e["loc"], "a": e["alt"], "la": e["lat"], "lo": e["lon"]}
-                  for e in sorted(lista, key=lambda x: clave_orden(x["loc"]))]
-           for prov, lista in datos["provincias"].items()}
     url = site + "/refugios-climaticos-naturales-cerca-de-mi/"
+    if mun:
+        regla = "; ".join(f"<b>{nom}</b> si está a {int(dmax)} km o menos y con menos de {zmax} m de desnivel"
+                          for nom, dmax, zmax in mun["niveles"])
+        n_mun, n_ref = f"{mun['_n']:,}".replace(",", "."), f"{mun['_refugio']:,}".replace(",", ".")
+    else:
+        regla, n_mun, n_ref = "", "", ""
     schema = json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Refugio Climático", "item": site + "/"},
@@ -5174,7 +5487,7 @@ def construir_pagina_cerca(estaciones: list, datos: dict, site: str,
         {"@type": "WebApplication", "name": "Refugios climáticos cerca de ti",
          "url": url, "applicationCategory": "ReferenceApplication",
          "operatingSystem": "Web",
-         "description": "Encuentra los refugios climáticos naturales más cercanos a tu ubicación, con la distancia y la ruta. Con diez veranos de datos de AEMET.",
+         "description": "Escribe tu municipio y comprueba si es un refugio climático natural y, si no, a cuántos kilómetros tienes el más cercano, con la ruta. Con diez veranos de datos de AEMET.",
          "isPartOf": {"@type": "WebSite", "name": "Refugio Climático", "url": site + "/"}}]},
         ensure_ascii=False)
     # Texto para compartir: dato favorable primero y sin emojis.
@@ -5201,7 +5514,10 @@ def construir_pagina_cerca(estaciones: list, datos: dict, site: str,
             .replace("__SHARE_TXT__", _html.escape(share_txt, quote=True))
             .replace("__SCHEMA__", schema)
             .replace("__REF__", json.dumps(refs, ensure_ascii=False, separators=(",", ":")))
-            .replace("__EST__", json.dumps(est, ensure_ascii=False, separators=(",", ":")))
+            .replace("__HAY_MUN__", "true" if mun else "false")
+            .replace("__N_MUN__", n_mun)
+            .replace("__N_MREF__", n_ref)
+            .replace("__REGLA__", regla)
             .replace("__HOME__", site + "/")
             .replace("__SITE__", site))
 
@@ -13826,21 +14142,29 @@ def construir_pagina_en_pueblos(estaciones: list, site: str) -> str:
 # calculadora de invierno (municipios_sin_heladas.json, nov–mar, invierno a
 # invierno). Ninguna cifra va tecleada: todas salen de la serie de la estación, y
 # las frases que comparan ciudades solo se escriben si el dato las sostiene.
-# Las ciudades con municipio usan SU estación de referencia de la calculadora;
-# Madrid va por estación porque Retiro no está en la serie de invierno.
+# Cada ciudad va con su estación FIJADA aquí, la que el texto nombra («Málaga
+# Airport», «Alicante-Elche Airport»). Antes salía de la estación de referencia
+# del municipio en la calculadora de heladas, y cuando esa regla cambió
+# (2026-12-19: distancia + desnivel) Málaga y Alicante pasaron a la estación
+# urbana mientras el texto seguía diciendo «Airport»: cifras de una estación
+# con el nombre de otra. El municipio se queda solo para el dato de verano de
+# València. Madrid va por dos estaciones nombradas, Cuatro Vientos y Barajas.
 INVIERNOS_SUAVES_EN = [
-    # (clave, rótulo, municipio IGN o None, estación si no hay municipio)
-    ("tf", "Santa Cruz de Tenerife", "Santa Cruz de Tenerife", None),
-    ("lp", "Las Palmas de Gran Canaria", "Las Palmas de Gran Canaria", None),
-    ("al", "Almería", "Almería", None),
-    ("ma", "Málaga", "Málaga", None),
-    ("va", "Valencia", "València", None),
-    ("ali", "Alicante", "Alacant/Alicante", None),
-    ("mu", "Murcia", "Murcia", None),
+    # (clave, rótulo, municipio IGN o None, estación)
+    ("tf", "Santa Cruz de Tenerife", "Santa Cruz de Tenerife", "C449C"),
+    ("lp", "Las Palmas de Gran Canaria", "Las Palmas de Gran Canaria", "C659M"),
+    ("al", "Almería", "Almería", "6325O"),
+    ("ma", "Málaga", "Málaga", "6155A"),
+    ("va", "Valencia", "València", "8416Y"),
+    ("ali", "Alicante", "Alacant/Alicante", "8019"),
+    ("mu", "Murcia", "Murcia", "7178I"),
     ("m4", "Madrid · Cuatro Vientos", None, "3196"),
     ("mb", "Madrid · Airport (Barajas)", None, "3129"),
 ]
 _COSTA_EN = ["tf", "lp", "al", "ma", "va", "ali"]
+# Otras estaciones de invierno que se piden por indicativo y no por municipio.
+# preparar_municipios.py guarda su serie aunque ningún municipio las use.
+ESTACIONES_INVIERNO_EXTRA = ("8414A",)     # Valencia Aeropuerto
 
 
 def construir_pagina_en_inviernos_suaves(site: str) -> str | None:
@@ -13870,13 +14194,13 @@ def construir_pagina_en_inviernos_suaves(site: str) -> str | None:
     c: dict = {}
     for clave, rotulo, municipio, eid in INVIERNOS_SUAVES_EN:
         m = mun.get(municipio) if municipio else None
-        e = est(m["estacion"] if m else eid)
+        e = est(eid or (m["estacion"] if m else None))
         if not e:
             print(f"   spains-mildest-winters: sin datos de {rotulo}; se omite la página")
             return None
         e.update(rotulo=rotulo, mun=m)
         c[clave] = e
-    vaero = est("8414A")
+    vaero = est(ESTACIONES_INVIERNO_EXTRA[0])
     madrid = mun.get("Madrid")
     mad_ref = est(madrid["estacion"]) if madrid else None
 
@@ -19419,8 +19743,15 @@ def main() -> int:
         encoding="utf-8")
     # Herramienta: los refugios climáticos más cercanos (geolocalización).
     (DOCS_DIR / "refugios-climaticos-naturales-cerca-de-mi").mkdir(parents=True, exist_ok=True)
+    mun_refugio = datos_municipios_refugio(estaciones)
+    if mun_refugio:
+        (DOCS_DIR / "refugios-climaticos-naturales-cerca-de-mi" / MUNICIPIOS_REFUGIO_JSON).write_text(
+            json.dumps({k: v for k, v in mun_refugio.items() if not k.startswith("_")},
+                       ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        print(f"   refugio por municipio: {mun_refugio['_n']} municipios · {mun_refugio['_refugio']} "
+              f"refugios con confianza alta o media · {mun_refugio['_sin']} sin estación fiable")
     (DOCS_DIR / "refugios-climaticos-naturales-cerca-de-mi" / "index.html").write_text(
-        construir_pagina_cerca(estaciones, datos, site, humedad), encoding="utf-8")
+        construir_pagina_cerca(estaciones, datos, site, humedad, mun_refugio), encoding="utf-8")
     # Pueblos sin heladas (invierno): municipios del NGMEP con su estación de
     # referencia y las noches frías por invierno. Sale del JSON que prepara a
     # mano preparar_municipios.py; sin ese JSON no hay página.

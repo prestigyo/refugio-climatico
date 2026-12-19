@@ -77,6 +77,10 @@
  .verd p:last-child{margin-bottom:0}
  .verd p b{color:var(--ink)}
  .verd .aviso{font-size:13.5px;color:var(--muted2)}
+ .vshare{margin:14px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+ .vshare .vsk{font:600 12px/1 var(--font-b);letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);margin:0 0 12px}
+ .vshare .cbtns{margin:0}
+ .vshare .hint{margin:12px 0 0}
  .mrsub{font:600 15px/1.35 var(--font-b);color:var(--ink);margin:22px 0 0}
  .refs{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
  .ref{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
@@ -453,9 +457,153 @@ function veredicto(i,pos){
      }
    }
  }
+ R={i:i,clase:clase,refs:refs};
+ html+=barraResultado();
  document.getElementById("msg").textContent=""; document.getElementById("refs").innerHTML="";
  mres.innerHTML=html;
+ activaBarra();
  mres.scrollIntoView({behavior:"smooth",block:"start"});
+}
+// ── Compartir EL RESULTADO, no la página ─────────────────────────────────
+// El botón de abajo comparte la herramienta; esto comparte el veredicto de un
+// pueblo: texto con la cifra y su fuente, el enlace #m=<INE> que lo reabre, y
+// una tarjeta PNG dibujada aquí mismo (canvas, sin librerías) para pegar en
+// WhatsApp, redes o un documento. Las distancias del texto y la tarjeta se
+// miden SIEMPRE desde el centro del municipio, aunque se haya llegado con «Usar
+// mi ubicación»: así cuadran con lo que ve quien abre el enlace, y la posición
+// del visitante no sale de su navegador.
+var R=null;
+var COLOR_VERD={si:"#3f9aa8",prob:"#3f9aa8",casi:"#d6b25e",no:"#ee9769",sd:"#9a8d79"};
+var PALABRA={si:"Sí",prob:"Probablemente sí",casi:"Casi",no:"No",sd:"Sin dato"};
+function urlResultado(){
+ var b=document.querySelector(".compartir"), base=b?b.getAttribute("data-url"):location.origin+location.pathname;
+ return base+"#m="+D.m[R.i][11];
+}
+function refCentro(){
+ if(!R.refs.length) return null;
+ var m=D.m[R.i], r=D.m[R.refs[0].j];
+ return {m:r, prov:provDe(R.refs[0].j), d:hav(m[2],m[3],r[2],r[3])};
+}
+function textoResultado(corto){
+ var m=D.m[R.i], e=m[6]>=0?D.es[m[6]]:null, nom=m[0]+" ("+provDe(R.i)+")", t;
+ var fuente=e?" según la estación de AEMET de "+e[0]+" ("+e[1]+" m, a "+km(m[7])+" km)":"";
+ if(R.clase==="si") t=nom+" es un refugio climático natural: "+ntTxt(e[2])+fuente+".";
+ else if(R.clase==="prob") t=nom+" es probablemente un refugio climático natural: "+ntTxt(e[2])+fuente+".";
+ else if(R.clase==="casi") t=nom+" casi es un refugio climático natural: "+ntTxt(e[2])+fuente+".";
+ else if(R.clase==="no") t=nom+" no es un refugio climático natural: "+ntTxt(e[2])+fuente+".";
+ else t="Ninguna estación de AEMET está lo bastante cerca de "+nom+" para saber si es un refugio climático natural.";
+ var rc=refCentro();
+ if(rc) t+=" El refugio climático natural más cercano es "+rc.m[0]+" ("+rc.prov+"), a "+km(rc.d)+" km.";
+ if(e&&!corto) t+=" Media de junio a agosto, veranos 2017–2026.";
+ return t;
+}
+// En el móvil la imagen va a la hoja de compartir; en el ordenador se descarga
+// (Chrome en Windows también sabe compartir ficheros, pero ahí lo que se quiere
+// es el PNG para pegarlo en un documento o un correo).
+function compartePorHoja(){return !!(window.File&&navigator.canShare&&window.matchMedia&&matchMedia("(pointer:coarse)").matches);}
+function barraResultado(){
+ var img=compartePorHoja()?"Compartir imagen":"Descargar imagen";
+ return "<div class='vshare'><p class='vsk'>Comparte este resultado</p><div class='cbtns'>"
+  +"<button class='cb pri' id='vs-img' type='button'>"+img+"</button>"
+  +"<a class='cb' id='vs-wa' href='#' target='_blank' rel='noopener'>WhatsApp</a>"
+  +"<a class='cb' id='vs-x' href='#' target='_blank' rel='noopener'>X</a>"
+  +"<button class='cb' id='vs-txt' type='button'>Copiar texto</button>"
+  +"<button class='cb' id='vs-url' type='button'>Copiar enlace</button></div>"
+  +"<p class='hint'>El enlace abre este mismo resultado. La imagen lleva la estación de AEMET y el periodo de los datos.</p></div>";
+}
+function copiar(texto,boton,ok){
+ var listo=function(){var t=boton.textContent;boton.textContent=ok;setTimeout(function(){boton.textContent=t;},1600);};
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(texto).then(listo,function(){copiaVieja(texto);listo();});}
+ else{copiaVieja(texto);listo();}
+}
+function copiaVieja(texto){
+ var a=document.createElement("textarea");a.value=texto;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";
+ document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(_){}a.remove();
+}
+function activaBarra(){
+ var url=urlResultado(), t=textoResultado(false), tc=textoResultado(true);
+ document.getElementById("vs-wa").href="https://wa.me/?text="+encodeURIComponent(t+" "+url);
+ // X cuenta el enlace como 23 caracteres: con el texto largo no cabe en 280.
+ var tx=(t.length+24<=280)?t:tc;
+ document.getElementById("vs-x").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(tx)+"&url="+encodeURIComponent(url);
+ var bt=document.getElementById("vs-txt"), bu=document.getElementById("vs-url"), bi=document.getElementById("vs-img");
+ bt.addEventListener("click",function(){copiar(t+" "+url,bt,"Texto copiado");});
+ bu.addEventListener("click",function(){copiar(url,bu,"Enlace copiado");});
+ bi.addEventListener("click",function(){imagenResultado(bi,t+" "+url);});
+}
+function lineas(x,texto,ancho){
+ var pal=String(texto).split(" "), out=[], cur="";
+ pal.forEach(function(p){var prueba=cur?cur+" "+p:p; if(x.measureText(prueba).width>ancho&&cur){out.push(cur);cur=p;} else cur=prueba;});
+ if(cur) out.push(cur); return out;
+}
+function ajusta(x,texto,peso,max,min,ancho,familia){
+ var s=max; do{x.font=peso+" "+s+"px "+familia; if(x.measureText(texto).width<=ancho) break; s-=4;}while(s>min);
+ return s;
+}
+function dibujaResultado(){
+ var W=1080,H=1350,P=90,AN=W-2*P, c=document.createElement("canvas"); c.width=W;c.height=H;
+ var x=c.getContext("2d"), m=D.m[R.i], e=m[6]>=0?D.es[m[6]]:null, col=COLOR_VERD[R.clase];
+ var SERIF='Georgia,"Times New Roman",serif', SANS='system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+ var g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,"#1d170f"); g.addColorStop(1,"#0c0a07");
+ x.fillStyle=g; x.fillRect(0,0,W,H);
+ x.fillStyle=col; x.fillRect(0,0,16,H);
+ x.textBaseline="alphabetic"; x.textAlign="left";
+ x.fillStyle="#9a8d79"; x.font="600 30px "+SANS;
+ x.fillText("¿ES UN REFUGIO CLIMÁTICO NATURAL?".split("").join(String.fromCharCode(8202)),P,130);
+ var pal=PALABRA[R.clase], s=ajusta(x,pal,"700",190,80,AN,SERIF);
+ x.fillStyle=col; x.fillText(pal,P,130+s*0.95+20);
+ var y=130+s*0.95+20;
+ // El pueblo: hasta dos líneas, encogiendo la letra si hace falta.
+ var tam=86, ls;
+ do{x.font="700 "+tam+"px "+SERIF; ls=lineas(x,m[0],AN); if(ls.length<=2) break; tam-=6;}while(tam>44);
+ x.fillStyle="#f2eae0"; ls.slice(0,2).forEach(function(l){y+=tam*1.12; x.fillText(l,P,y);});
+ x.fillStyle="#c3b6a2"; x.font="400 38px "+SANS; y+=58; x.fillText(provDe(R.i),P,y);
+ y+=50; x.fillStyle="#3a3122"; x.fillRect(P,y,AN,2);
+ if(e){
+   var nt=e[2], cifra=nt===0?"0":(nt<1?"<1":nt.toFixed(1).replace(".",","));
+   x.font="700 170px "+SERIF; x.fillStyle=col; y+=190; x.fillText(cifra,P,y);
+   var cw=x.measureText(cifra).width;
+   x.font="600 40px "+SANS; x.fillStyle="#f2eae0";
+   var et=nt===1?["noche tropical","al año"]:["noches tropicales","al año"];
+   x.fillText(et[0],P+cw+34,y-62); x.fillText(et[1],P+cw+34,y-12);
+   x.font="400 30px "+SANS; x.fillStyle="#c3b6a2"; y+=56;
+   x.fillText("Media de junio a agosto, veranos 2017–2026 (mínima > 20 °C)",P,y);
+   y+=48; x.fillStyle="#9a8d79";
+   lineas(x,"Estación de AEMET: "+e[0]+" · "+e[1]+" m · a "+km(m[7])+" km del pueblo · confianza "+CONF[m[9]],AN)
+     .slice(0,2).forEach(function(l,k){ if(k) y+=42; x.fillText(l,P,y); });
+ } else {
+   x.font="400 36px "+SANS; x.fillStyle="#c3b6a2"; y+=40;
+   lineas(x,"Ninguna estación de AEMET está a menos de "+D.niveles[2][1]+" km y "+D.niveles[2][2]+" m de desnivel. Preferimos no dar un dato que no es de este pueblo.",AN)
+     .forEach(function(l){y+=50; x.fillText(l,P,y);});
+ }
+ var rc=refCentro();
+ if(rc&&y<H-330){
+   y+=84; x.font="600 32px "+SANS; x.fillStyle="#f2eae0";
+   lineas(x,"Refugio más cercano: "+rc.m[0]+" ("+rc.prov+"), a "+km(rc.d)+" km",AN).slice(0,2)
+     .forEach(function(l,k){ if(k) y+=44; x.fillText(l,P,y); });
+ }
+ x.fillStyle="#3a3122"; x.fillRect(P,H-210,AN,2);
+ x.font="700 44px "+SERIF; x.fillStyle="#ee9769"; x.fillText("nochetropical.es",P,H-138);
+ x.fillStyle="#9a8d79";
+ var pie="Mira el tuyo: nochetropical.es/refugios-climaticos-naturales-cerca-de-mi";
+ ajusta(x,pie,"400",27,18,AN,SANS); x.fillText(pie,P,H-92);
+ x.font="400 27px "+SANS;
+ x.fillText("Datos: AEMET OpenData · cálculo de nochetropical.es",P,H-54);
+ return c;
+}
+function imagenResultado(boton,texto){
+ var c=dibujaResultado(), nombre="refugio-climatico-"+D.m[R.i][0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".png";
+ c.toBlob(function(blob){
+   if(!blob) return;
+   if(compartePorHoja()){
+     var f=new File([blob],nombre,{type:"image/png"});
+     if(navigator.canShare({files:[f]})){ navigator.share({files:[f],text:texto}).catch(function(){}); return; }
+   }
+   var u=URL.createObjectURL(blob),a=document.createElement("a");
+   a.href=u;a.download=nombre;document.body.appendChild(a);a.click();a.remove();
+   setTimeout(function(){URL.revokeObjectURL(u);},4000);
+   var t=boton.textContent; boton.textContent="Imagen descargada"; setTimeout(function(){boton.textContent=t;},1800);
+ },"image/png");
 }
 // Del punto del visitante al municipio cuyo centro tiene más cerca. Fuera de
 // España, o en el mar, no se inventa un pueblo: se dice y se ofrece el

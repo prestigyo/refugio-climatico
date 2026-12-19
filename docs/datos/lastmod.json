@@ -4,16 +4,16 @@
 "h": "379800535fc4c679"
 },
 "a-coruna": {
-"f": "2026-12-18",
-"h": "84bb668a681e2aa1"
+"f": "2026-12-19",
+"h": "4183c4ded8356fa0"
 },
 "albacete": {
 "f": "2026-12-18",
 "h": "5a04bd5f2a864268"
 },
 "alicante": {
-"f": "2026-12-18",
-"h": "69d8f3d27ea58308"
+"f": "2026-12-19",
+"h": "7f1b965ab217a686"
 },
 "almeria": {
 "f": "2026-12-18",
@@ -28,8 +28,8 @@
 "h": "536829398d163812"
 },
 "asturias": {
-"f": "2026-12-18",
-"h": "2584990d4fbe9bd1"
+"f": "2026-12-19",
+"h": "2ef5d6b6458c8853"
 },
 "aumento-noches-tropicales-espana": {
 "f": "2026-10-19",
@@ -48,12 +48,12 @@
 "h": "0ff8854201488d6d"
 },
 "barcelona": {
-"f": "2026-12-18",
-"h": "298df372d332a9ed"
+"f": "2026-12-19",
+"h": "05350a18e3fa0059"
 },
 "bizkaia": {
-"f": "2026-12-18",
-"h": "c27b0eb9ccf8c286"
+"f": "2026-12-19",
+"h": "b2fb58e8ff6c5cea"
 },
 "burgos": {
 "f": "2026-12-18",
@@ -64,12 +64,12 @@
 "h": "0a8a485a3048e875"
 },
 "cadiz": {
-"f": "2026-12-18",
-"h": "94b502c6ee6b8ccc"
+"f": "2026-12-19",
+"h": "1d10ffe154d4f3ba"
 },
 "cantabria": {
-"f": "2026-12-18",
-"h": "542ad44a100db22a"
+"f": "2026-12-19",
+"h": "86dc18d9a3805450"
 },
 "castellon": {
 "f": "2026-12-18",
@@ -920,8 +920,8 @@
 "h": "3733374dd3fb3070"
 },
 "en/climate-in-your-town": {
-"f": "2026-11-02",
-"h": "2063626f36a4a917"
+"f": "2026-12-19",
+"h": "f216b5e7c9cb5470"
 },
 "en/coolest-towns-spain": {
 "f": "2026-12-02",
@@ -932,8 +932,8 @@
 "h": "4b8882a653712f4c"
 },
 "en/frost-free-towns-spain": {
-"f": "2026-12-07",
-"h": "4b9539d94bdb40fb"
+"f": "2026-12-19",
+"h": "f8c053043c6d8c3f"
 },
 "en/mild-winter": {
 "f": "2026-12-07",
@@ -1208,8 +1208,8 @@
 "h": "699e1fe77d7e0c0d"
 },
 "en/spains-mildest-winters": {
-"f": "2026-12-07",
-"h": "d6c4795014bdcf4f"
+"f": "2026-12-19",
+"h": "dfb557fe62ce55a5"
 },
 "en/summer-trend": {
 "f": "2026-11-01",
@@ -1240,12 +1240,12 @@
 "h": "47a9d35cd13e1e10"
 },
 "girona": {
-"f": "2026-12-18",
-"h": "4e4582254f76fb1e"
+"f": "2026-12-19",
+"h": "8159cbed6ae456c1"
 },
 "granada": {
-"f": "2026-12-18",
-"h": "bb055cbeba6a5155"
+"f": "2026-12-19",
+"h": "4213294e4228dbbe"
 },
 "guadalajara": {
 "f": "2026-12-17",
@@ -1392,16 +1392,16 @@
 "h": "adf11dde90acdcc9"
 },
 "huelva": {
-"f": "2026-12-18",
-"h": "1bfe2080f0c80ffc"
+"f": "2026-12-19",
+"h": "00c49af9e834c821"
 },
 "huesca": {
 "f": "2026-12-18",
 "h": "1debbf388f5e9077"
 },
 "illes-balears": {
-"f": "2026-12-18",
-"h": "2b2fc6550a8198a7"
+"f": "2026-12-19",
+"h": "86491f581bd813db"
 },
 "jaen": {
 "f": "2026-12-17",
@@ -1460,220 +1460,220 @@
 "h": "788d185d6ed36ccc"
 },
 "municipios-sin-heladas": {
-"f": "2026-12-07",
-"h": "e65bcab54fcfd0cc"
+"f": "2026-12-19",
+"h": "2222c254dabdac25"
 },
 "municipios-sin-heladas/a-coruna": {
-"f": "2026-12-07",
-"h": "add28be5708aaaf5"
+"f": "2026-12-19",
+"h": "f6a06f37bc2af32e"
 },
 "municipios-sin-heladas/albacete": {
-"f": "2026-12-07",
-"h": "4d39653a30689913"
+"f": "2026-12-19",
+"h": "6f1152686690a5c1"
 },
 "municipios-sin-heladas/alicante": {
-"f": "2026-12-07",
-"h": "13e576e311ad5a01"
+"f": "2026-12-19",
+"h": "2665b48a4ad70cff"
 },
 "municipios-sin-heladas/almeria": {
-"f": "2026-12-07",
-"h": "450a704b2bd94ffa"
+"f": "2026-12-19",
+"h": "4874689bff97630b"
 },
 "municipios-sin-heladas/araba-alava": {
-"f": "2026-12-07",
-"h": "7eb84bdce96bc5f0"
+"f": "2026-12-19",
+"h": "c7cd7c372a9b026a"
 },
 "municipios-sin-heladas/asturias": {
-"f": "2026-12-07",
-"h": "c8ee5205e11ac6ba"
+"f": "2026-12-19",
+"h": "f830a396cfa1a333"
 },
 "municipios-sin-heladas/avila": {
-"f": "2026-12-07",
-"h": "60402f7f0a16fded"
+"f": "2026-12-19",
+"h": "761158217013b0d5"
 },
 "municipios-sin-heladas/badajoz": {
-"f": "2026-12-07",
-"h": "1ad039cda26fb30c"
+"f": "2026-12-19",
+"h": "a6945dc282385397"
 },
 "municipios-sin-heladas/barcelona": {
-"f": "2026-12-07",
-"h": "fa59f1e83178ce32"
+"f": "2026-12-19",
+"h": "8439fd49aa7d6eb6"
 },
 "municipios-sin-heladas/bizkaia": {
-"f": "2026-12-07",
-"h": "287157afc7aa8d7a"
+"f": "2026-12-19",
+"h": "bfa4ae423e43f55b"
 },
 "municipios-sin-heladas/burgos": {
-"f": "2026-12-07",
-"h": "4fd0e47b2a633b7d"
+"f": "2026-12-19",
+"h": "5ea636e074ad2d34"
 },
 "municipios-sin-heladas/caceres": {
-"f": "2026-12-07",
-"h": "774ab31a980b41d1"
+"f": "2026-12-19",
+"h": "2bf591051aee24ac"
 },
 "municipios-sin-heladas/cadiz": {
-"f": "2026-12-07",
-"h": "d872996785d5b445"
+"f": "2026-12-19",
+"h": "c6cb723732a36166"
 },
 "municipios-sin-heladas/cantabria": {
-"f": "2026-12-07",
-"h": "c29864fcdf6d8eab"
+"f": "2026-12-19",
+"h": "f12a0a497b43f7a9"
 },
 "municipios-sin-heladas/castellon": {
-"f": "2026-12-07",
-"h": "6b3e4ba07fcbd3a6"
+"f": "2026-12-19",
+"h": "7fcc41ca54b1b520"
 },
 "municipios-sin-heladas/ceuta": {
-"f": "2026-12-07",
-"h": "33bbda7c9adb7189"
+"f": "2026-12-19",
+"h": "e5be323d492e9290"
 },
 "municipios-sin-heladas/ciudad-real": {
-"f": "2026-12-07",
-"h": "4107163114977096"
+"f": "2026-12-19",
+"h": "f59df22f40aebf14"
 },
 "municipios-sin-heladas/cordoba": {
-"f": "2026-12-07",
-"h": "2a1f0b9c94ad6bfe"
+"f": "2026-12-19",
+"h": "c0d89d6aa87b05a7"
 },
 "municipios-sin-heladas/cuenca": {
-"f": "2026-12-07",
-"h": "c5b06902f0bf3984"
+"f": "2026-12-19",
+"h": "eb6849f7ba73ae80"
 },
 "municipios-sin-heladas/gipuzkoa": {
-"f": "2026-12-07",
-"h": "b2258ceba55b06d5"
+"f": "2026-12-19",
+"h": "c5d2cde789d96616"
 },
 "municipios-sin-heladas/girona": {
-"f": "2026-12-07",
-"h": "a867e1523103d889"
+"f": "2026-12-19",
+"h": "32240f6da405dfb3"
 },
 "municipios-sin-heladas/granada": {
-"f": "2026-12-07",
-"h": "6baa116024aec593"
+"f": "2026-12-19",
+"h": "98cbf028c2169787"
 },
 "municipios-sin-heladas/guadalajara": {
-"f": "2026-12-07",
-"h": "33c07dfec7a89201"
+"f": "2026-12-19",
+"h": "2f74bf412601073f"
 },
 "municipios-sin-heladas/huelva": {
-"f": "2026-12-07",
-"h": "17df5f132e9af307"
+"f": "2026-12-19",
+"h": "4faa9f72668731ed"
 },
 "municipios-sin-heladas/huesca": {
-"f": "2026-12-07",
-"h": "754e35b467767555"
+"f": "2026-12-19",
+"h": "3a21b63d0e196d92"
 },
 "municipios-sin-heladas/illes-balears": {
-"f": "2026-12-07",
-"h": "c68ec983c2aa75bd"
+"f": "2026-12-19",
+"h": "0b0cf899221df2b6"
 },
 "municipios-sin-heladas/jaen": {
-"f": "2026-12-07",
-"h": "0f2a1c5911d89f9a"
+"f": "2026-12-19",
+"h": "da78b14bd8e8585a"
 },
 "municipios-sin-heladas/la-rioja": {
-"f": "2026-12-07",
-"h": "b779c4b31ba34f45"
+"f": "2026-12-19",
+"h": "71333f17f61d83e0"
 },
 "municipios-sin-heladas/las-palmas": {
-"f": "2026-12-07",
-"h": "978c503aeae39bce"
+"f": "2026-12-19",
+"h": "ab3e09be170ea64a"
 },
 "municipios-sin-heladas/leon": {
-"f": "2026-12-07",
-"h": "6dad8a3758c040f6"
+"f": "2026-12-19",
+"h": "1a1a37e9148d6277"
 },
 "municipios-sin-heladas/lleida": {
-"f": "2026-12-07",
-"h": "10d1659f122e1b47"
+"f": "2026-12-19",
+"h": "c1021c1f61b6c86d"
 },
 "municipios-sin-heladas/lugo": {
-"f": "2026-12-07",
-"h": "85222388a024945d"
+"f": "2026-12-19",
+"h": "b0cc7990f78e6ad5"
 },
 "municipios-sin-heladas/madrid": {
-"f": "2026-12-07",
-"h": "7360c69a6cdd0125"
+"f": "2026-12-19",
+"h": "f0a7d436c28ee099"
 },
 "municipios-sin-heladas/malaga": {
-"f": "2026-12-07",
-"h": "ef7211479794b783"
+"f": "2026-12-19",
+"h": "72cd78951fc0afdc"
 },
 "municipios-sin-heladas/melilla": {
-"f": "2026-12-07",
-"h": "d19f0ecc26e0f672"
+"f": "2026-12-19",
+"h": "352889bd88ba0ad9"
 },
 "municipios-sin-heladas/murcia": {
-"f": "2026-12-07",
-"h": "0ec564b7e5bb93ad"
+"f": "2026-12-19",
+"h": "0fe8be8a86bd4891"
 },
 "municipios-sin-heladas/navarra": {
-"f": "2026-12-07",
-"h": "ef51899ba0baa9fa"
+"f": "2026-12-19",
+"h": "9224bcad6d461229"
 },
 "municipios-sin-heladas/ourense": {
-"f": "2026-12-07",
-"h": "967045633e6b6e3c"
+"f": "2026-12-19",
+"h": "a24326a0c581cd25"
 },
 "municipios-sin-heladas/palencia": {
-"f": "2026-12-07",
-"h": "18b7bd8d08825efc"
+"f": "2026-12-19",
+"h": "583f17080ef8eed5"
 },
 "municipios-sin-heladas/pontevedra": {
-"f": "2026-12-07",
-"h": "8f3d4feabeed2681"
+"f": "2026-12-19",
+"h": "672b2ec41838ec2d"
 },
 "municipios-sin-heladas/salamanca": {
-"f": "2026-12-07",
-"h": "9e5210df66ed6c1a"
+"f": "2026-12-19",
+"h": "4c1c6f0a3001589e"
 },
 "municipios-sin-heladas/santa-cruz-de-tenerife": {
-"f": "2026-12-07",
-"h": "6d3eab670f94cfe6"
+"f": "2026-12-19",
+"h": "98abbea9b0f483a1"
 },
 "municipios-sin-heladas/segovia": {
-"f": "2026-12-07",
-"h": "2603bfec74aeeb68"
+"f": "2026-12-19",
+"h": "a359ca8a8ca9863d"
 },
 "municipios-sin-heladas/sevilla": {
-"f": "2026-12-07",
-"h": "dd77d5a4f76fdb3a"
+"f": "2026-12-19",
+"h": "0cbff9364f8001eb"
 },
 "municipios-sin-heladas/soria": {
-"f": "2026-12-07",
-"h": "121f54777a63fc7a"
+"f": "2026-12-19",
+"h": "d66aff0338ed7a00"
 },
 "municipios-sin-heladas/tarragona": {
-"f": "2026-12-07",
-"h": "3667e85eaf52b108"
+"f": "2026-12-19",
+"h": "894eb7ad64c56455"
 },
 "municipios-sin-heladas/teruel": {
-"f": "2026-12-07",
-"h": "edf19e9f00a6e025"
+"f": "2026-12-19",
+"h": "379aa9a1970e2a7a"
 },
 "municipios-sin-heladas/toledo": {
-"f": "2026-12-07",
-"h": "4ca0a0720685b13c"
+"f": "2026-12-19",
+"h": "93cc4d769e8fed82"
 },
 "municipios-sin-heladas/valencia": {
-"f": "2026-12-07",
-"h": "cd1531da8a02f880"
+"f": "2026-12-19",
+"h": "a6af6b445d2c99c0"
 },
 "municipios-sin-heladas/valladolid": {
-"f": "2026-12-07",
-"h": "c9acef22a6f8f358"
+"f": "2026-12-19",
+"h": "ec20a9ba735c3206"
 },
 "municipios-sin-heladas/zamora": {
-"f": "2026-12-07",
-"h": "d5601bdf58fb6e6e"
+"f": "2026-12-19",
+"h": "3dac3a71a5aa1973"
 },
 "municipios-sin-heladas/zaragoza": {
-"f": "2026-12-07",
-"h": "488924ec079f9a09"
+"f": "2026-12-19",
+"h": "b8234d0fffbfa6ad"
 },
 "murcia": {
-"f": "2026-12-18",
-"h": "916111be36b7f1e9"
+"f": "2026-12-19",
+"h": "b6470f137c7ae2d9"
 },
 "navarra": {
 "f": "2026-12-18",
@@ -1708,8 +1708,8 @@
 "h": "3aeddfc896d16c31"
 },
 "pontevedra": {
-"f": "2026-12-18",
-"h": "9676fdc59e866dd7"
+"f": "2026-12-19",
+"h": "cac29e1857db8b64"
 },
 "prensa": {
 "f": "2026-10-19",
@@ -1724,8 +1724,8 @@
 "h": "a08628bb0fb6de5d"
 },
 "refugios-climaticos-naturales-cerca-de-mi": {
-"f": "2026-12-02",
-"h": "8197eb2e370c72a1"
+"f": "2026-12-19",
+"h": "8632368274f466b9"
 },
 "refugios-y-espana-vaciada": {
 "f": "2026-11-01",
@@ -1744,8 +1744,8 @@
 "h": "c25a6945580eacd5"
 },
 "sevilla": {
-"f": "2026-12-18",
-"h": "6082c6bead9ac24f"
+"f": "2026-12-19",
+"h": "1da5832d3352e0c9"
 },
 "sobre-el-proyecto": {
 "f": "2026-11-01",
@@ -1756,8 +1756,8 @@
 "h": "95e4b5264f9825e5"
 },
 "tarragona": {
-"f": "2026-12-18",
-"h": "efe07de51c687e88"
+"f": "2026-12-19",
+"h": "07a3e2aa4a5fc3b6"
 },
 "teruel": {
 "f": "2026-12-18",
@@ -1780,8 +1780,8 @@
 "h": "a401fcdc643b7ef7"
 },
 "valencia": {
-"f": "2026-12-18",
-"h": "6f3593dd2622d688"
+"f": "2026-12-19",
+"h": "5431bb103fefcd1f"
 },
 "valladolid": {
 "f": "2026-12-18",

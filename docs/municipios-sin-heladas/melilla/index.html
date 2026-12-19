@@ -55,6 +55,30 @@
  .field select:focus{outline:2px solid var(--brand);outline-offset:1px}
  .field::after{content:"";position:absolute;right:16px;top:50%;width:9px;height:9px;border-right:2.5px solid var(--brand);border-bottom:2.5px solid var(--brand);transform:translateY(-70%) rotate(45deg);pointer-events:none}
  .msg{font-size:15px;color:var(--ink);margin:26px 0 0;font-weight:600}
+ .lbl{display:block;font:600 15px/1.3 var(--font-b);color:var(--ink);margin:0 0 10px}
+ .busca{position:relative}
+ .busca input{width:100%;background:#2c2216;border:1.5px solid #5f5138;border-radius:11px;color:var(--ink);font-size:16px;padding:14px 15px;font-family:var(--font-b)}
+ .busca input::placeholder{color:var(--muted2)}
+ .busca input:hover{border-color:#7d6a49}
+ .busca input:focus{outline:2px solid var(--brand);outline-offset:1px}
+ .sug{position:absolute;left:0;right:0;top:100%;margin:6px 0 0;padding:6px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);z-index:5;max-height:330px;overflow-y:auto}
+ .sug li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:15px}
+ .sug li span{color:var(--muted2);font-size:13px;text-align:right}
+ .sug li[aria-selected="true"],.sug li:hover{background:rgba(238,151,105,.16)}
+ .sug li.nada{cursor:default;color:var(--muted)}
+ .mres{margin:26px 0 0;scroll-margin-top:84px}
+ .mres:empty{display:none}
+ .verd{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--muted2);border-radius:14px;padding:18px 20px}
+ .verd.si,.verd.prob{border-left-color:var(--c-ref)}
+ .verd.casi{border-left-color:#d6b25e}
+ .verd.no{border-left-color:var(--brand)}
+ .verd .vk{font:600 12px/1 var(--font-b);letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);margin:0 0 10px}
+ .verd h2{font-family:var(--font-d);font-weight:700;font-size:clamp(21px,3vw,27px);line-height:1.2;margin:0 0 10px;text-wrap:balance}
+ .verd p{margin:0 0 8px;color:var(--muted);font-size:15px}
+ .verd p:last-child{margin-bottom:0}
+ .verd p b{color:var(--ink)}
+ .verd .aviso{font-size:13.5px;color:var(--muted2)}
+ .mrsub{font:600 15px/1.35 var(--font-b);color:var(--ink);margin:22px 0 0}
  .refs{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
  .ref{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
  .ref.first{border-color:var(--c-ref)}

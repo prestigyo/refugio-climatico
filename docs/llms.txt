@@ -80,7 +80,7 @@ Cómo leer las cifras del sitio sin equivocarse:
 
 ## Herramientas
 
-- [Refugios climáticos cerca de ti: el más próximo](https://nochetropical.es/refugios-climaticos-naturales-cerca-de-mi/): Los pueblos sin noches tropicales más cercanos a ti, con la distancia y la ruta para llegar. Diez veranos de datos de AEMET.
+- [Refugios climáticos cerca de ti: el más próximo](https://nochetropical.es/refugios-climaticos-naturales-cerca-de-mi/): Escribe tu municipio: te decimos si es un refugio climático natural y, si no, a cuántos km tienes el más cercano, con la ruta. Diez veranos de datos de AEMET.
 - [Evolución de las noches tropicales por estación](https://nochetropical.es/evolucion-noches-tropicales/): La serie de los 10 veranos de cada una de las 741 estaciones de AEMET, con el margen de la tendencia donde se distingue del ruido. Sin previsiones: en 507 de las 741 la subida no es distinguible.
 - [Pueblos sin heladas en España](https://nochetropical.es/municipios-sin-heladas/): Municipios cuya estación de AEMET no registró heladas, invierno a invierno (noviembre–marzo). Calculadora por grados y población. Datos AEMET e IGN.
 - [El Confortómetro: cómo se siente el clima en España](https://nochetropical.es/confortometro/): Votos anónimos, de helador a insoportable, contrastados con AEMET. Cuenta cómo se siente tu zona ahora: de día, de noche, todo el año.

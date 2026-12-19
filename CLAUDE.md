@@ -682,7 +682,13 @@ Los outputs se commitean automáticamente (los workflows tienen permiso de escri
     «refugio más cercano» de Sevilla). Un pueblo por estación en la lista.
   - Se busca en la **misma tierra** (`tierra_de()`): ninguna isla, ni Ceuta ni Melilla,
     tiene un pueblo refugio, y en línea recta Menorca mandaba a Mallorca por el mar.
-  «Usar mi ubicación» sigue listando **estaciones**, como antes.
+  **«Usar mi ubicación» hace lo mismo** desde el 2026-12-19: toma el municipio cuyo centro
+  está más cerca (si hay alguno a menos de 25 km; si no, lo dice) y mide distancias y
+  rutas desde la posición del visitante, que no se escribe en la URL. La vieja lista de
+  cinco estaciones solo sale si no se puede cargar `municipios.json`. **Para probarlo con
+  Playwright hace falta un contexto nuevo por ubicación**: la página acepta una posición
+  de hasta 5 minutos (`maximumAge`, a propósito), así que el navegador reutiliza la
+  anterior y todas las pruebas devuelven el primer sitio.
 - **La regla de emparejamiento pueblo→estación daba prioridad al desnivel sobre la
   distancia dentro de un mismo nivel de confianza**, y eso elegía mal en las ciudades:
   Madrid sale con Pozuelo de Alarcón (10,7 km, 14,2 noches) y no con Retiro (1,5 km,

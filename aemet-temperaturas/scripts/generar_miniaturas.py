@@ -561,10 +561,12 @@ PAGINAS_EN = [
     # el JSON, pero la página no lo dice en ninguna parte: cuenta invierno a
     # invierno y su cifra es otra. Quien pulsaba desde el buscador aterrizaba en
     # un número que no estaba. Lo cazó cifra_en_su_pagina().
-    dict(slug="en/frost-free-towns-spain", metrica="invierno", cifra="845",
-         l1="Spanish towns saw no frost at all", l2="in the winter of 2025/26",
-         pie="of the 4,113 towns measured · AEMET & IGN",
-         fuente="lo afirma la propia página («the reference station of 845 towns»)"),
+    # Cifra calculada, no tecleada: decía «845» y los datos regenerados dan otra.
+    *([dict(slug="en/frost-free-towns-spain", metrica="invierno", cifra=f"{_sh[0]}",
+            l1="Spanish towns saw no frost at all", l2=f"in the winter of {_sh[2]}",
+            pie=f"of the {_sh[1]:,} towns measured · AEMET & IGN",
+            fuente=f"lo afirma la propia página («the reference station of {_sh[0]} towns»)")]
+      if (_sh := g.resumen_sin_heladas()) else []),
     dict(slug="en/winter-in-spain-long-stay", metrica="invierno", cifra="90",
          l1="days in a row with no day warm enough", l2="to sit outside, on the mainland",
          pie="8 days in the Canaries · median of 806 AEMET stations",

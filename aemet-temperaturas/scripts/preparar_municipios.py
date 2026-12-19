@@ -54,6 +54,15 @@ SALIDA_INVIERNO = DATOS / "municipios_sin_heladas.json"
 POBLACION_MINIMA = 500
 NIVELES = (("alta", 15.0, 100), ("media", 25.0, 200), ("orientativa", 35.0, 300))
 RADIO_MAX_KM = NIVELES[-1][1]
+# Dentro de un mismo nivel, gana la estación de menor «coste» = km + desnivel
+# en metros × KM_POR_METRO: 100 m de desnivel pesan como 10 km. Antes ganaba
+# siempre la de menor desnivel, y en las ciudades elegía mal: Madrid salía con
+# Pozuelo de Alarcón (10,7 km, 14,2 noches tropicales) y no con Retiro (1,5 km,
+# 48,5) por 2 m de diferencia; Leganés, Málaga y Palma, igual. Mandar solo la
+# distancia lo arreglaba pero rompía otros: San Sebastián se iba al embalse de
+# Añarbe, 159 m más arriba. Con este peso aciertan todos esos casos; el cambio,
+# medido el 2026-12-19, movió el 12 % de los emparejamientos.
+KM_POR_METRO = 0.1
 UMBRALES = list(range(-4, 21))          # grados enteros: tmin <= umbral
 MESES_INVIERNO = {"11", "12", "01", "02", "03"}
 COBERTURA_MINIMA = 0.90
@@ -159,8 +168,8 @@ def nivel(d: float, dz: float) -> int | None:
 def emparejar(m: dict, candidatas: list) -> tuple | None:
     """La estación que representa a un municipio, o None si ninguna vale.
 
-    Gana el mejor nivel de confianza; dentro del nivel, el menor desnivel, y
-    después la menor distancia. Devuelve (nivel, estación, km, desnivel), con
+    Gana el mejor nivel de confianza; dentro del nivel, el menor coste
+    km + desnivel × KM_POR_METRO (ver arriba), y a igual coste la más cercana. Devuelve (nivel, estación, km, desnivel), con
     el desnivel como altitud de la estación menos la del municipio. Es LA regla
     del proyecto: la usan la página de heladas, la inglesa por pueblo y la
     calculadora de refugios de generar_calculadora.py, para que un pueblo no
@@ -178,7 +187,7 @@ def emparejar(m: dict, candidatas: list) -> tuple | None:
         n = nivel(d, dz)
         if n is None:
             continue
-        clave = (n, abs(dz), d)
+        clave = (n, d + abs(dz) * KM_POR_METRO, d)
         if mejor is None or clave < mejor[0]:
             mejor = (clave, e, d, dz)
     if mejor is None:
@@ -245,7 +254,16 @@ def main() -> int:
          "municipios": [{c: x[c] for c in campos_cruce} for x in cruce]},
         ensure_ascii=False, indent=1), encoding="utf-8")
 
-    usadas = sorted({x["estacion"] for x in cruce})
+    # Además de las de los municipios, las que una página nombra por sí misma
+    # (/en/spains-mildest-winters/ fija «Málaga Airport», «Madrid · Cuatro
+    # Vientos»…): si ningún municipio las usa, su serie se perdía y la página
+    # entera se omitía. La lista sale de la tabla de la propia página.
+    fijas = {fila[3] for fila in getattr(g, "INVIERNOS_SUAVES_EN", []) if fila[3]}
+    fijas |= set(getattr(g, "ESTACIONES_INVIERNO_EXTRA", ()))
+    sin_serie = sorted(fijas - set(serie))
+    if sin_serie:
+        print(f"AVISO: estaciones fijadas por una página sin {INVIERNOS_MINIMOS} inviernos completos: {sin_serie}")
+    usadas = sorted(({x["estacion"] for x in cruce} | fijas) & set(serie))
     info = {e["id"]: e for e in estaciones}
     SALIDA_INVIERNO.write_text(json.dumps(
         {"generado": hoy, "fuentes": FUENTES,

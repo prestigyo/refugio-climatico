@@ -14142,21 +14142,29 @@ def construir_pagina_en_pueblos(estaciones: list, site: str) -> str:
 # calculadora de invierno (municipios_sin_heladas.json, nov–mar, invierno a
 # invierno). Ninguna cifra va tecleada: todas salen de la serie de la estación, y
 # las frases que comparan ciudades solo se escriben si el dato las sostiene.
-# Las ciudades con municipio usan SU estación de referencia de la calculadora;
-# Madrid va por estación porque Retiro no está en la serie de invierno.
+# Cada ciudad va con su estación FIJADA aquí, la que el texto nombra («Málaga
+# Airport», «Alicante-Elche Airport»). Antes salía de la estación de referencia
+# del municipio en la calculadora de heladas, y cuando esa regla cambió
+# (2026-12-19: distancia + desnivel) Málaga y Alicante pasaron a la estación
+# urbana mientras el texto seguía diciendo «Airport»: cifras de una estación
+# con el nombre de otra. El municipio se queda solo para el dato de verano de
+# València. Madrid va por dos estaciones nombradas, Cuatro Vientos y Barajas.
 INVIERNOS_SUAVES_EN = [
-    # (clave, rótulo, municipio IGN o None, estación si no hay municipio)
-    ("tf", "Santa Cruz de Tenerife", "Santa Cruz de Tenerife", None),
-    ("lp", "Las Palmas de Gran Canaria", "Las Palmas de Gran Canaria", None),
-    ("al", "Almería", "Almería", None),
-    ("ma", "Málaga", "Málaga", None),
-    ("va", "Valencia", "València", None),
-    ("ali", "Alicante", "Alacant/Alicante", None),
-    ("mu", "Murcia", "Murcia", None),
+    # (clave, rótulo, municipio IGN o None, estación)
+    ("tf", "Santa Cruz de Tenerife", "Santa Cruz de Tenerife", "C449C"),
+    ("lp", "Las Palmas de Gran Canaria", "Las Palmas de Gran Canaria", "C659M"),
+    ("al", "Almería", "Almería", "6325O"),
+    ("ma", "Málaga", "Málaga", "6155A"),
+    ("va", "Valencia", "València", "8416Y"),
+    ("ali", "Alicante", "Alacant/Alicante", "8019"),
+    ("mu", "Murcia", "Murcia", "7178I"),
     ("m4", "Madrid · Cuatro Vientos", None, "3196"),
     ("mb", "Madrid · Airport (Barajas)", None, "3129"),
 ]
 _COSTA_EN = ["tf", "lp", "al", "ma", "va", "ali"]
+# Otras estaciones de invierno que se piden por indicativo y no por municipio.
+# preparar_municipios.py guarda su serie aunque ningún municipio las use.
+ESTACIONES_INVIERNO_EXTRA = ("8414A",)     # Valencia Aeropuerto
 
 
 def construir_pagina_en_inviernos_suaves(site: str) -> str | None:
@@ -14186,13 +14194,13 @@ def construir_pagina_en_inviernos_suaves(site: str) -> str | None:
     c: dict = {}
     for clave, rotulo, municipio, eid in INVIERNOS_SUAVES_EN:
         m = mun.get(municipio) if municipio else None
-        e = est(m["estacion"] if m else eid)
+        e = est(eid or (m["estacion"] if m else None))
         if not e:
             print(f"   spains-mildest-winters: sin datos de {rotulo}; se omite la página")
             return None
         e.update(rotulo=rotulo, mun=m)
         c[clave] = e
-    vaero = est("8414A")
+    vaero = est(ESTACIONES_INVIERNO_EXTRA[0])
     madrid = mun.get("Madrid")
     mad_ref = est(madrid["estacion"]) if madrid else None
 

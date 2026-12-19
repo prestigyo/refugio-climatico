@@ -683,15 +683,24 @@ Los outputs se commitean automáticamente (los workflows tienen permiso de escri
   - Se busca en la **misma tierra** (`tierra_de()`): ninguna isla, ni Ceuta ni Melilla,
     tiene un pueblo refugio, y en línea recta Menorca mandaba a Mallorca por el mar.
   «Usar mi ubicación» sigue listando **estaciones**, como antes.
-- **La regla de emparejamiento pueblo→estación da prioridad al desnivel sobre la
-  distancia dentro de un mismo nivel de confianza**, y eso elige mal en las ciudades:
+- **La regla de emparejamiento pueblo→estación daba prioridad al desnivel sobre la
+  distancia dentro de un mismo nivel de confianza**, y eso elegía mal en las ciudades:
   Madrid sale con Pozuelo de Alarcón (10,7 km, 14,2 noches) y no con Retiro (1,5 km,
   48,5); Leganés, Móstoles y Palma igual. Mandar solo la distancia lo arregla pero rompe
   otros (San Sebastián se iría a Añarbe, 159 m más arriba). Medido el 2026-12-19: un coste
   **`d + |desnivel|/10`** (100 m ≈ 10 km) acierta en todos esos casos y cambia el 12 % de
-  los emparejamientos y 290 veredictos. **Pendiente de decidir**; afecta también a la
-  página de heladas y a la inglesa por pueblo (en cuanto se vuelva a correr
-  `preparar_municipios.py`).
+  los emparejamientos y 290 veredictos. **Aplicado el 2026-12-19** (`KM_POR_METRO = 0.1`
+  en `preparar_municipios.py`) y regenerados `municipios_estaciones.json` y
+  `municipios_sin_heladas.json`: 534 de los 4.113 municipios cambiaron de estación, y
+  además 374 actualizaron sus noches tropicales, porque el fichero era del 14 de
+  septiembre. **Lo que destapó**: `/en/spains-mildest-winters/` sacaba la estación de
+  cada ciudad del municipio, pero su texto nombra «Málaga Airport» y «Alicante-Elche
+  Airport»; con la regla nueva habría publicado cifras de la estación urbana con el
+  nombre del aeropuerto. Ahora fija sus estaciones en `INVIERNOS_SUAVES_EN`, y
+  `preparar_municipios.py` guarda la serie de esas estaciones (y de
+  `ESTACIONES_INVIERNO_EXTRA`) aunque ningún municipio las use: sin eso, la página
+  entera se omitía. **Regla**: una página que NOMBRA una estación la fija por
+  indicativo; solo las que hablan de «tu pueblo» van por el emparejamiento.
 - **Hay tres arreglos de la elisión catalana** («Castell d'Aro»): `nombre_legible()` en
   el parte, `elisiones()` en la calculadora y ninguno en `titular()`, que es donde debería
   estar.

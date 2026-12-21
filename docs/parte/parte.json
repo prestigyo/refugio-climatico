@@ -1,14 +1,14 @@
 {
  "fecha": "2026-12-21",
- "total": 846,
+ "total": 847,
  "tropicales": 0,
  "ecuatoriales": 0,
  "modo": "invierno",
- "heladas": 62,
- "titular": "heló en 62 estaciones",
- "templadas_fecha": 49,
- "frias_fecha": 7,
- "con_referencia": 776,
+ "heladas": 75,
+ "titular": "heló en 75 estaciones",
+ "templadas_fecha": 44,
+ "frias_fecha": 17,
+ "con_referencia": 777,
  "referencia": [
   2017,
   2025
@@ -16,7 +16,7 @@
  "peor": {
   "id": "C929I",
   "nombre": "El Hierro/Aeropuerto",
-  "min": 19.6,
+  "min": 19.5,
   "prov": "Santa Cruz de Tenerife"
  },
  "mejor": {
@@ -29,25 +29,7 @@
   {
    "id": "C929I",
    "nombre": "El Hierro/Aeropuerto",
-   "min": 19.6,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C939T",
-   "nombre": "Sabinosa-Balneario",
-   "min": 19.3,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C659M",
-   "nombre": "Las Palmas de Gc. Plaza de la Feria",
-   "min": 19.2,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C129V",
-   "nombre": "Fuencaliente-Salinas",
-   "min": 19.1,
+   "min": 19.5,
    "prov": "Santa Cruz de Tenerife"
   },
   {
@@ -57,21 +39,39 @@
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C449F",
-   "nombre": "Anaga-Col. Rep. Argentina",
+   "id": "C659M",
+   "nombre": "Las Palmas de Gc. Plaza de la Feria",
    "min": 19.1,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C129V",
+   "nombre": "Fuencaliente-Salinas",
+   "min": 19.0,
    "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C649R",
    "nombre": "Telde-Melenara",
-   "min": 19.1,
+   "min": 19.0,
    "prov": "Las Palmas"
+  },
+  {
+   "id": "C939T",
+   "nombre": "Sabinosa-Balneario",
+   "min": 19.0,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C449F",
+   "nombre": "Anaga-Col. Rep. Argentina",
+   "min": 18.9,
+   "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C139E",
    "nombre": "La Palma/Aeropuerto",
-   "min": 18.9,
+   "min": 18.8,
    "prov": "Santa Cruz de Tenerife"
   },
   {
@@ -121,7 +121,7 @@
   {
    "id": "9839V",
    "nombre": "Cerler Cogulla",
-   "min": -7.1,
+   "min": -7.2,
    "prov": "Huesca"
   },
   {

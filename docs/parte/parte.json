@@ -1,14 +1,14 @@
 {
  "fecha": "2026-12-22",
- "total": 848,
+ "total": 849,
  "tropicales": 0,
  "ecuatoriales": 0,
  "modo": "invierno",
  "heladas": 39,
  "titular": "heló en 39 estaciones",
- "templadas_fecha": 79,
+ "templadas_fecha": 77,
  "frias_fecha": 4,
- "con_referencia": 781,
+ "con_referencia": 782,
  "referencia": [
   2017,
   2025
@@ -51,16 +51,16 @@
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C449F",
-   "nombre": "Anaga-Col. Rep. Argentina",
-   "min": 18.7,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
    "id": "C659M",
    "nombre": "Las Palmas de Gc. Plaza de la Feria",
    "min": 18.7,
    "prov": "Las Palmas"
+  },
+  {
+   "id": "C449F",
+   "nombre": "Anaga-Col. Rep. Argentina",
+   "min": 18.6,
+   "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C619Y",

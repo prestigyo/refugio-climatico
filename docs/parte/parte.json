@@ -1,14 +1,14 @@
 {
  "fecha": "2026-12-22",
- "total": 845,
+ "total": 848,
  "tropicales": 0,
  "ecuatoriales": 0,
  "modo": "invierno",
- "heladas": 35,
- "titular": "heló en 35 estaciones",
- "templadas_fecha": 99,
- "frias_fecha": 1,
- "con_referencia": 779,
+ "heladas": 39,
+ "titular": "heló en 39 estaciones",
+ "templadas_fecha": 79,
+ "frias_fecha": 4,
+ "con_referencia": 781,
  "referencia": [
   2017,
   2025
@@ -39,20 +39,8 @@
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C449F",
-   "nombre": "Anaga-Col. Rep. Argentina",
-   "min": 18.9,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
    "id": "C649R",
    "nombre": "Telde-Melenara",
-   "min": 18.9,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C659M",
-   "nombre": "Las Palmas de Gc. Plaza de la Feria",
    "min": 18.8,
    "prov": "Las Palmas"
   },
@@ -63,27 +51,39 @@
    "prov": "Santa Cruz de Tenerife"
   },
   {
+   "id": "C449F",
+   "nombre": "Anaga-Col. Rep. Argentina",
+   "min": 18.7,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C659M",
+   "nombre": "Las Palmas de Gc. Plaza de la Feria",
+   "min": 18.7,
+   "prov": "Las Palmas"
+  },
+  {
    "id": "C619Y",
    "nombre": "La Aldea de San Nicolás",
-   "min": 18.7,
+   "min": 18.4,
    "prov": "Las Palmas"
   },
   {
    "id": "C649I",
    "nombre": "Las Palmas de Gran Canaria/Gando",
-   "min": 18.7,
+   "min": 18.3,
    "prov": "Las Palmas"
   },
   {
-   "id": "C129V",
-   "nombre": "Fuencaliente-Salinas",
-   "min": 18.6,
+   "id": "C939T",
+   "nombre": "Sabinosa-Balneario",
+   "min": 18.3,
    "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C239N",
    "nombre": "Tuineje-Puerto Gran Tarajal",
-   "min": 18.4,
+   "min": 18.2,
    "prov": "Las Palmas"
   }
  ],
@@ -103,26 +103,26 @@
   {
    "id": "9988B",
    "nombre": "Cap de Vaquèira",
-   "min": -7.2,
+   "min": -7.9,
    "prov": "Lleida"
+  },
+  {
+   "id": "9839V",
+   "nombre": "Cerler Cogulla",
+   "min": -7.5,
+   "prov": "Huesca"
+  },
+  {
+   "id": "9195C",
+   "nombre": "Astún - la Raca",
+   "min": -7.2,
+   "prov": "Huesca"
   },
   {
    "id": "9677",
    "nombre": "Port Aine l'Orri",
    "min": -7.0,
    "prov": "Lleida"
-  },
-  {
-   "id": "9195C",
-   "nombre": "Astún - la Raca",
-   "min": -6.5,
-   "prov": "Huesca"
-  },
-  {
-   "id": "9839V",
-   "nombre": "Cerler Cogulla",
-   "min": -6.4,
-   "prov": "Huesca"
   },
   {
    "id": "6299I",
@@ -137,15 +137,15 @@
    "prov": "Granada"
   },
   {
-   "id": "1167G",
-   "nombre": "Mirador del Cable Parque Nacional Picos de Europa",
-   "min": -3.8,
-   "prov": "Cantabria"
-  },
-  {
    "id": "9451F",
    "nombre": "Panticosa Petrosos",
-   "min": -3.8,
+   "min": -4.6,
+   "prov": "Huesca"
+  },
+  {
+   "id": "9814I",
+   "nombre": "Torla-Ordesa el Cebollar",
+   "min": -4.5,
    "prov": "Huesca"
   }
  ]

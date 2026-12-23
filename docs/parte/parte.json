@@ -1,37 +1,31 @@
 {
  "fecha": "2026-12-23",
- "total": 849,
+ "total": 851,
  "tropicales": 0,
  "ecuatoriales": 0,
  "modo": "invierno",
- "heladas": 82,
- "titular": "heló en 82 estaciones",
- "templadas_fecha": 48,
- "frias_fecha": 18,
- "con_referencia": 782,
+ "heladas": 100,
+ "titular": "heló en 100 estaciones",
+ "templadas_fecha": 36,
+ "frias_fecha": 21,
+ "con_referencia": 784,
  "referencia": [
   2017,
   2025
  ],
  "peor": {
-  "id": "C449F",
-  "nombre": "Anaga-Col. Rep. Argentina",
-  "min": 19.0,
+  "id": "C329Z",
+  "nombre": "San Sebastián de la Gomera",
+  "min": 18.8,
   "prov": "Santa Cruz de Tenerife"
  },
  "mejor": {
   "id": "9988B",
   "nombre": "Cap de Vaquèira",
-  "min": -10.7,
+  "min": -11.0,
   "prov": "Lleida"
  },
  "top_calor": [
-  {
-   "id": "C449F",
-   "nombre": "Anaga-Col. Rep. Argentina",
-   "min": 19.0,
-   "prov": "Santa Cruz de Tenerife"
-  },
   {
    "id": "C329Z",
    "nombre": "San Sebastián de la Gomera",
@@ -45,16 +39,16 @@
    "prov": "Las Palmas"
   },
   {
-   "id": "C939T",
-   "nombre": "Sabinosa-Balneario",
-   "min": 18.7,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
    "id": "C239N",
    "nombre": "Tuineje-Puerto Gran Tarajal",
    "min": 18.5,
    "prov": "Las Palmas"
+  },
+  {
+   "id": "C449F",
+   "nombre": "Anaga-Col. Rep. Argentina",
+   "min": 18.4,
+   "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C019V",
@@ -81,6 +75,12 @@
    "prov": "Las Palmas"
   },
   {
+   "id": "C939T",
+   "nombre": "Sabinosa-Balneario",
+   "min": 18.1,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
    "id": "C029O",
    "nombre": "Lanzarote/Aeropuerto",
    "min": 18.0,
@@ -91,7 +91,7 @@
   {
    "id": "9988B",
    "nombre": "Cap de Vaquèira",
-   "min": -10.7,
+   "min": -11.0,
    "prov": "Lleida"
   },
   {
@@ -119,16 +119,16 @@
    "prov": "Huesca"
   },
   {
+   "id": "9590D",
+   "nombre": "Cap de Rec",
+   "min": -8.0,
+   "prov": "Lleida"
+  },
+  {
    "id": "5516D",
    "nombre": "Sierra Nevada - Radiotelescopio",
    "min": -7.7,
    "prov": "Granada"
-  },
-  {
-   "id": "9590D",
-   "nombre": "Cap de Rec",
-   "min": -7.5,
-   "prov": "Lleida"
   },
   {
    "id": "9814I",
@@ -145,7 +145,7 @@
   {
    "id": "9990X",
    "nombre": "Arties",
-   "min": -5.9,
+   "min": -6.1,
    "prov": "Lleida"
   }
  ]

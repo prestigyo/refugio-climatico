@@ -1,14 +1,14 @@
 {
- "fecha": "2026-12-23",
- "total": 851,
- "tropicales": 0,
+ "fecha": "2026-12-24",
+ "total": 849,
+ "tropicales": 3,
  "ecuatoriales": 0,
  "modo": "invierno",
- "heladas": 103,
- "titular": "heló en 103 estaciones",
- "templadas_fecha": 36,
- "frias_fecha": 22,
- "con_referencia": 784,
+ "heladas": 126,
+ "titular": "heló en 126 estaciones",
+ "templadas_fecha": 57,
+ "frias_fecha": 17,
+ "con_referencia": 782,
  "referencia": [
   2017,
   2025
@@ -16,137 +16,137 @@
  "peor": {
   "id": "C329Z",
   "nombre": "San Sebastián de la Gomera",
-  "min": 18.8,
+  "min": 20.4,
   "prov": "Santa Cruz de Tenerife"
  },
  "mejor": {
-  "id": "9988B",
-  "nombre": "Cap de Vaquèira",
-  "min": -11.0,
-  "prov": "Lleida"
+  "id": "6299I",
+  "nombre": "Laguna Seca Parque Nacional Sierra Nevada",
+  "min": -6.1,
+  "prov": "Granada"
  },
  "top_calor": [
   {
    "id": "C329Z",
    "nombre": "San Sebastián de la Gomera",
-   "min": 18.8,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C229J",
-   "nombre": "Pájara-Puerto Morro Jable",
-   "min": 18.7,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C239N",
-   "nombre": "Tuineje-Puerto Gran Tarajal",
-   "min": 18.5,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C449F",
-   "nombre": "Anaga-Col. Rep. Argentina",
-   "min": 18.4,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C019V",
-   "nombre": "Yaiza-Playa Blanca",
-   "min": 18.3,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C129V",
-   "nombre": "Fuencaliente-Salinas",
-   "min": 18.3,
+   "min": 20.4,
    "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C929I",
    "nombre": "El Hierro/Aeropuerto",
-   "min": 18.3,
+   "min": 20.4,
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C249I",
-   "nombre": "Fuerteventura/Aeropuerto",
-   "min": 18.2,
+   "id": "C129V",
+   "nombre": "Fuencaliente-Salinas",
+   "min": 20.0,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C449F",
+   "nombre": "Anaga-Col. Rep. Argentina",
+   "min": 19.9,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C649R",
+   "nombre": "Telde-Melenara",
+   "min": 19.9,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C659M",
+   "nombre": "Las Palmas de Gc. Plaza de la Feria",
+   "min": 19.9,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C619X",
+   "nombre": "Agaete-Casco",
+   "min": 19.8,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C629Q",
+   "nombre": "Mogan (Puerto Rico)",
+   "min": 19.7,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C649I",
+   "nombre": "Las Palmas de Gran Canaria/Gando",
+   "min": 19.7,
    "prov": "Las Palmas"
   },
   {
    "id": "C939T",
    "nombre": "Sabinosa-Balneario",
-   "min": 18.1,
+   "min": 19.7,
    "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C029O",
-   "nombre": "Lanzarote/Aeropuerto",
-   "min": 18.0,
-   "prov": "Las Palmas"
   }
  ],
  "top_fresco": [
   {
+   "id": "6299I",
+   "nombre": "Laguna Seca Parque Nacional Sierra Nevada",
+   "min": -6.1,
+   "prov": "Granada"
+  },
+  {
    "id": "9988B",
-   "nombre": "Cap de Vaquèira",
-   "min": -11.0,
+   "nombre": "Cap de Vaqueira",
+   "min": -6.0,
    "prov": "Lleida"
   },
   {
    "id": "9677",
    "nombre": "Port Aine l'Orri",
-   "min": -10.3,
+   "min": -5.3,
    "prov": "Lleida"
+  },
+  {
+   "id": "3319D",
+   "nombre": "Puerto el Pico",
+   "min": -4.8,
+   "prov": "Ávila"
   },
   {
    "id": "5511",
    "nombre": "Pradollano Parque Nacional Sierra Nevada",
-   "min": -9.6,
+   "min": -4.3,
    "prov": "Granada"
   },
   {
-   "id": "9839V",
-   "nombre": "Cerler Cogulla",
-   "min": -9.4,
-   "prov": "Huesca"
+   "id": "7067Y",
+   "nombre": "Cañadas del Nerpio",
+   "min": -4.3,
+   "prov": "Albacete"
   },
   {
    "id": "9195C",
    "nombre": "Astún - la Raca",
-   "min": -8.7,
+   "min": -3.9,
    "prov": "Huesca"
   },
   {
-   "id": "9590D",
-   "nombre": "Cap de Rec",
-   "min": -8.0,
-   "prov": "Lleida"
-  },
-  {
-   "id": "5516D",
-   "nombre": "Sierra Nevada - Radiotelescopio",
-   "min": -7.7,
-   "prov": "Granada"
-  },
-  {
-   "id": "9814I",
-   "nombre": "Torla-Ordesa el Cebollar",
-   "min": -7.0,
-   "prov": "Huesca"
-  },
-  {
-   "id": "9585",
-   "nombre": "La Molina",
-   "min": -6.4,
-   "prov": "Girona"
+   "id": "2243A",
+   "nombre": "Aguilar de Campoo",
+   "min": -3.7,
+   "prov": "Palencia"
   },
   {
    "id": "9990X",
    "nombre": "Arties",
-   "min": -6.1,
+   "min": -3.7,
    "prov": "Lleida"
+  },
+  {
+   "id": "5047E",
+   "nombre": "Baza Cruz Roja",
+   "min": -3.6,
+   "prov": "Granada"
   }
  ]
 }

@@ -1,14 +1,14 @@
 {
  "fecha": "2026-12-24",
- "total": 850,
+ "total": 851,
  "tropicales": 3,
  "ecuatoriales": 0,
  "modo": "invierno",
- "heladas": 166,
- "titular": "heló en 166 estaciones",
+ "heladas": 169,
+ "titular": "heló en 169 estaciones",
  "templadas_fecha": 48,
  "frias_fecha": 28,
- "con_referencia": 783,
+ "con_referencia": 784,
  "referencia": [
   2017,
   2025

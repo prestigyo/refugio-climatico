@@ -1,14 +1,14 @@
 {
  "fecha": "2026-12-24",
- "total": 849,
+ "total": 850,
  "tropicales": 3,
  "ecuatoriales": 0,
  "modo": "invierno",
- "heladas": 126,
- "titular": "heló en 126 estaciones",
- "templadas_fecha": 57,
- "frias_fecha": 17,
- "con_referencia": 782,
+ "heladas": 166,
+ "titular": "heló en 166 estaciones",
+ "templadas_fecha": 48,
+ "frias_fecha": 28,
+ "con_referencia": 783,
  "referencia": [
   2017,
   2025
@@ -51,32 +51,20 @@
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C649R",
-   "nombre": "Telde-Melenara",
-   "min": 19.9,
-   "prov": "Las Palmas"
-  },
-  {
    "id": "C659M",
    "nombre": "Las Palmas de Gc. Plaza de la Feria",
-   "min": 19.9,
+   "min": 19.8,
    "prov": "Las Palmas"
   },
   {
    "id": "C619X",
    "nombre": "Agaete-Casco",
-   "min": 19.8,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C629Q",
-   "nombre": "Mogan (Puerto Rico)",
    "min": 19.7,
    "prov": "Las Palmas"
   },
   {
-   "id": "C649I",
-   "nombre": "Las Palmas de Gran Canaria/Gando",
+   "id": "C649R",
+   "nombre": "Telde-Melenara",
    "min": 19.7,
    "prov": "Las Palmas"
   },
@@ -85,6 +73,18 @@
    "nombre": "Sabinosa-Balneario",
    "min": 19.7,
    "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C649I",
+   "nombre": "Las Palmas de Gran Canaria/Gando",
+   "min": 19.4,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C239N",
+   "nombre": "Tuineje-Puerto Gran Tarajal",
+   "min": 19.3,
+   "prov": "Las Palmas"
   }
  ],
  "top_fresco": [
@@ -101,16 +101,28 @@
    "prov": "Lleida"
   },
   {
+   "id": "3319D",
+   "nombre": "Puerto el Pico",
+   "min": -5.7,
+   "prov": "Ávila"
+  },
+  {
    "id": "9677",
    "nombre": "Port Aine l'Orri",
    "min": -5.3,
    "prov": "Lleida"
   },
   {
-   "id": "3319D",
-   "nombre": "Puerto el Pico",
-   "min": -4.8,
-   "prov": "Ávila"
+   "id": "7067Y",
+   "nombre": "Cañadas del Nerpio",
+   "min": -4.9,
+   "prov": "Albacete"
+  },
+  {
+   "id": "2243A",
+   "nombre": "Aguilar de Campoo",
+   "min": -4.7,
+   "prov": "Palencia"
   },
   {
    "id": "5511",
@@ -119,34 +131,22 @@
    "prov": "Granada"
   },
   {
-   "id": "7067Y",
-   "nombre": "Cañadas del Nerpio",
-   "min": -4.3,
+   "id": "4096Y",
+   "nombre": "Munera San Bartolomé (Automática)",
+   "min": -4.0,
    "prov": "Albacete"
+  },
+  {
+   "id": "2828Y",
+   "nombre": "Barco de Avila",
+   "min": -3.9,
+   "prov": "Ávila"
   },
   {
    "id": "9195C",
    "nombre": "Astún - la Raca",
    "min": -3.9,
    "prov": "Huesca"
-  },
-  {
-   "id": "2243A",
-   "nombre": "Aguilar de Campoo",
-   "min": -3.7,
-   "prov": "Palencia"
-  },
-  {
-   "id": "9990X",
-   "nombre": "Arties",
-   "min": -3.7,
-   "prov": "Lleida"
-  },
-  {
-   "id": "5047E",
-   "nombre": "Baza Cruz Roja",
-   "min": -3.6,
-   "prov": "Granada"
   }
  ]
 }

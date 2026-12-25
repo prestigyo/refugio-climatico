@@ -1,54 +1,36 @@
 {
  "fecha": "2026-12-25",
- "total": 848,
- "tropicales": 5,
+ "total": 850,
+ "tropicales": 3,
  "ecuatoriales": 0,
  "modo": "invierno",
- "heladas": 172,
- "titular": "heló en 172 estaciones",
- "templadas_fecha": 80,
- "frias_fecha": 25,
- "con_referencia": 782,
+ "heladas": 207,
+ "titular": "heló en 207 estaciones",
+ "templadas_fecha": 72,
+ "frias_fecha": 49,
+ "con_referencia": 784,
  "referencia": [
   2017,
   2025
  ],
  "peor": {
-  "id": "C629Q",
-  "nombre": "Mogan (Puerto Rico)",
-  "min": 20.4,
-  "prov": "Las Palmas"
+  "id": "C329Z",
+  "nombre": "San Sebastián de la Gomera",
+  "min": 20.3,
+  "prov": "Santa Cruz de Tenerife"
  },
  "mejor": {
   "id": "2775X",
   "nombre": "Villardeciervos",
-  "min": -6.1,
+  "min": -7.1,
   "prov": "Zamora"
  },
  "top_calor": [
-  {
-   "id": "C629Q",
-   "nombre": "Mogan (Puerto Rico)",
-   "min": 20.4,
-   "prov": "Las Palmas"
-  },
   {
    "id": "C329Z",
    "nombre": "San Sebastián de la Gomera",
    "min": 20.3,
    "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C629X",
-   "nombre": "Puerto de Mogán",
-   "min": 20.3,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C019V",
-   "nombre": "Yaiza-Playa Blanca",
-   "min": 20.1,
-   "prov": "Las Palmas"
   },
   {
    "id": "C129V",
@@ -57,8 +39,14 @@
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C229J",
-   "nombre": "Pájara-Puerto Morro Jable",
+   "id": "C629X",
+   "nombre": "Puerto de Mogán",
+   "min": 20.0,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C629Q",
+   "nombre": "Mogan (Puerto Rico)",
    "min": 19.9,
    "prov": "Las Palmas"
   },
@@ -69,21 +57,33 @@
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C239N",
-   "nombre": "Tuineje-Puerto Gran Tarajal",
-   "min": 19.7,
-   "prov": "Las Palmas"
-  },
-  {
    "id": "C689E",
    "nombre": "Maspalomas",
    "min": 19.7,
    "prov": "Las Palmas"
   },
   {
+   "id": "C019V",
+   "nombre": "Yaiza-Playa Blanca",
+   "min": 19.5,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C229J",
+   "nombre": "Pájara-Puerto Morro Jable",
+   "min": 19.5,
+   "prov": "Las Palmas"
+  },
+  {
    "id": "C639M",
    "nombre": "San Bartolome Tirajana-C.Insular Turismo",
-   "min": 19.6,
+   "min": 19.4,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C239N",
+   "nombre": "Tuineje-Puerto Gran Tarajal",
+   "min": 19.2,
    "prov": "Las Palmas"
   }
  ],
@@ -91,62 +91,62 @@
   {
    "id": "2775X",
    "nombre": "Villardeciervos",
-   "min": -6.1,
+   "min": -7.1,
    "prov": "Zamora"
+  },
+  {
+   "id": "2192C",
+   "nombre": "Cuéllar",
+   "min": -6.6,
+   "prov": "Segovia"
   },
   {
    "id": "2766E",
    "nombre": "El Puente (Casa Forestal)",
-   "min": -5.8,
+   "min": -6.4,
    "prov": "Zamora"
   },
   {
    "id": "3319D",
    "nombre": "Puerto el Pico",
-   "min": -5.4,
+   "min": -5.5,
    "prov": "Ávila"
   },
   {
-   "id": "2192C",
-   "nombre": "Cuéllar",
-   "min": -4.7,
-   "prov": "Segovia"
+   "id": "2243A",
+   "nombre": "Aguilar de Campoo",
+   "min": -5.2,
+   "prov": "Palencia"
   },
   {
    "id": "2626Y",
    "nombre": "Sahechores-Helipuerto",
-   "min": -4.5,
+   "min": -5.2,
    "prov": "León"
   },
   {
    "id": "9001D",
    "nombre": "Nestares",
-   "min": -4.5,
+   "min": -4.9,
    "prov": "Cantabria"
-  },
-  {
-   "id": "3013",
-   "nombre": "Molina de Aragón",
-   "min": -4.4,
-   "prov": "Guadalajara"
   },
   {
    "id": "9016X",
    "nombre": "Cubillo de Ebro",
-   "min": -4.4,
+   "min": -4.8,
    "prov": "Cantabria"
   },
   {
-   "id": "2243A",
-   "nombre": "Aguilar de Campoo",
-   "min": -4.3,
+   "id": "2276B",
+   "nombre": "Villaeles de Valdavia",
+   "min": -4.6,
    "prov": "Palencia"
   },
   {
-   "id": "3130C",
-   "nombre": "Sigüenza",
-   "min": -4.2,
-   "prov": "Guadalajara"
+   "id": "2742R",
+   "nombre": "Bustillo del Páramo-las Matillas",
+   "min": -4.6,
+   "prov": "León"
   }
  ]
 }

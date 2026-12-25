@@ -4,10 +4,10 @@
  "tropicales": 3,
  "ecuatoriales": 0,
  "modo": "invierno",
- "heladas": 207,
- "titular": "heló en 207 estaciones",
+ "heladas": 211,
+ "titular": "heló en 211 estaciones",
  "templadas_fecha": 72,
- "frias_fecha": 49,
+ "frias_fecha": 50,
  "con_referencia": 784,
  "referencia": [
   2017,
@@ -81,10 +81,10 @@
    "prov": "Las Palmas"
   },
   {
-   "id": "C239N",
-   "nombre": "Tuineje-Puerto Gran Tarajal",
+   "id": "C939T",
+   "nombre": "Sabinosa-Balneario",
    "min": 19.2,
-   "prov": "Las Palmas"
+   "prov": "Santa Cruz de Tenerife"
   }
  ],
  "top_fresco": [
@@ -131,21 +131,21 @@
    "prov": "Cantabria"
   },
   {
+   "id": "2135A",
+   "nombre": "Fresno de Cantiespino",
+   "min": -4.8,
+   "prov": "Segovia"
+  },
+  {
    "id": "9016X",
    "nombre": "Cubillo de Ebro",
    "min": -4.8,
    "prov": "Cantabria"
   },
   {
-   "id": "2276B",
-   "nombre": "Villaeles de Valdavia",
-   "min": -4.6,
-   "prov": "Palencia"
-  },
-  {
    "id": "2742R",
    "nombre": "Bustillo del Páramo-las Matillas",
-   "min": -4.6,
+   "min": -4.7,
    "prov": "León"
   }
  ]

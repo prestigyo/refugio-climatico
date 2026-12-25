@@ -1,152 +1,152 @@
 {
- "fecha": "2026-12-24",
- "total": 851,
- "tropicales": 3,
+ "fecha": "2026-12-25",
+ "total": 848,
+ "tropicales": 5,
  "ecuatoriales": 0,
  "modo": "invierno",
- "heladas": 169,
- "titular": "heló en 169 estaciones",
- "templadas_fecha": 48,
- "frias_fecha": 28,
- "con_referencia": 784,
+ "heladas": 172,
+ "titular": "heló en 172 estaciones",
+ "templadas_fecha": 80,
+ "frias_fecha": 25,
+ "con_referencia": 782,
  "referencia": [
   2017,
   2025
  ],
  "peor": {
-  "id": "C329Z",
-  "nombre": "San Sebastián de la Gomera",
+  "id": "C629Q",
+  "nombre": "Mogan (Puerto Rico)",
   "min": 20.4,
-  "prov": "Santa Cruz de Tenerife"
+  "prov": "Las Palmas"
  },
  "mejor": {
-  "id": "6299I",
-  "nombre": "Laguna Seca Parque Nacional Sierra Nevada",
+  "id": "2775X",
+  "nombre": "Villardeciervos",
   "min": -6.1,
-  "prov": "Granada"
+  "prov": "Zamora"
  },
  "top_calor": [
   {
+   "id": "C629Q",
+   "nombre": "Mogan (Puerto Rico)",
+   "min": 20.4,
+   "prov": "Las Palmas"
+  },
+  {
    "id": "C329Z",
    "nombre": "San Sebastián de la Gomera",
-   "min": 20.4,
+   "min": 20.3,
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C929I",
-   "nombre": "El Hierro/Aeropuerto",
-   "min": 20.4,
-   "prov": "Santa Cruz de Tenerife"
+   "id": "C629X",
+   "nombre": "Puerto de Mogán",
+   "min": 20.3,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C019V",
+   "nombre": "Yaiza-Playa Blanca",
+   "min": 20.1,
+   "prov": "Las Palmas"
   },
   {
    "id": "C129V",
    "nombre": "Fuencaliente-Salinas",
-   "min": 20.0,
+   "min": 20.1,
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C449F",
-   "nombre": "Anaga-Col. Rep. Argentina",
+   "id": "C229J",
+   "nombre": "Pájara-Puerto Morro Jable",
+   "min": 19.9,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C929I",
+   "nombre": "El Hierro/Aeropuerto",
    "min": 19.9,
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C659M",
-   "nombre": "Las Palmas de Gc. Plaza de la Feria",
-   "min": 19.8,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C619X",
-   "nombre": "Agaete-Casco",
-   "min": 19.7,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C649R",
-   "nombre": "Telde-Melenara",
-   "min": 19.7,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C939T",
-   "nombre": "Sabinosa-Balneario",
-   "min": 19.7,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C649I",
-   "nombre": "Las Palmas de Gran Canaria/Gando",
-   "min": 19.4,
-   "prov": "Las Palmas"
-  },
-  {
    "id": "C239N",
    "nombre": "Tuineje-Puerto Gran Tarajal",
-   "min": 19.3,
+   "min": 19.7,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C689E",
+   "nombre": "Maspalomas",
+   "min": 19.7,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C639M",
+   "nombre": "San Bartolome Tirajana-C.Insular Turismo",
+   "min": 19.6,
    "prov": "Las Palmas"
   }
  ],
  "top_fresco": [
   {
-   "id": "6299I",
-   "nombre": "Laguna Seca Parque Nacional Sierra Nevada",
+   "id": "2775X",
+   "nombre": "Villardeciervos",
    "min": -6.1,
-   "prov": "Granada"
+   "prov": "Zamora"
   },
   {
-   "id": "9988B",
-   "nombre": "Cap de Vaqueira",
-   "min": -6.0,
-   "prov": "Lleida"
+   "id": "2766E",
+   "nombre": "El Puente (Casa Forestal)",
+   "min": -5.8,
+   "prov": "Zamora"
   },
   {
    "id": "3319D",
    "nombre": "Puerto el Pico",
-   "min": -5.7,
+   "min": -5.4,
    "prov": "Ávila"
   },
   {
-   "id": "9677",
-   "nombre": "Port Aine l'Orri",
-   "min": -5.3,
-   "prov": "Lleida"
+   "id": "2192C",
+   "nombre": "Cuéllar",
+   "min": -4.7,
+   "prov": "Segovia"
   },
   {
-   "id": "7067Y",
-   "nombre": "Cañadas del Nerpio",
-   "min": -4.9,
-   "prov": "Albacete"
+   "id": "2626Y",
+   "nombre": "Sahechores-Helipuerto",
+   "min": -4.5,
+   "prov": "León"
+  },
+  {
+   "id": "9001D",
+   "nombre": "Nestares",
+   "min": -4.5,
+   "prov": "Cantabria"
+  },
+  {
+   "id": "3013",
+   "nombre": "Molina de Aragón",
+   "min": -4.4,
+   "prov": "Guadalajara"
+  },
+  {
+   "id": "9016X",
+   "nombre": "Cubillo de Ebro",
+   "min": -4.4,
+   "prov": "Cantabria"
   },
   {
    "id": "2243A",
    "nombre": "Aguilar de Campoo",
-   "min": -4.7,
+   "min": -4.3,
    "prov": "Palencia"
   },
   {
-   "id": "5511",
-   "nombre": "Pradollano Parque Nacional Sierra Nevada",
-   "min": -4.3,
-   "prov": "Granada"
-  },
-  {
-   "id": "4096Y",
-   "nombre": "Munera San Bartolomé (Automática)",
-   "min": -4.0,
-   "prov": "Albacete"
-  },
-  {
-   "id": "2828Y",
-   "nombre": "Barco de Avila",
-   "min": -3.9,
-   "prov": "Ávila"
-  },
-  {
-   "id": "9195C",
-   "nombre": "Astún - la Raca",
-   "min": -3.9,
-   "prov": "Huesca"
+   "id": "3130C",
+   "nombre": "Sigüenza",
+   "min": -4.2,
+   "prov": "Guadalajara"
   }
  ]
 }

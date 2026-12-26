@@ -1,152 +1,152 @@
 {
- "fecha": "2026-12-25",
- "total": 850,
- "tropicales": 3,
+ "fecha": "2026-12-26",
+ "total": 843,
+ "tropicales": 2,
  "ecuatoriales": 0,
  "modo": "invierno",
- "heladas": 211,
- "titular": "heló en 211 estaciones",
- "templadas_fecha": 72,
- "frias_fecha": 50,
- "con_referencia": 784,
+ "heladas": 155,
+ "titular": "heló en 155 estaciones",
+ "templadas_fecha": 125,
+ "frias_fecha": 28,
+ "con_referencia": 777,
  "referencia": [
   2017,
   2025
  ],
  "peor": {
-  "id": "C329Z",
-  "nombre": "San Sebastián de la Gomera",
-  "min": 20.3,
-  "prov": "Santa Cruz de Tenerife"
+  "id": "0421X",
+  "nombre": "Espolla Les Alberes",
+  "min": 21.4,
+  "prov": "Girona"
  },
  "mejor": {
-  "id": "2775X",
-  "nombre": "Villardeciervos",
-  "min": -7.1,
+  "id": "2766E",
+  "nombre": "El Puente (Casa Forestal)",
+  "min": -5.8,
   "prov": "Zamora"
  },
  "top_calor": [
   {
-   "id": "C329Z",
-   "nombre": "San Sebastián de la Gomera",
-   "min": 20.3,
-   "prov": "Santa Cruz de Tenerife"
+   "id": "0421X",
+   "nombre": "Espolla Les Alberes",
+   "min": 21.4,
+   "prov": "Girona"
   },
   {
-   "id": "C129V",
-   "nombre": "Fuencaliente-Salinas",
-   "min": 20.1,
-   "prov": "Santa Cruz de Tenerife"
+   "id": "0385X",
+   "nombre": "L'Estartit",
+   "min": 20.8,
+   "prov": "Girona"
   },
   {
    "id": "C629X",
    "nombre": "Puerto de Mogán",
-   "min": 20.0,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C629Q",
-   "nombre": "Mogan (Puerto Rico)",
-   "min": 19.9,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C929I",
-   "nombre": "El Hierro/Aeropuerto",
-   "min": 19.9,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C689E",
-   "nombre": "Maspalomas",
    "min": 19.7,
    "prov": "Las Palmas"
   },
   {
-   "id": "C019V",
-   "nombre": "Yaiza-Playa Blanca",
+   "id": "C129V",
+   "nombre": "Fuencaliente-Salinas",
+   "min": 19.6,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C629Q",
+   "nombre": "Mogan (Puerto Rico)",
    "min": 19.5,
    "prov": "Las Palmas"
   },
   {
-   "id": "C229J",
-   "nombre": "Pájara-Puerto Morro Jable",
-   "min": 19.5,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C639M",
-   "nombre": "San Bartolome Tirajana-C.Insular Turismo",
+   "id": "C689E",
+   "nombre": "Maspalomas",
    "min": 19.4,
    "prov": "Las Palmas"
   },
   {
    "id": "C239N",
    "nombre": "Tuineje-Puerto Gran Tarajal",
+   "min": 19.3,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C639M",
+   "nombre": "San Bartolome Tirajana-C.Insular Turismo",
+   "min": 19.3,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C929I",
+   "nombre": "El Hierro/Aeropuerto",
+   "min": 19.3,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C019V",
+   "nombre": "Yaiza-Playa Blanca",
    "min": 19.2,
    "prov": "Las Palmas"
   }
  ],
  "top_fresco": [
   {
-   "id": "2775X",
-   "nombre": "Villardeciervos",
-   "min": -7.1,
-   "prov": "Zamora"
-  },
-  {
-   "id": "2192C",
-   "nombre": "Cuéllar",
-   "min": -6.6,
-   "prov": "Segovia"
-  },
-  {
    "id": "2766E",
    "nombre": "El Puente (Casa Forestal)",
-   "min": -6.4,
+   "min": -5.8,
    "prov": "Zamora"
   },
   {
-   "id": "3319D",
-   "nombre": "Puerto el Pico",
-   "min": -5.5,
-   "prov": "Ávila"
-  },
-  {
-   "id": "2243A",
-   "nombre": "Aguilar de Campoo",
+   "id": "2966D",
+   "nombre": "Alcañices-Vivinera",
    "min": -5.2,
-   "prov": "Palencia"
+   "prov": "Zamora"
   },
   {
-   "id": "2626Y",
-   "nombre": "Sahechores-Helipuerto",
-   "min": -5.2,
-   "prov": "León"
+   "id": "2775X",
+   "nombre": "Villardeciervos",
+   "min": -5.1,
+   "prov": "Zamora"
   },
   {
-   "id": "9001D",
-   "nombre": "Nestares",
-   "min": -4.9,
-   "prov": "Cantabria"
+   "id": "3013",
+   "nombre": "Molina de Aragón",
+   "min": -4.7,
+   "prov": "Guadalajara"
   },
   {
-   "id": "2135A",
-   "nombre": "Fresno de Cantiespino",
-   "min": -4.8,
-   "prov": "Segovia"
+   "id": "2777K",
+   "nombre": "Santibañez de Vidriales",
+   "min": -4.5,
+   "prov": "Zamora"
+  },
+  {
+   "id": "2930Y",
+   "nombre": "Navasfrías",
+   "min": -4.3,
+   "prov": "Salamanca"
   },
   {
    "id": "9016X",
    "nombre": "Cubillo de Ebro",
-   "min": -4.8,
+   "min": -4.3,
    "prov": "Cantabria"
   },
   {
-   "id": "2742R",
-   "nombre": "Bustillo del Páramo-las Matillas",
-   "min": -4.7,
+   "id": "2664B",
+   "nombre": "Valencia de Don Juan",
+   "min": -4.2,
    "prov": "León"
+  },
+  {
+   "id": "3319D",
+   "nombre": "Puerto el Pico",
+   "min": -4.1,
+   "prov": "Ávila"
+  },
+  {
+   "id": "2192C",
+   "nombre": "Cuéllar",
+   "min": -4.0,
+   "prov": "Segovia"
   }
  ]
 }

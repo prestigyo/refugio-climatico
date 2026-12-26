@@ -1,14 +1,14 @@
 {
  "fecha": "2026-12-26",
- "total": 845,
+ "total": 846,
  "tropicales": 0,
  "ecuatoriales": 0,
  "modo": "invierno",
- "heladas": 184,
- "titular": "heló en 184 estaciones",
+ "heladas": 186,
+ "titular": "heló en 186 estaciones",
  "templadas_fecha": 110,
- "frias_fecha": 59,
- "con_referencia": 779,
+ "frias_fecha": 61,
+ "con_referencia": 780,
  "referencia": [
   2017,
   2025
@@ -89,6 +89,12 @@
  ],
  "top_fresco": [
   {
+   "id": "2192C",
+   "nombre": "Cuéllar",
+   "min": -6.3,
+   "prov": "Segovia"
+  },
+  {
    "id": "2766E",
    "nombre": "El Puente (Casa Forestal)",
    "min": -6.3,
@@ -101,15 +107,21 @@
    "prov": "Zamora"
   },
   {
-   "id": "2192C",
-   "nombre": "Cuéllar",
-   "min": -5.8,
-   "prov": "Segovia"
+   "id": "2926B",
+   "nombre": "Bañobárez",
+   "min": -5.9,
+   "prov": "Salamanca"
   },
   {
    "id": "2775X",
    "nombre": "Villardeciervos",
    "min": -5.4,
+   "prov": "Zamora"
+  },
+  {
+   "id": "2777K",
+   "nombre": "Santibañez de Vidriales",
+   "min": -5.3,
    "prov": "Zamora"
   },
   {
@@ -135,18 +147,6 @@
    "nombre": "Villablino",
    "min": -4.8,
    "prov": "León"
-  },
-  {
-   "id": "2885K",
-   "nombre": "Fresno de Sayago",
-   "min": -4.7,
-   "prov": "Zamora"
-  },
-  {
-   "id": "2456B",
-   "nombre": "Arevalo",
-   "min": -4.6,
-   "prov": "Ávila"
   }
  ]
 }

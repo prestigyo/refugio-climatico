@@ -1,152 +1,152 @@
 {
- "fecha": "2026-12-26",
- "total": 847,
+ "fecha": "2026-12-27",
+ "total": 841,
  "tropicales": 0,
  "ecuatoriales": 0,
  "modo": "invierno",
- "heladas": 186,
- "titular": "heló en 186 estaciones",
- "templadas_fecha": 110,
- "frias_fecha": 61,
- "con_referencia": 781,
+ "heladas": 149,
+ "titular": "heló en 149 estaciones",
+ "templadas_fecha": 62,
+ "frias_fecha": 10,
+ "con_referencia": 769,
  "referencia": [
   2017,
   2025
  ],
  "peor": {
-  "id": "C129V",
-  "nombre": "Fuencaliente-Salinas",
-  "min": 19.5,
+  "id": "C929I",
+  "nombre": "El Hierro/Aeropuerto",
+  "min": 19.6,
   "prov": "Santa Cruz de Tenerife"
  },
  "mejor": {
-  "id": "2766E",
-  "nombre": "El Puente (Casa Forestal)",
-  "min": -6.3,
-  "prov": "Zamora"
+  "id": "9257X",
+  "nombre": "Esteribar Embalse de Eugi",
+  "min": -6.9,
+  "prov": "Navarra"
  },
  "top_calor": [
   {
+   "id": "C929I",
+   "nombre": "El Hierro/Aeropuerto",
+   "min": 19.6,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
    "id": "C129V",
    "nombre": "Fuencaliente-Salinas",
-   "min": 19.5,
+   "min": 19.4,
    "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C449F",
+   "nombre": "Anaga-Col. Rep. Argentina",
+   "min": 19.2,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C449C",
+   "nombre": "Santa Cruz de Tenerife",
+   "min": 19.0,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C619X",
+   "nombre": "Agaete-Casco",
+   "min": 18.6,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C429I",
+   "nombre": "Tenerife/Sur",
+   "min": 18.4,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C249I",
+   "nombre": "Fuerteventura/Aeropuerto",
+   "min": 18.2,
+   "prov": "Las Palmas"
   },
   {
    "id": "C239N",
    "nombre": "Tuineje-Puerto Gran Tarajal",
-   "min": 19.3,
+   "min": 18.1,
    "prov": "Las Palmas"
   },
   {
-   "id": "C629Q",
-   "nombre": "Mogan (Puerto Rico)",
-   "min": 19.3,
+   "id": "C659M",
+   "nombre": "Las Palmas de Gc. Plaza de la Feria",
+   "min": 18.1,
    "prov": "Las Palmas"
   },
   {
-   "id": "C629X",
-   "nombre": "Puerto de Mogán",
-   "min": 19.3,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C929I",
-   "nombre": "El Hierro/Aeropuerto",
-   "min": 19.3,
+   "id": "C919K",
+   "nombre": "Tacorón-Lapillas-Tortuga",
+   "min": 18.0,
    "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C329Z",
-   "nombre": "San Sebastián de la Gomera",
-   "min": 19.2,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C689E",
-   "nombre": "Maspalomas",
-   "min": 19.2,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C019V",
-   "nombre": "Yaiza-Playa Blanca",
-   "min": 19.1,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C639M",
-   "nombre": "San Bartolome Tirajana-C.Insular Turismo",
-   "min": 19.1,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C229J",
-   "nombre": "Pájara-Puerto Morro Jable",
-   "min": 18.9,
-   "prov": "Las Palmas"
   }
  ],
  "top_fresco": [
   {
-   "id": "2192C",
-   "nombre": "Cuéllar",
-   "min": -6.3,
-   "prov": "Segovia"
-  },
-  {
-   "id": "2766E",
-   "nombre": "El Puente (Casa Forestal)",
-   "min": -6.3,
-   "prov": "Zamora"
-  },
-  {
-   "id": "2966D",
-   "nombre": "Alcañices-Vivinera",
-   "min": -6.0,
-   "prov": "Zamora"
-  },
-  {
-   "id": "2926B",
-   "nombre": "Bañobárez",
-   "min": -5.9,
-   "prov": "Salamanca"
-  },
-  {
-   "id": "2775X",
-   "nombre": "Villardeciervos",
-   "min": -5.4,
-   "prov": "Zamora"
-  },
-  {
-   "id": "2777K",
-   "nombre": "Santibañez de Vidriales",
-   "min": -5.3,
-   "prov": "Zamora"
-  },
-  {
-   "id": "9016X",
-   "nombre": "Cubillo de Ebro",
-   "min": -5.3,
-   "prov": "Cantabria"
-  },
-  {
-   "id": "2243A",
-   "nombre": "Aguilar de Campoo",
-   "min": -4.9,
-   "prov": "Palencia"
+   "id": "9257X",
+   "nombre": "Esteribar Embalse de Eugi",
+   "min": -6.9,
+   "prov": "Navarra"
   },
   {
    "id": "3013",
    "nombre": "Molina de Aragón",
-   "min": -4.9,
+   "min": -5.4,
    "prov": "Guadalajara"
   },
   {
-   "id": "1541B",
-   "nombre": "Villablino",
+   "id": "2298",
+   "nombre": "Palacios de la Sierra",
    "min": -4.8,
-   "prov": "León"
+   "prov": "Burgos"
+  },
+  {
+   "id": "3319D",
+   "nombre": "Puerto el Pico",
+   "min": -4.8,
+   "prov": "Ávila"
+  },
+  {
+   "id": "9988B",
+   "nombre": "Cap de Vaqueira",
+   "min": -4.4,
+   "prov": "Lleida"
+  },
+  {
+   "id": "9374X",
+   "nombre": "Santa Eulalia del Campo",
+   "min": -4.3,
+   "prov": "Teruel"
+  },
+  {
+   "id": "2084Y",
+   "nombre": "Ucero",
+   "min": -4.2,
+   "prov": "Soria"
+  },
+  {
+   "id": "9381I",
+   "nombre": "Calamocha",
+   "min": -3.9,
+   "prov": "Teruel"
+  },
+  {
+   "id": "9998X",
+   "nombre": "Bello",
+   "min": -3.9,
+   "prov": "Teruel"
+  },
+  {
+   "id": "2048A",
+   "nombre": "Morón de Almazán",
+   "min": -3.8,
+   "prov": "Soria"
   }
  ]
 }

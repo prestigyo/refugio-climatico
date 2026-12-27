@@ -1,14 +1,14 @@
 {
  "fecha": "2026-12-27",
- "total": 843,
+ "total": 845,
  "tropicales": 0,
  "ecuatoriales": 0,
  "modo": "invierno",
- "heladas": 171,
- "titular": "heló en 171 estaciones",
- "templadas_fecha": 48,
- "frias_fecha": 19,
- "con_referencia": 771,
+ "heladas": 173,
+ "titular": "heló en 173 estaciones",
+ "templadas_fecha": 46,
+ "frias_fecha": 20,
+ "con_referencia": 773,
  "referencia": [
   2017,
   2025
@@ -39,15 +39,15 @@
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C449F",
-   "nombre": "Anaga-Col. Rep. Argentina",
-   "min": 19.1,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
    "id": "C449C",
    "nombre": "Santa Cruz de Tenerife",
    "min": 19.0,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C449F",
+   "nombre": "Anaga-Col. Rep. Argentina",
+   "min": 18.7,
    "prov": "Santa Cruz de Tenerife"
   },
   {

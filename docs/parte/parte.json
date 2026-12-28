@@ -1,14 +1,14 @@
 {
  "fecha": "2026-12-28",
- "total": 844,
+ "total": 846,
  "tropicales": 0,
  "ecuatoriales": 0,
  "modo": "invierno",
- "heladas": 57,
- "titular": "heló en 57 estaciones",
+ "heladas": 58,
+ "titular": "heló en 58 estaciones",
  "templadas_fecha": 96,
  "frias_fecha": 2,
- "con_referencia": 772,
+ "con_referencia": 774,
  "referencia": [
   2017,
   2025
@@ -143,9 +143,9 @@
    "prov": "Albacete"
   },
   {
-   "id": "2777K",
-   "nombre": "Santibañez de Vidriales",
-   "min": -1.6,
+   "id": "2804F",
+   "nombre": "Villadepera",
+   "min": -1.8,
    "prov": "Zamora"
   }
  ]

@@ -1,14 +1,14 @@
 {
  "fecha": "2026-12-28",
- "total": 843,
+ "total": 844,
  "tropicales": 0,
  "ecuatoriales": 0,
  "modo": "invierno",
- "heladas": 49,
- "titular": "heló en 49 estaciones",
- "templadas_fecha": 104,
+ "heladas": 57,
+ "titular": "heló en 57 estaciones",
+ "templadas_fecha": 96,
  "frias_fecha": 2,
- "con_referencia": 771,
+ "con_referencia": 772,
  "referencia": [
   2017,
   2025
@@ -71,7 +71,7 @@
   {
    "id": "C639U",
    "nombre": "San Bartolome Tirajana (el Matorral)",
-   "min": 18.1,
+   "min": 18.0,
    "prov": "Las Palmas"
   },
   {
@@ -109,7 +109,7 @@
   {
    "id": "2766E",
    "nombre": "El Puente (Casa Forestal)",
-   "min": -3.2,
+   "min": -3.3,
    "prov": "Zamora"
   },
   {
@@ -119,34 +119,34 @@
    "prov": "Huesca"
   },
   {
+   "id": "2775X",
+   "nombre": "Villardeciervos",
+   "min": -2.4,
+   "prov": "Zamora"
+  },
+  {
    "id": "9839V",
    "nombre": "Cerler Cogulla",
    "min": -2.3,
    "prov": "Huesca"
   },
   {
-   "id": "2775X",
-   "nombre": "Villardeciervos",
-   "min": -2.1,
-   "prov": "Zamora"
+   "id": "4096Y",
+   "nombre": "Munera San Bartolomé (Automática)",
+   "min": -1.9,
+   "prov": "Albacete"
   },
   {
-   "id": "2804F",
-   "nombre": "Villadepera",
-   "min": -1.5,
-   "prov": "Zamora"
+   "id": "7067Y",
+   "nombre": "Cañadas del Nerpio",
+   "min": -1.9,
+   "prov": "Albacete"
   },
   {
-   "id": "2885K",
-   "nombre": "Fresno de Sayago",
-   "min": -1.5,
+   "id": "2777K",
+   "nombre": "Santibañez de Vidriales",
+   "min": -1.6,
    "prov": "Zamora"
-  },
-  {
-   "id": "2664B",
-   "nombre": "Valencia de Don Juan",
-   "min": -1.4,
-   "prov": "León"
   }
  ]
 }

@@ -1,14 +1,14 @@
 {
- "fecha": "2026-12-27",
- "total": 845,
+ "fecha": "2026-12-28",
+ "total": 843,
  "tropicales": 0,
  "ecuatoriales": 0,
  "modo": "invierno",
- "heladas": 174,
- "titular": "heló en 174 estaciones",
- "templadas_fecha": 46,
- "frias_fecha": 20,
- "con_referencia": 773,
+ "heladas": 49,
+ "titular": "heló en 49 estaciones",
+ "templadas_fecha": 104,
+ "frias_fecha": 2,
+ "con_referencia": 771,
  "referencia": [
   2017,
   2025
@@ -16,39 +16,39 @@
  "peor": {
   "id": "C929I",
   "nombre": "El Hierro/Aeropuerto",
-  "min": 19.6,
+  "min": 19.5,
   "prov": "Santa Cruz de Tenerife"
  },
  "mejor": {
   "id": "9257X",
   "nombre": "Esteribar Embalse de Eugi",
-  "min": -17.2,
+  "min": -15.5,
   "prov": "Navarra"
  },
  "top_calor": [
   {
    "id": "C929I",
    "nombre": "El Hierro/Aeropuerto",
-   "min": 19.6,
+   "min": 19.5,
    "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C129V",
    "nombre": "Fuencaliente-Salinas",
-   "min": 19.4,
+   "min": 19.2,
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C449C",
-   "nombre": "Santa Cruz de Tenerife",
-   "min": 19.0,
+   "id": "C329Z",
+   "nombre": "San Sebastián de la Gomera",
+   "min": 19.1,
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C449F",
-   "nombre": "Anaga-Col. Rep. Argentina",
-   "min": 18.7,
-   "prov": "Santa Cruz de Tenerife"
+   "id": "C659M",
+   "nombre": "Las Palmas de Gc. Plaza de la Feria",
+   "min": 19.1,
+   "prov": "Las Palmas"
   },
   {
    "id": "C619X",
@@ -57,96 +57,96 @@
    "prov": "Las Palmas"
   },
   {
-   "id": "C429I",
-   "nombre": "Tenerife/Sur",
-   "min": 18.4,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C249I",
-   "nombre": "Fuerteventura/Aeropuerto",
-   "min": 18.1,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C659M",
-   "nombre": "Las Palmas de Gc. Plaza de la Feria",
-   "min": 18.1,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C919K",
-   "nombre": "Tacorón-Lapillas-Tortuga",
-   "min": 18.0,
+   "id": "C449F",
+   "nombre": "Anaga-Col. Rep. Argentina",
+   "min": 18.3,
    "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C139E",
    "nombre": "La Palma/Aeropuerto",
-   "min": 17.9,
+   "min": 18.1,
    "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C639U",
+   "nombre": "San Bartolome Tirajana (el Matorral)",
+   "min": 18.1,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C649R",
+   "nombre": "Telde-Melenara",
+   "min": 17.8,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C649I",
+   "nombre": "Las Palmas de Gran Canaria/Gando",
+   "min": 17.7,
+   "prov": "Las Palmas"
   }
  ],
  "top_fresco": [
   {
    "id": "9257X",
    "nombre": "Esteribar Embalse de Eugi",
-   "min": -17.2,
+   "min": -15.5,
    "prov": "Navarra"
-  },
-  {
-   "id": "2192C",
-   "nombre": "Cuéllar",
-   "min": -5.8,
-   "prov": "Segovia"
-  },
-  {
-   "id": "3013",
-   "nombre": "Molina de Aragón",
-   "min": -5.6,
-   "prov": "Guadalajara"
-  },
-  {
-   "id": "2298",
-   "nombre": "Palacios de la Sierra",
-   "min": -4.8,
-   "prov": "Burgos"
-  },
-  {
-   "id": "3319D",
-   "nombre": "Puerto el Pico",
-   "min": -4.8,
-   "prov": "Ávila"
   },
   {
    "id": "9988B",
    "nombre": "Cap de Vaqueira",
-   "min": -4.4,
+   "min": -4.7,
    "prov": "Lleida"
   },
   {
-   "id": "2084Y",
-   "nombre": "Ucero",
-   "min": -4.3,
-   "prov": "Soria"
-  },
-  {
-   "id": "9374X",
-   "nombre": "Santa Eulalia del Campo",
-   "min": -4.3,
-   "prov": "Teruel"
-  },
-  {
-   "id": "2048A",
-   "nombre": "Morón de Almazán",
+   "id": "9677",
+   "nombre": "Port Aine l'Orri",
    "min": -4.1,
-   "prov": "Soria"
+   "prov": "Lleida"
+  },
+  {
+   "id": "2766E",
+   "nombre": "El Puente (Casa Forestal)",
+   "min": -3.2,
+   "prov": "Zamora"
+  },
+  {
+   "id": "9195C",
+   "nombre": "Astún - la Raca",
+   "min": -2.9,
+   "prov": "Huesca"
+  },
+  {
+   "id": "9839V",
+   "nombre": "Cerler Cogulla",
+   "min": -2.3,
+   "prov": "Huesca"
+  },
+  {
+   "id": "2775X",
+   "nombre": "Villardeciervos",
+   "min": -2.1,
+   "prov": "Zamora"
+  },
+  {
+   "id": "2804F",
+   "nombre": "Villadepera",
+   "min": -1.5,
+   "prov": "Zamora"
   },
   {
    "id": "2885K",
    "nombre": "Fresno de Sayago",
-   "min": -4.1,
+   "min": -1.5,
    "prov": "Zamora"
+  },
+  {
+   "id": "2664B",
+   "nombre": "Valencia de Don Juan",
+   "min": -1.4,
+   "prov": "León"
   }
  ]
 }

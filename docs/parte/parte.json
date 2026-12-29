@@ -1,14 +1,14 @@
 {
- "fecha": "2026-12-28",
- "total": 846,
+ "fecha": "2026-12-29",
+ "total": 841,
  "tropicales": 0,
  "ecuatoriales": 0,
  "modo": "invierno",
- "heladas": 58,
- "titular": "heló en 58 estaciones",
- "templadas_fecha": 96,
- "frias_fecha": 2,
- "con_referencia": 774,
+ "heladas": 77,
+ "titular": "heló en 77 estaciones",
+ "templadas_fecha": 58,
+ "frias_fecha": 1,
+ "con_referencia": 769,
  "referencia": [
   2017,
   2025
@@ -16,136 +16,136 @@
  "peor": {
   "id": "C929I",
   "nombre": "El Hierro/Aeropuerto",
-  "min": 19.5,
+  "min": 19.2,
   "prov": "Santa Cruz de Tenerife"
  },
  "mejor": {
-  "id": "9257X",
-  "nombre": "Esteribar Embalse de Eugi",
-  "min": -15.5,
-  "prov": "Navarra"
+  "id": "9988B",
+  "nombre": "Cap de Vaqueira",
+  "min": -4.3,
+  "prov": "Lleida"
  },
  "top_calor": [
   {
    "id": "C929I",
    "nombre": "El Hierro/Aeropuerto",
-   "min": 19.5,
+   "min": 19.2,
    "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C129V",
    "nombre": "Fuencaliente-Salinas",
-   "min": 19.2,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C329Z",
-   "nombre": "San Sebastián de la Gomera",
-   "min": 19.1,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
-   "id": "C659M",
-   "nombre": "Las Palmas de Gc. Plaza de la Feria",
-   "min": 19.1,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C619X",
-   "nombre": "Agaete-Casco",
-   "min": 18.5,
-   "prov": "Las Palmas"
-  },
-  {
-   "id": "C449F",
-   "nombre": "Anaga-Col. Rep. Argentina",
-   "min": 18.3,
+   "min": 18.9,
    "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C139E",
    "nombre": "La Palma/Aeropuerto",
-   "min": 18.1,
+   "min": 18.8,
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C639U",
-   "nombre": "San Bartolome Tirajana (el Matorral)",
-   "min": 18.0,
+   "id": "C659M",
+   "nombre": "Las Palmas de Gc. Plaza de la Feria",
+   "min": 18.8,
    "prov": "Las Palmas"
+  },
+  {
+   "id": "C329Z",
+   "nombre": "San Sebastián de la Gomera",
+   "min": 18.6,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C449F",
+   "nombre": "Anaga-Col. Rep. Argentina",
+   "min": 18.6,
+   "prov": "Santa Cruz de Tenerife"
   },
   {
    "id": "C649R",
    "nombre": "Telde-Melenara",
-   "min": 17.8,
+   "min": 18.5,
    "prov": "Las Palmas"
   },
   {
-   "id": "C649I",
-   "nombre": "Las Palmas de Gran Canaria/Gando",
-   "min": 17.7,
+   "id": "C939T",
+   "nombre": "Sabinosa-Balneario",
+   "min": 18.5,
+   "prov": "Santa Cruz de Tenerife"
+  },
+  {
+   "id": "C019V",
+   "nombre": "Yaiza-Playa Blanca",
+   "min": 18.2,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C629Q",
+   "nombre": "Mogan (Puerto Rico)",
+   "min": 18.1,
    "prov": "Las Palmas"
   }
  ],
  "top_fresco": [
   {
-   "id": "9257X",
-   "nombre": "Esteribar Embalse de Eugi",
-   "min": -15.5,
-   "prov": "Navarra"
-  },
-  {
    "id": "9988B",
    "nombre": "Cap de Vaqueira",
-   "min": -4.7,
-   "prov": "Lleida"
-  },
-  {
-   "id": "9677",
-   "nombre": "Port Aine l'Orri",
-   "min": -4.1,
+   "min": -4.3,
    "prov": "Lleida"
   },
   {
    "id": "2766E",
    "nombre": "El Puente (Casa Forestal)",
-   "min": -3.3,
+   "min": -3.5,
    "prov": "Zamora"
   },
   {
-   "id": "9195C",
-   "nombre": "Astún - la Raca",
+   "id": "3013",
+   "nombre": "Molina de Aragón",
+   "min": -3.2,
+   "prov": "Guadalajara"
+  },
+  {
+   "id": "2298",
+   "nombre": "Palacios de la Sierra",
+   "min": -3.1,
+   "prov": "Burgos"
+  },
+  {
+   "id": "9998X",
+   "nombre": "Bello",
    "min": -2.9,
-   "prov": "Huesca"
+   "prov": "Teruel"
+  },
+  {
+   "id": "9374X",
+   "nombre": "Santa Eulalia del Campo",
+   "min": -2.8,
+   "prov": "Teruel"
+  },
+  {
+   "id": "1541B",
+   "nombre": "Villablino",
+   "min": -2.7,
+   "prov": "León"
+  },
+  {
+   "id": "2084Y",
+   "nombre": "Ucero",
+   "min": -2.7,
+   "prov": "Soria"
+  },
+  {
+   "id": "2048A",
+   "nombre": "Morón de Almazán",
+   "min": -2.6,
+   "prov": "Soria"
   },
   {
    "id": "2775X",
    "nombre": "Villardeciervos",
    "min": -2.4,
-   "prov": "Zamora"
-  },
-  {
-   "id": "9839V",
-   "nombre": "Cerler Cogulla",
-   "min": -2.3,
-   "prov": "Huesca"
-  },
-  {
-   "id": "4096Y",
-   "nombre": "Munera San Bartolomé (Automática)",
-   "min": -1.9,
-   "prov": "Albacete"
-  },
-  {
-   "id": "7067Y",
-   "nombre": "Cañadas del Nerpio",
-   "min": -1.9,
-   "prov": "Albacete"
-  },
-  {
-   "id": "2804F",
-   "nombre": "Villadepera",
-   "min": -1.8,
    "prov": "Zamora"
   }
  ]

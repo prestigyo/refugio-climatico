@@ -1,14 +1,14 @@
 {
  "fecha": "2026-12-29",
- "total": 843,
+ "total": 845,
  "tropicales": 0,
  "ecuatoriales": 0,
  "modo": "invierno",
- "heladas": 95,
- "titular": "heló en 95 estaciones",
- "templadas_fecha": 52,
+ "heladas": 98,
+ "titular": "heló en 98 estaciones",
+ "templadas_fecha": 51,
  "frias_fecha": 1,
- "con_referencia": 771,
+ "con_referencia": 773,
  "referencia": [
   2017,
   2025
@@ -51,12 +51,6 @@
    "prov": "Las Palmas"
   },
   {
-   "id": "C449F",
-   "nombre": "Anaga-Col. Rep. Argentina",
-   "min": 18.6,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
    "id": "C649R",
    "nombre": "Telde-Melenara",
    "min": 18.5,
@@ -83,6 +77,12 @@
   {
    "id": "C629Q",
    "nombre": "Mogan (Puerto Rico)",
+   "min": 18.1,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C649I",
+   "nombre": "Las Palmas de Gran Canaria/Gando",
    "min": 18.1,
    "prov": "Las Palmas"
   }
@@ -125,6 +125,12 @@
    "prov": "León"
   },
   {
+   "id": "2626Y",
+   "nombre": "Sahechores-Helipuerto",
+   "min": -3.0,
+   "prov": "León"
+  },
+  {
    "id": "9998X",
    "nombre": "Bello",
    "min": -3.0,
@@ -141,12 +147,6 @@
    "nombre": "Santa Eulalia del Campo",
    "min": -2.8,
    "prov": "Teruel"
-  },
-  {
-   "id": "2048A",
-   "nombre": "Morón de Almazán",
-   "min": -2.6,
-   "prov": "Soria"
   }
  ]
 }

@@ -1,14 +1,14 @@
 {
  "fecha": "2026-12-30",
- "total": 846,
+ "total": 847,
  "tropicales": 0,
  "ecuatoriales": 0,
  "modo": "invierno",
- "heladas": 131,
- "titular": "heló en 131 estaciones",
- "templadas_fecha": 7,
+ "heladas": 133,
+ "titular": "heló en 133 estaciones",
+ "templadas_fecha": 6,
  "frias_fecha": 3,
- "con_referencia": 774,
+ "con_referencia": 775,
  "referencia": [
   2017,
   2025
@@ -63,27 +63,27 @@
    "prov": "Santa Cruz de Tenerife"
   },
   {
-   "id": "C419X",
-   "nombre": "Adeje-Caldera B",
-   "min": 17.7,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
    "id": "C629Q",
    "nombre": "Mogan (Puerto Rico)",
    "min": 17.6,
    "prov": "Las Palmas"
   },
   {
-   "id": "C939T",
-   "nombre": "Sabinosa-Balneario",
-   "min": 17.5,
-   "prov": "Santa Cruz de Tenerife"
-  },
-  {
    "id": "C649I",
    "nombre": "Las Palmas de Gran Canaria/Gando",
    "min": 17.1,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C649R",
+   "nombre": "Telde-Melenara",
+   "min": 17.0,
+   "prov": "Las Palmas"
+  },
+  {
+   "id": "C229J",
+   "nombre": "Pájara-Puerto Morro Jable",
+   "min": 16.9,
    "prov": "Las Palmas"
   }
  ],
@@ -111,6 +111,12 @@
    "nombre": "El Puente (Casa Forestal)",
    "min": -3.6,
    "prov": "Zamora"
+  },
+  {
+   "id": "2192C",
+   "nombre": "Cuéllar",
+   "min": -3.3,
+   "prov": "Segovia"
   },
   {
    "id": "3319D",
@@ -141,12 +147,6 @@
    "nombre": "Salvacañete",
    "min": -3.2,
    "prov": "Cuenca"
-  },
-  {
-   "id": "9744B",
-   "nombre": "Barruera",
-   "min": -3.2,
-   "prov": "Lleida"
   }
  ]
 }

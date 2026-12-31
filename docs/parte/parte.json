@@ -1,14 +1,14 @@
 {
  "fecha": "2026-12-31",
- "total": 845,
+ "total": 847,
  "tropicales": 0,
  "ecuatoriales": 0,
  "modo": "invierno",
- "heladas": 51,
- "titular": "heló en 51 estaciones",
- "templadas_fecha": 80,
+ "heladas": 57,
+ "titular": "heló en 57 estaciones",
+ "templadas_fecha": 63,
  "frias_fecha": 0,
- "con_referencia": 774,
+ "con_referencia": 776,
  "referencia": [
   2017,
   2025
@@ -20,10 +20,10 @@
   "prov": "Santa Cruz de Tenerife"
  },
  "mejor": {
-  "id": "9195C",
-  "nombre": "Astún - la Raca",
+  "id": "9988B",
+  "nombre": "Cap de Vaqueira",
   "min": -6.6,
-  "prov": "Huesca"
+  "prov": "Lleida"
  },
  "top_calor": [
   {
@@ -97,13 +97,13 @@
   {
    "id": "9988B",
    "nombre": "Cap de Vaqueira",
-   "min": -5.9,
+   "min": -6.6,
    "prov": "Lleida"
   },
   {
    "id": "9839V",
    "nombre": "Cerler Cogulla",
-   "min": -5.3,
+   "min": -6.2,
    "prov": "Huesca"
   },
   {
@@ -115,26 +115,26 @@
   {
    "id": "9677",
    "nombre": "Port Aine l'Orri",
-   "min": -4.9,
+   "min": -5.1,
    "prov": "Lleida"
   },
   {
    "id": "2491C",
    "nombre": "La Covatilla Estación de Esquí",
-   "min": -4.2,
+   "min": -4.4,
    "prov": "Salamanca"
+  },
+  {
+   "id": "1167G",
+   "nombre": "Mirador del Cable Parque Nacional Picos de Europa",
+   "min": -4.0,
+   "prov": "Cantabria"
   },
   {
    "id": "2462",
    "nombre": "Navacerrada Puerto",
    "min": -3.7,
    "prov": "Madrid"
-  },
-  {
-   "id": "1167G",
-   "nombre": "Mirador del Cable Parque Nacional Picos de Europa",
-   "min": -3.6,
-   "prov": "Cantabria"
   },
   {
    "id": "5516D",

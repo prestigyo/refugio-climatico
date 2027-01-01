@@ -1,79 +1,79 @@
 {
 "": {
-"f": "2026-12-02",
-"h": "379800535fc4c679"
+"f": "2027-01-01",
+"h": "8865e9564cf9b613"
 },
 "a-coruna": {
-"f": "2026-12-30",
-"h": "87990a88f17cced1"
+"f": "2027-01-01",
+"h": "c646342a213b6d3a"
 },
 "albacete": {
-"f": "2026-12-30",
-"h": "8959ec2434a7b071"
+"f": "2027-01-01",
+"h": "cdf171f69c45d9d3"
 },
 "alicante": {
-"f": "2026-12-30",
-"h": "f6884ad7e1665307"
+"f": "2027-01-01",
+"h": "258b763f17375396"
 },
 "almeria": {
-"f": "2026-12-30",
-"h": "68b9ee40d2fd2fcb"
+"f": "2027-01-01",
+"h": "2eeb552c44b3c8c6"
 },
 "alojamiento-sin-aire-acondicionado": {
 "f": "2026-11-01",
 "h": "91f71f01edd7e696"
 },
 "araba-alava": {
-"f": "2026-12-30",
-"h": "c6499bd860973d68"
+"f": "2027-01-01",
+"h": "b2509e266113614f"
 },
 "asturias": {
-"f": "2026-12-30",
-"h": "6cdb599a18054a91"
+"f": "2027-01-01",
+"h": "3cd640d7dea79906"
 },
 "aumento-noches-tropicales-espana": {
 "f": "2026-10-19",
 "h": "2b4683edf242af09"
 },
 "avila": {
-"f": "2026-12-30",
-"h": "73db444137bef4f6"
+"f": "2027-01-01",
+"h": "2448ffc4454d2f86"
 },
 "aviso-legal": {
 "f": "2026-11-01",
 "h": "a3cb4c2d58ddab23"
 },
 "badajoz": {
-"f": "2026-12-30",
-"h": "7eaeae2641305a9c"
+"f": "2027-01-01",
+"h": "e384a46dba365861"
 },
 "barcelona": {
-"f": "2026-12-30",
-"h": "f6ddb65257dd2265"
+"f": "2027-01-01",
+"h": "8c8b60e792e6df99"
 },
 "bizkaia": {
-"f": "2026-12-30",
-"h": "77477260e067fde5"
+"f": "2027-01-01",
+"h": "c0b9612169374d37"
 },
 "burgos": {
-"f": "2026-12-30",
-"h": "5e83e4566597f765"
+"f": "2027-01-01",
+"h": "a1f80f9cd6eeb772"
 },
 "caceres": {
-"f": "2026-12-30",
-"h": "0979b63c2f477c6c"
+"f": "2027-01-01",
+"h": "7af3074e5841a10d"
 },
 "cadiz": {
-"f": "2026-12-30",
-"h": "2292ae85733bc07e"
+"f": "2027-01-01",
+"h": "627e692fb6ff4568"
 },
 "cantabria": {
-"f": "2026-12-30",
-"h": "d62c9e9a6aafb3ae"
+"f": "2027-01-01",
+"h": "ae8e14330c3b5f72"
 },
 "castellon": {
-"f": "2026-12-30",
-"h": "f7c43a28105e0507"
+"f": "2027-01-01",
+"h": "68b21cdf6af112c4"
 },
 "certificados": {
 "f": "2026-10-05",
@@ -880,24 +880,24 @@
 "h": "ac2e4f9d42b07598"
 },
 "ciudad-real": {
-"f": "2026-12-30",
-"h": "e6d06f7d0188591f"
+"f": "2027-01-01",
+"h": "75155cd37c8e9dc2"
 },
 "confortometro": {
-"f": "2026-12-30",
-"h": "fd4e1c0ebd6b0b32"
+"f": "2027-01-01",
+"h": "827b2d545059b5e2"
 },
 "cordoba": {
-"f": "2026-12-30",
-"h": "ea3a2ac4b2d180ab"
+"f": "2027-01-01",
+"h": "4e0ef92f47bba7fb"
 },
 "cuantas-horas-se-duerme-en-verano": {
 "f": "2026-12-28",
 "h": "0f60bbd5b15314d8"
 },
 "cuenca": {
-"f": "2026-12-18",
-"h": "6cf62a803dbb9f22"
+"f": "2027-01-01",
+"h": "a6ab8bf197e9cb4f"
 },
 "deuda-de-sueno": {
 "f": "2026-11-01",
@@ -908,24 +908,24 @@
 "h": "20adf635b7ccac83"
 },
 "dormir-con-manta-en-verano": {
-"f": "2026-11-01",
-"h": "f346587131df7ede"
+"f": "2027-01-01",
+"h": "c0e774b74196feb5"
 },
 "en": {
 "f": "2026-11-02",
 "h": "e32a7fc01e43953b"
 },
 "en/best-climate-in-spain-year-round": {
-"f": "2026-12-07",
-"h": "3733374dd3fb3070"
+"f": "2027-01-01",
+"h": "7bb5b0f1bb43559f"
 },
 "en/climate-in-your-town": {
 "f": "2026-12-19",
 "h": "f216b5e7c9cb5470"
 },
 "en/coolest-towns-spain": {
-"f": "2026-12-02",
-"h": "70a870c2211958c4"
+"f": "2027-01-01",
+"h": "e6fcca1b1236787b"
 },
 "en/find-your-winter-address": {
 "f": "2026-10-19",
@@ -936,276 +936,276 @@
 "h": "370fb41b80a6f80a"
 },
 "en/mild-winter": {
-"f": "2026-12-07",
-"h": "18824f3871686eca"
+"f": "2027-01-01",
+"h": "ae4da7f8eca872d6"
 },
 "en/mild-winter/adeje": {
-"f": "2026-10-19",
-"h": "bf58a492530e850a"
+"f": "2027-01-01",
+"h": "61851c5de14cbce8"
 },
 "en/mild-winter/agaete": {
-"f": "2026-10-19",
-"h": "3670c3a4022440ac"
+"f": "2027-01-01",
+"h": "51b9bc0cf21ff9ae"
 },
 "en/mild-winter/agaete-suerte-alta": {
-"f": "2026-11-01",
-"h": "1a89330a60e28384"
+"f": "2027-01-01",
+"h": "49e76181584b6ade"
 },
 "en/mild-winter/aguimes": {
-"f": "2026-11-01",
-"h": "df52eb47774607e2"
+"f": "2027-01-01",
+"h": "14cffbced17abcff"
 },
 "en/mild-winter/agulo": {
-"f": "2026-10-19",
-"h": "9d5304f8767c1cd3"
+"f": "2027-01-01",
+"h": "1228e292ab0a8a29"
 },
 "en/mild-winter/anaga": {
-"f": "2026-10-19",
-"h": "7d801db2f9aeff7d"
+"f": "2027-01-01",
+"h": "afdb1176d085d97b"
 },
 "en/mild-winter/antigua": {
 "f": "2026-10-19",
 "h": "b18de33e79722786"
 },
 "en/mild-winter/arico": {
-"f": "2026-10-19",
-"h": "e778b1b0aa4be0b7"
+"f": "2027-01-01",
+"h": "0086b0e0cd036fa1"
 },
 "en/mild-winter/arucas": {
-"f": "2026-10-19",
-"h": "be4f3315e8b1dc03"
+"f": "2027-01-01",
+"h": "00dd9dc752dc0d8d"
 },
 "en/mild-winter/cabo-de-gata": {
-"f": "2026-10-19",
-"h": "31a78e44ed7ffbab"
+"f": "2027-01-01",
+"h": "5c5f5ac4d534ab6a"
 },
 "en/mild-winter/cadiz": {
-"f": "2026-10-19",
-"h": "f1af7164bae9dd94"
+"f": "2027-01-01",
+"h": "b7061997d3ac82af"
 },
 "en/mild-winter/candelaria": {
 "f": "2026-10-19",
 "h": "f524b0319399e16c"
 },
 "en/mild-winter/capdepera": {
-"f": "2026-10-19",
-"h": "6c4776eed9e98148"
+"f": "2027-01-01",
+"h": "4ae087de4bcd97ae"
 },
 "en/mild-winter/ceuta": {
 "f": "2026-10-19",
 "h": "2e9390e1d142d9bc"
 },
 "en/mild-winter/el-pinar-la-dehesa": {
-"f": "2026-10-19",
-"h": "794386514736c3c3"
+"f": "2027-01-01",
+"h": "4c31fbe8c42ea583"
 },
 "en/mild-winter/estepona": {
-"f": "2026-10-19",
-"h": "178bb85861b1053b"
+"f": "2027-01-01",
+"h": "d7c07459873966d2"
 },
 "en/mild-winter/frontera-sabinosa": {
-"f": "2026-10-19",
-"h": "d96c13a9b85e556e"
+"f": "2027-01-01",
+"h": "02a3b834524b7cad"
 },
 "en/mild-winter/fuencaliente": {
-"f": "2026-10-19",
-"h": "2da1a3b13adc39f0"
+"f": "2027-01-01",
+"h": "648920de73597997"
 },
 "en/mild-winter/fuerteventura-aeropuerto": {
 "f": "2026-10-19",
 "h": "694e960898b01eb8"
 },
 "en/mild-winter/gran-canaria-aeropuerto": {
-"f": "2026-10-19",
-"h": "93cc25b2fc1e3434"
+"f": "2027-01-01",
+"h": "cc61ecd499ba23fe"
 },
 "en/mild-winter/guimar": {
-"f": "2026-10-19",
-"h": "123087f5c9b620df"
+"f": "2027-01-01",
+"h": "c877820d2e632bb4"
 },
 "en/mild-winter/haria": {
-"f": "2026-10-19",
-"h": "5fa28da4ec1295c5"
+"f": "2027-01-01",
+"h": "f5d21038487670d3"
 },
 "en/mild-winter/hermigua": {
-"f": "2026-10-19",
-"h": "06ab1a4da4b30e1f"
+"f": "2027-01-01",
+"h": "e8f3d6cccd4ffe63"
 },
 "en/mild-winter/hierro-aeropuerto": {
-"f": "2026-11-01",
-"h": "85aa11caea8820a2"
+"f": "2027-01-01",
+"h": "ce651746d2d5b9b7"
 },
 "en/mild-winter/la-aldea-de-san-nicolas": {
-"f": "2026-10-19",
-"h": "148fe9e3747c451c"
+"f": "2027-01-01",
+"h": "fc7142931fb9a832"
 },
 "en/mild-winter/la-aldea-de-san-nicolas-tasarte": {
-"f": "2026-11-01",
-"h": "0a0c95183c1c1fa1"
+"f": "2027-01-01",
+"h": "1b28ab01b6bfc1b3"
 },
 "en/mild-winter/la-gomera-aeropuerto": {
-"f": "2026-10-19",
-"h": "88c9a181ca08430a"
+"f": "2027-01-01",
+"h": "7b2f9ca5d7cf7fb6"
 },
 "en/mild-winter/la-graciosa": {
-"f": "2026-10-19",
-"h": "6af9845551e79a42"
+"f": "2027-01-01",
+"h": "04d02fb5350b4373"
 },
 "en/mild-winter/la-oliva": {
-"f": "2026-10-19",
-"h": "9ddfd159fb7a2ca0"
+"f": "2027-01-01",
+"h": "8da42dbe266cb249"
 },
 "en/mild-winter/la-palma-aeropuerto": {
-"f": "2026-10-19",
-"h": "fae98bcbedeeedfa"
+"f": "2027-01-01",
+"h": "b1341e4135856061"
 },
 "en/mild-winter/lanzarote-aeropuerto": {
 "f": "2026-10-19",
 "h": "e4fd081db647f888"
 },
 "en/mild-winter/las-palmas-de-g-c-tafira-cmt": {
-"f": "2026-11-01",
-"h": "a6f9cc2cbecf2d7e"
+"f": "2027-01-01",
+"h": "9843ae88e9b00473"
 },
 "en/mild-winter/las-palmas-de-gran-canaria-pl-de-la-feria": {
-"f": "2026-11-01",
-"h": "0fca8d1f52ebc0ca"
+"f": "2027-01-01",
+"h": "65dfb98885889e75"
 },
 "en/mild-winter/las-palmas-de-gran-canaria-san-cristobal": {
 "f": "2026-10-19",
 "h": "f82e10e7a4504644"
 },
 "en/mild-winter/las-palmas-de-gran-canaria-tafira": {
-"f": "2026-10-19",
-"h": "94a97a691e751622"
+"f": "2027-01-01",
+"h": "712c584551fee794"
 },
 "en/mild-winter/lomo-del-balo": {
-"f": "2026-10-19",
-"h": "1834fa5f5bdb1871"
+"f": "2027-01-01",
+"h": "833b9dd0758bd4c7"
 },
 "en/mild-winter/malaga": {
 "f": "2026-10-19",
 "h": "8993990d5e4e4e96"
 },
 "en/mild-winter/marbella": {
-"f": "2026-10-19",
-"h": "e7db5140fc322470"
+"f": "2027-01-01",
+"h": "e1d95ec9ca408d2c"
 },
 "en/mild-winter/marbella-puerto": {
-"f": "2026-10-19",
-"h": "e77a6df00da1d016"
+"f": "2027-01-01",
+"h": "9171f3eefaa69385"
 },
 "en/mild-winter/maspalomas-c-insular-turismo": {
-"f": "2026-10-19",
-"h": "493b4e0709033ddf"
+"f": "2027-01-01",
+"h": "397f2d31ae83a95b"
 },
 "en/mild-winter/melilla": {
-"f": "2026-11-01",
-"h": "cb886561c6b2754b"
+"f": "2027-01-01",
+"h": "219dc505adfdc32a"
 },
 "en/mild-winter/mogan-puerto": {
 "f": "2026-10-19",
 "h": "d4d73c1538794ce3"
 },
 "en/mild-winter/mogan-puerto-rico": {
-"f": "2026-10-19",
-"h": "f0c65d99c8fde468"
+"f": "2027-01-01",
+"h": "3a78c7d3f4c44482"
 },
 "en/mild-winter/nerja": {
-"f": "2026-10-19",
-"h": "4b036f6e049c765b"
+"f": "2027-01-01",
+"h": "d091debd0403ebb5"
 },
 "en/mild-winter/pajara": {
-"f": "2026-11-01",
-"h": "a8cdf4255992527a"
+"f": "2027-01-01",
+"h": "95277a9d71abd8a5"
 },
 "en/mild-winter/puerto-de-la-cruz": {
 "f": "2026-10-19",
 "h": "f46fe42bd5500217"
 },
 "en/mild-winter/rincon-de-la-victoria": {
-"f": "2026-10-19",
-"h": "73238c4fac82b516"
+"f": "2027-01-01",
+"h": "38615a2296047589"
 },
 "en/mild-winter/san-andres-y-sauces": {
 "f": "2026-10-19",
 "h": "1a248ec605cf8711"
 },
 "en/mild-winter/san-bartolome-tirajana-el-matorral": {
-"f": "2026-11-01",
-"h": "be11d5e079149cec"
+"f": "2027-01-01",
+"h": "9b1fd335a8005a7c"
 },
 "en/mild-winter/san-bartolome-tirajana-lomo-pedro-alfonso": {
-"f": "2026-10-19",
-"h": "1d0ea8362a2d2b29"
+"f": "2027-01-01",
+"h": "520366aee7d87992"
 },
 "en/mild-winter/san-sebastian-de-la-gomera": {
-"f": "2026-11-01",
-"h": "aa1d9cbd05769312"
+"f": "2027-01-01",
+"h": "e8e6dbe020a02261"
 },
 "en/mild-winter/sta-cruz-de-tenerife": {
-"f": "2026-11-01",
-"h": "25fdc3e5a907e3ec"
+"f": "2027-01-01",
+"h": "5a519d1f78446b9a"
 },
 "en/mild-winter/tacoron-lapillas-tortuga": {
-"f": "2026-10-19",
-"h": "940dbd5e2fa2ed4b"
+"f": "2027-01-01",
+"h": "6b69688fc5fc3cc1"
 },
 "en/mild-winter/tacoronte": {
-"f": "2026-10-19",
-"h": "278635357bac501e"
+"f": "2027-01-01",
+"h": "309c5892e17d69fd"
 },
 "en/mild-winter/tazacorte": {
 "f": "2026-10-19",
 "h": "662954f381c02d92"
 },
 "en/mild-winter/telde-centro-forestal-doramas": {
-"f": "2026-10-19",
-"h": "bc5c387290eaf417"
+"f": "2027-01-01",
+"h": "a0b6019f70d6807c"
 },
 "en/mild-winter/telde-melenara": {
-"f": "2026-10-19",
-"h": "cb884ca0b1ac657f"
+"f": "2027-01-01",
+"h": "8f510174961ccd13"
 },
 "en/mild-winter/tenerife-norte-aeropuerto": {
 "f": "2026-10-19",
 "h": "4189ab3ab95c5aac"
 },
 "en/mild-winter/tenerife-sur-aeropuerto": {
-"f": "2026-10-19",
-"h": "f9f20f8d1b6b3357"
+"f": "2027-01-01",
+"h": "6430b763f3c3207c"
 },
 "en/mild-winter/tias": {
-"f": "2026-10-19",
-"h": "21088330a3ae8e91"
+"f": "2027-01-01",
+"h": "e04ab336d38e6a01"
 },
 "en/mild-winter/tijarafe": {
-"f": "2026-11-01",
-"h": "af9d43cfac1fd72d"
+"f": "2027-01-01",
+"h": "21109504cff75d55"
 },
 "en/mild-winter/tinajo": {
 "f": "2026-10-19",
 "h": "1a53b50ce0765c8b"
 },
 "en/mild-winter/torremolinos": {
-"f": "2026-10-19",
-"h": "60387e944ba1e494"
+"f": "2027-01-01",
+"h": "5395f126ab01bdc7"
 },
 "en/mild-winter/tuineje-puerto-gran-tarajal": {
-"f": "2026-10-19",
-"h": "7ede29adfe5c7a28"
+"f": "2027-01-01",
+"h": "94dd67450ce6ca1c"
 },
 "en/mild-winter/vallehermoso-dama": {
 "f": "2026-10-19",
 "h": "3bc4b87e35148e23"
 },
 "en/mild-winter/valverde": {
-"f": "2026-10-19",
-"h": "47e59174c6b707e9"
+"f": "2027-01-01",
+"h": "2980bd84e66ede70"
 },
 "en/mild-winter/yaiza-playa-blanca": {
-"f": "2026-10-19",
-"h": "699e1fe77d7e0c0d"
+"f": "2027-01-01",
+"h": "56f64cd76d1db3ac"
 },
 "en/spains-mildest-winters": {
 "f": "2026-12-19",
@@ -1236,20 +1236,20 @@
 "h": "863180537c1d058d"
 },
 "gipuzkoa": {
-"f": "2026-12-30",
-"h": "18ab25f5c1a58e68"
+"f": "2027-01-01",
+"h": "94feb09ae24f972f"
 },
 "girona": {
-"f": "2026-12-30",
-"h": "e4e00af3e7d4e5f2"
+"f": "2027-01-01",
+"h": "f942b67adf286c29"
 },
 "granada": {
-"f": "2026-12-30",
-"h": "5fed8fd86e5212d9"
+"f": "2027-01-01",
+"h": "f331426560c19625"
 },
 "guadalajara": {
-"f": "2026-12-30",
-"h": "c0c17c77ee354968"
+"f": "2027-01-01",
+"h": "f90761dfbb96522a"
 },
 "hipoteca-termica": {
 "f": "2026-10-19",
@@ -1392,52 +1392,52 @@
 "h": "adf11dde90acdcc9"
 },
 "huelva": {
-"f": "2026-12-30",
-"h": "470c207e07e5d4a0"
+"f": "2027-01-01",
+"h": "9d43cd1de1e6c4f2"
 },
 "huesca": {
-"f": "2026-12-30",
-"h": "3400f25a92b13834"
+"f": "2027-01-01",
+"h": "6819cb46e15deb42"
 },
 "illes-balears": {
-"f": "2026-12-30",
-"h": "e68db9b3f153a912"
+"f": "2027-01-01",
+"h": "c15aa08f90d3f879"
 },
 "jaen": {
-"f": "2026-12-30",
-"h": "410acee18aef15aa"
+"f": "2027-01-01",
+"h": "4b933713fd2bfdbf"
 },
 "la-espana-que-nunca-se-colorea": {
-"f": "2026-12-31",
-"h": "ffded7edc4abaedc"
+"f": "2027-01-01",
+"h": "8efb8750c034e5b2"
 },
 "la-rioja": {
-"f": "2026-12-30",
-"h": "fff4d9bf1bbf0121"
+"f": "2027-01-01",
+"h": "d85673e16647b09f"
 },
 "las-palmas": {
-"f": "2026-12-30",
-"h": "30dfffa5c739425e"
+"f": "2027-01-01",
+"h": "e48f706fb8acee02"
 },
 "leon": {
-"f": "2026-12-30",
-"h": "b0dc3ed3bff8548f"
+"f": "2027-01-01",
+"h": "fcec194941a7f4da"
 },
 "lleida": {
-"f": "2026-12-29",
-"h": "c57cdc05b1e49422"
+"f": "2027-01-01",
+"h": "573f6aec3ab958ad"
 },
 "lugo": {
-"f": "2026-12-30",
-"h": "b974acb452f5de8b"
+"f": "2027-01-01",
+"h": "f599f443b672cda3"
 },
 "madrid": {
-"f": "2026-12-30",
-"h": "beeea5d41813c046"
+"f": "2027-01-01",
+"h": "e7c63be0574edd90"
 },
 "malaga": {
-"f": "2026-12-07",
-"h": "75dac09bd5a69c31"
+"f": "2027-01-01",
+"h": "5bcaf72a31b26908"
 },
 "mapa-estaciones": {
 "f": "2026-12-03",
@@ -1448,8 +1448,8 @@
 "h": "08bd12d45f0522f0"
 },
 "melilla": {
-"f": "2026-12-30",
-"h": "fced8a22e4394ea8"
+"f": "2027-01-01",
+"h": "5ec701e4172f85b3"
 },
 "metodologia": {
 "f": "2026-10-25",
@@ -1672,60 +1672,60 @@
 "h": "fdfefaa454b94b4e"
 },
 "murcia": {
-"f": "2026-12-30",
-"h": "f151ff66df5e864c"
+"f": "2027-01-01",
+"h": "4d3560379d8bb7a4"
 },
 "navarra": {
-"f": "2026-12-30",
-"h": "33a0a30d600ba582"
+"f": "2027-01-01",
+"h": "8f5d7fe1e9aa9336"
 },
 "noches-tropicales": {
-"f": "2026-11-01",
-"h": "b8fbd96f6ab57b93"
+"f": "2027-01-01",
+"h": "ffd4055309f8e2dd"
 },
 "noches-tropicales-y-salud": {
 "f": "2026-11-01",
 "h": "88c0711412987527"
 },
 "observatorio-del-descanso": {
-"f": "2026-12-02",
-"h": "616cfdf08cdc5785"
+"f": "2027-01-01",
+"h": "4e2ab3b6e93f102c"
 },
 "ola-de-calor": {
 "f": "2026-11-01",
 "h": "71eaadd7a7bfcb07"
 },
 "ourense": {
-"f": "2026-12-30",
-"h": "de6714a89ace83d8"
+"f": "2027-01-01",
+"h": "48723f9c59bebbf8"
 },
 "palencia": {
-"f": "2026-12-30",
-"h": "3282fc648bdb1224"
+"f": "2027-01-01",
+"h": "ef24b789154d152a"
 },
 "parte": {
 "f": "2026-12-31",
 "h": "03949aaffd5698fc"
 },
 "pontevedra": {
-"f": "2026-12-30",
-"h": "5e282f3eb2153f65"
+"f": "2027-01-01",
+"h": "8fea6a7455b94ad0"
 },
 "prensa": {
 "f": "2026-10-19",
 "h": "751d818018419814"
 },
 "ranking-noches-tropicales": {
-"f": "2026-12-02",
-"h": "b27771ad1fefa8d2"
+"f": "2027-01-01",
+"h": "0c5df1d8ac6e20be"
 },
 "refugio-climatico-natural": {
 "f": "2026-10-19",
 "h": "a08628bb0fb6de5d"
 },
 "refugios-climaticos-naturales-cerca-de-mi": {
-"f": "2026-12-19",
-"h": "ca6598c63d69119e"
+"f": "2027-01-01",
+"h": "573ca2c9b3ba0947"
 },
 "refugios-y-espana-vaciada": {
 "f": "2026-11-01",
@@ -1736,36 +1736,36 @@
 "h": "2cb82b589c095b6a"
 },
 "santa-cruz-de-tenerife": {
-"f": "2026-12-30",
-"h": "489e542af617034b"
+"f": "2027-01-01",
+"h": "fcb826a5268aeb87"
 },
 "segovia": {
-"f": "2026-12-30",
-"h": "ed8d7b0f78d283e6"
+"f": "2027-01-01",
+"h": "4aff806ec0b5510c"
 },
 "sevilla": {
-"f": "2026-12-28",
-"h": "ccea9f5359989f24"
+"f": "2027-01-01",
+"h": "25aa4d0eea70a4e1"
 },
 "sobre-el-proyecto": {
 "f": "2026-11-01",
 "h": "b494ed5671256b36"
 },
 "soria": {
-"f": "2026-12-30",
-"h": "5e0e3b212d06be7a"
+"f": "2027-01-01",
+"h": "450cfb84f9e41156"
 },
 "tarragona": {
-"f": "2026-12-30",
-"h": "07a3e2aa4a5fc3b6"
+"f": "2027-01-01",
+"h": "ea5a6bad2e1fcf80"
 },
 "teruel": {
-"f": "2026-12-30",
-"h": "0175b1e56c6ab9b4"
+"f": "2027-01-01",
+"h": "896da547f45049c0"
 },
 "toledo": {
-"f": "2026-12-29",
-"h": "ac3ce0f99f5fdd3e"
+"f": "2027-01-01",
+"h": "b7a8f45d79195f3a"
 },
 "tu-hotel": {
 "f": "2026-11-01",
@@ -1780,19 +1780,19 @@
 "h": "a401fcdc643b7ef7"
 },
 "valencia": {
-"f": "2026-12-30",
-"h": "219609afa0456f5e"
+"f": "2027-01-01",
+"h": "39cbc06e1746b3f2"
 },
 "valladolid": {
-"f": "2026-12-29",
-"h": "dd778d47e024d5ce"
+"f": "2027-01-01",
+"h": "b5c4c52e87cc10dd"
 },
 "zamora": {
-"f": "2026-12-30",
-"h": "1e50e5729726674c"
+"f": "2027-01-01",
+"h": "627b3d452c2924fb"
 },
 "zaragoza": {
-"f": "2026-12-30",
-"h": "b8fd888d244fed7d"
+"f": "2027-01-01",
+"h": "010edded21f77134"
 }
 }
